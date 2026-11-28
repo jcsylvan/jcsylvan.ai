@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTEX Defense Resources &mdash; jcsylvan.ai</title>
+  <meta name="description" content="A vetted reading list and a working checklist for defending a network against attacks that use ARTEX, the open-source AI penetration testing framework.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    a { color: #f0c040; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: inherit; color: #e0e0e0; }
+
+    .wrap { max-width: 920px; margin: 0 auto; }
+
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #666; font-size: 0.85rem; }
+    .back-link:hover { color: #e0e0e0; }
+
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; color: #f0c040; font-weight: 600; }
+    .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1.25rem; max-width: 760px; line-height: 1.55; }
+    .subtitle b { color: #ccc; font-weight: 600; }
+
+    .note {
+      background: #15120a; border: 1px solid #3a3320; border-radius: 6px;
+      padding: 0.9rem 1.1rem; font-size: 0.8rem; line-height: 1.6; color: #c9b979;
+      margin-bottom: 1.5rem;
+    }
+    .note b { color: #f0c040; }
+
+    .jump { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .jump a {
+      font-size: 0.72rem; padding: 0.28rem 0.75rem; border-radius: 12px;
+      border: 1px solid #333; color: #aaa; background: #151515;
+    }
+    .jump a:hover { border-color: #f0c040; color: #f0c040; text-decoration: none; }
+
+    .card {
+      background: #111; border: 1px solid #222; border-radius: 6px;
+      padding: 1.25rem; margin-bottom: 1.5rem; scroll-margin-top: 1rem;
+    }
+    .card h2 {
+      font-size: 0.8rem; color: #999; margin-bottom: 1rem;
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+    }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .card-head h2 { margin-bottom: 0.75rem; }
+    .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .lead { color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; max-width: 780px; }
+
+    .btn {
+      background: none; border: 1px solid #4a3a10; border-radius: 4px; color: #f0c040;
+      font-family: inherit; font-size: 0.75rem; padding: 0.35rem 0.8rem; cursor: pointer;
+      letter-spacing: 0.03em; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { border-color: #f0c040; background: #1a1505; }
+    .btn.quiet { color: #999; border-color: #333; }
+    .btn.quiet:hover { color: #e0e0e0; border-color: #666; background: #161616; }
+    .said { color: #6fd17f; font-size: 0.75rem; }
+
+    /* facts */
+    dl.facts { display: grid; grid-template-columns: 11rem 1fr; gap: 0.7rem 1rem; font-size: 0.82rem; line-height: 1.55; }
+    dl.facts dt { color: #f0c040; font-weight: 600; }
+    dl.facts dd { color: #bbb; }
+    .src { color: #666; font-size: 0.74rem; }
+
+    /* start-here list and library */
+    ol.start { list-style: none; counter-reset: s; display: grid; gap: 0.75rem; }
+    ol.start li {
+      counter-increment: s; position: relative; padding: 0.8rem 0.95rem 0.85rem 2.9rem;
+      background: #0d0d0d; border: 1px solid #222; border-left: 3px solid #f0c040; border-radius: 6px;
+    }
+    ol.start li:before {
+      content: counter(s); position: absolute; left: 0.95rem; top: 0.75rem;
+      color: #f0c040; font-weight: 600; font-size: 1rem;
+    }
+
+    .res .title { font-size: 0.86rem; line-height: 1.45; font-weight: 600; }
+    .res .meta { color: #777; font-size: 0.74rem; margin-top: 0.2rem; line-height: 1.45; }
+    .res .sum { color: #aaa; font-size: 0.8rem; line-height: 1.55; margin-top: 0.4rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; align-items: center; margin-bottom: 0.9rem; }
+    .controls label { color: #888; font-size: 0.78rem; }
+    input[type="search"] {
+      flex: 1 1 240px; background: #1a1a1a; border: 1px solid #333; border-radius: 4px;
+      color: #e0e0e0; font-family: inherit; font-size: 0.85rem; padding: 0.5rem 0.7rem; outline: none;
+    }
+    input[type="search"]:focus { border-color: #f0c040; }
+    input[type="search"]::placeholder { color: #444; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+    .chip {
+      background: #1a1a1a; border: 1px solid #333; border-radius: 12px; color: #aaa;
+      font-family: inherit; font-size: 0.72rem; padding: 0.28rem 0.75rem; cursor: pointer;
+    }
+    .chip:hover { border-color: #f0c040; color: #f0c040; }
+    .chip[aria-pressed="true"] { border-color: #f0c040; color: #0a0a0a; background: #f0c040; }
+    .chip .n { opacity: 0.65; margin-left: 0.3rem; }
+
+    .group { margin-top: 1.4rem; }
+    .group:first-child { margin-top: 0; }
+    .group h3 { font-size: 0.9rem; color: #f0c040; font-weight: 600; }
+    .group .blurb { color: #777; font-size: 0.76rem; line-height: 1.5; margin: 0.2rem 0 0.6rem; }
+    ul.reslist { list-style: none; }
+    ul.reslist li { padding: 0.75rem 0; border-top: 1px solid #1c1c1c; }
+    .empty { color: #666; font-size: 0.82rem; line-height: 1.5; padding: 0.5rem 0; }
+
+    /* signals table */
+    .tbl-wrap { overflow-x: auto; }
+    table.ref { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    table.ref th {
+      text-align: left; color: #666; font-weight: 500; font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 0.4rem 0.6rem; border-bottom: 1px solid #222; white-space: nowrap;
+    }
+    table.ref td { padding: 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; line-height: 1.55; color: #bbb; overflow-wrap: anywhere; }
+    table.ref tr:last-child td { border-bottom: none; }
+    table.ref td.k { color: #e0e0e0; white-space: nowrap; }
+    .sub { color: #666; font-size: 0.75rem; margin-top: 0.75rem; line-height: 1.55; }
+    .sub b { color: #999; }
+
+    /* checklist */
+    .progress { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .bar { flex: 1; height: 6px; background: #1c1c1c; border-radius: 3px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: #6fd17f; transition: width 0.25s ease; }
+    .progress .count { color: #999; font-size: 0.78rem; white-space: nowrap; }
+    .progress .count b { color: #6fd17f; font-weight: 600; }
+
+    .cgroup { margin-top: 1.25rem; }
+    .cgroup h3 { font-size: 0.9rem; color: #f0c040; font-weight: 600; margin-bottom: 0.4rem; }
+    .item { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid #1c1c1c; }
+    .item input[type="checkbox"] {
+      flex: 0 0 auto; width: 1.05rem; height: 1.05rem; margin-top: 0.15rem; accent-color: #6fd17f; cursor: pointer;
+    }
+    .item label { cursor: pointer; display: block; font-size: 0.86rem; line-height: 1.45; color: #e0e0e0; font-weight: 600; }
+    .item .why { color: #999; font-size: 0.8rem; line-height: 1.55; margin-top: 0.3rem; }
+    .item.done label { color: #6fd17f; }
+    .item.done .why { color: #666; }
+    .from { margin-top: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .from span { color: #555; font-size: 0.7rem; }
+    .from a {
+      font-size: 0.7rem; padding: 0.12rem 0.55rem; border-radius: 10px; border: 1px solid #2a2a2a; color: #999;
+    }
+    .from a:hover { color: #f0c040; border-color: #f0c040; text-decoration: none; }
+
+    /* glossary */
+    dl.gloss { display: grid; grid-template-columns: 12rem 1fr; gap: 0.6rem 1rem; font-size: 0.8rem; line-height: 1.55; }
+    dl.gloss dt { color: #e0e0e0; }
+    dl.gloss dd { color: #999; }
+
+    .disclaimer {
+      color: #666; font-size: 0.72rem; line-height: 1.6;
+      border-top: 1px solid #222; padding-top: 1rem; margin-top: 0.5rem;
+    }
+    .disclaimer b { color: #999; }
+
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 1rem 3rem; }
+      .card { padding: 1rem; }
+      dl.facts, dl.gloss { grid-template-columns: 1fr; gap: 0.15rem 0; }
+      dl.facts dd, dl.gloss dd { margin-bottom: 0.7rem; }
+      table.ref thead { display: none; }
+      table.ref, table.ref tbody, table.ref tr, table.ref td { display: block; width: 100%; }
+      table.ref tr { padding: 0.65rem 0; border-bottom: 1px solid #1a1a1a; }
+      table.ref tr:last-child { border-bottom: none; }
+      table.ref td { padding: 0; border-bottom: none; }
+      table.ref td.k { white-space: normal; color: #f0c040; font-weight: 600; margin-bottom: 0.2rem; }
+      ol.start li { padding-left: 2.4rem; }
+      ol.start li:before { left: 0.8rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .back-link, .jump, .controls, .chips, .card-actions { display: none; }
+      .card, .note, ol.start li { background: #fff; border-color: #bbb; break-inside: avoid; }
+      h1, .card h2, .group h3, .cgroup h3, dl.facts dt, .note b, a { color: #000; }
+      .subtitle, .lead, .res .sum, .res .meta, .item .why, dl.facts dd, dl.gloss dd, table.ref td, .note { color: #222; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="tools.html" class="back-link">&larr; tools</a>
+    <h1>ARTEX Defense Resources</h1>
+    <p class="subtitle">
+      <b>A reading list and a working checklist for anyone who has to defend a network against ARTEX.</b>
+      ARTEX is the open-source AI penetration testing framework that attackers have turned on real organizations.
+      Everything linked here is defensive: advisories, case studies, detection rules and hardening guidance, each
+      with a short note on what you will get from it.
+    </p>
+
+    <div class="note">
+      <b>What this is about.</b> ARTEX lets a team of AI agents run an intrusion from the first scan to data theft
+      with very little human help. It was published in July 2026 for authorized security testing, and the FBI says
+      attackers have used it since at least August. On 13 November 2026 the FBI warned that some intrusions went
+      from first targeting to privileged access in under three hours. The encouraging part, on which Microsoft,
+      Google and the UK's National Cyber Security Centre agree, is that ARTEX brings no new techniques. It finds
+      ordinary weaknesses very quickly, so ordinary defenses done well still work.
+    </div>
+
+    <nav class="jump" aria-label="Sections on this page">
+      <a href="#threat">What you are up against</a>
+      <a href="#start">Four to read first</a>
+      <a href="#signals">What it looks like in logs</a>
+      <a href="#checklist">Hardening checklist</a>
+      <a href="#library">Resource library</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+
+    <!-- the threat in brief -->
+    <div class="card" id="threat">
+      <h2>What you are up against</h2>
+      <dl class="facts">
+        <dt>What it is</dt>
+        <dd>An open-source framework in which a planning agent decides what to try next and worker agents run
+          standard security tools. It has no AI model of its own. It connects to whichever model the operator
+          supplies. <span class="src">(FBI, Microsoft)</span></dd>
+
+        <dt>Where it came from</dt>
+        <dd>A developer published it on GitHub in July 2026 and removed it in October after reports of abuse. Forks,
+          translated versions, archived copies and a commercial edition still circulate, so the removal changed
+          little. <span class="src">(FBI, Microsoft)</span></dd>
+
+        <dt>How fast it is</dt>
+        <dd>Under three hours from first targeting to privileged access in some intrusions. In one case an agent
+          went from finding a leaked secret on GitHub to taking data out of a cloud key vault in five minutes.
+          <span class="src">(FBI, Microsoft)</span></dd>
+
+        <dt>What it goes after</dt>
+        <dd>The less-watched edges of an organization: partner and supplier portals, mobile backends, employee
+          applications, legacy services and third-party integrations. From a weaker supplier it can move on to that
+          supplier's customers. <span class="src">(FBI)</span></dd>
+
+        <dt>What it exploits</dt>
+        <dd>Credentials left in code repositories, misconfigured cloud infrastructure, default or missing
+          authentication, and weak APIs. Once inside, it relies on credentials with more access than they need and
+          on networks with few internal barriers. <span class="src">(NCSC)</span></dd>
+
+        <dt>Its weak spot</dt>
+        <dd>It is noisy. It trades stealth for speed, retries the same idea with small changes and touches almost
+          everything it finds. That makes it easier to detect, and it makes the agents easy to distract with decoys.
+          <span class="src">(NCSC, Microsoft)</span></dd>
+      </dl>
+    </div>
+
+    <!-- four to read first -->
+    <div class="card" id="start">
+      <h2>If you only read four things</h2>
+      <ol class="start" id="start-list">
+        <li class="empty">Loading the list&hellip;</li>
+      </ol>
+    </div>
+
+    <!-- signals -->
+    <div class="card" id="signals">
+      <h2>What it looks like in your logs</h2>
+      <p class="lead">
+        The most durable sign is the rhythm of the activity. An agent sends a wide variety of requests in a short
+        burst, pauses briefly, and then retries with small changes or moves straight on to the next stage.
+      </p>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Where to look</th><th>What to look for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="k">Web and API requests</td>
+              <td>One source asking for a wide variety of paths within a minute, with a high rate of errors and
+                parameter values that could never work. <span class="src">(NCSC, Microsoft)</span></td>
+            </tr>
+            <tr>
+              <td class="k">Sign-ins</td>
+              <td>Password guessing at thousands of attempts a minute. An application identity signing in from a
+                network it has never used, followed by new credentials or new role assignments.
+                <span class="src">(Microsoft, Sophos)</span></td>
+            </tr>
+            <tr>
+              <td class="k">Cloud management</td>
+              <td>A sudden run of management calls, permission tests and resource listing from one identity,
+                followed by access to key vaults or storage. <span class="src">(Google and Mandiant, Microsoft)</span></td>
+            </tr>
+            <tr>
+              <td class="k">Servers</td>
+              <td>A web server process starting a command shell. Several short-lived web shells with incrementing
+                names. Rapid reads of password files, <code>.env</code> files, private keys and cloud credential
+                files. <span class="src">(Microsoft)</span></td>
+            </tr>
+            <tr>
+              <td class="k">Files and commands</td>
+              <td>Temporary files named like <code>i12345_b2.ps1</code>, paths that begin with <code>artx</code>
+                under <code>C:\Windows\Temp</code>, and markers such as <code>MARKER123</code> or
+                <code>ARTX123</code> inside commands. <span class="src">(Sophos)</span></td>
+            </tr>
+            <tr>
+              <td class="k">Outbound traffic</td>
+              <td>A server contacting webhook services, file-sharing sites, tunnelling services or AI model services
+                that it has never needed before. <span class="src">(Google and Mandiant, Censys)</span></td>
+            </tr>
+            <tr>
+              <td class="k">User agents</td>
+              <td>The defaults <code>artex-enrich/*</code> and <code>norma/*</code>. Treat a match as a lead only.
+                Attackers change these values, and authorized testers use the tool too.
+                <span class="src">(Microsoft, Prophet Security)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">
+        <b>A word on indicators.</b> Published IP addresses and domains go stale quickly. The FBI asks defenders to
+        vet each one before blocking it, because an address used by an attacker last month may belong to a
+        legitimate service today. This page links to the published lists so that you always see the current version.
+      </p>
+    </div>
+
+    <!-- checklist -->
+    <div class="card" id="checklist">
+      <div class="card-head">
+        <h2>Hardening checklist</h2>
+        <div class="card-actions">
+          <span class="said" id="copied" role="status"></span>
+          <button class="btn" id="copy" type="button">Copy as text</button>
+          <button class="btn quiet" id="reset" type="button">Clear ticks</button>
+        </div>
+      </div>
+      <p class="lead">
+        These steps are drawn from the FBI, the NCSC, Microsoft, Mandiant and Sophos, and each one links back to
+        where it came from. Your ticks are saved only in this browser.
+      </p>
+      <div class="progress" aria-live="polite">
+        <div class="bar"><i id="bar"></i></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div id="check-list"><div class="empty">Loading the checklist&hellip;</div></div>
+    </div>
+
+    <!-- library -->
+    <div class="card" id="library">
+      <h2>Resource library <span id="lib-count" style="color:#555;text-transform:none;letter-spacing:0"></span></h2>
+      <div class="controls">
+        <label for="q">Search</label>
+        <input type="search" id="q" placeholder="Try &quot;API&quot;, &quot;Sentinel&quot; or &quot;secrets&quot;" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by kind of resource"></div>
+      <div id="lib-list"><div class="empty">Loading the library&hellip;</div></div>
+      <p class="sub" id="lib-foot"></p>
+    </div>
+
+    <!-- glossary -->
+    <div class="card" id="glossary">
+      <h2>Plain-language glossary</h2>
+      <dl class="gloss">
+        <dt>Agentic AI</dt>
+        <dd>Software in which an AI model plans a series of steps, uses tools to carry them out, reads the results
+          and decides what to do next.</dd>
+        <dt>LLM</dt>
+        <dd>Large language model. The kind of AI model behind chat assistants, used here to do the planning.</dd>
+        <dt>Penetration testing</dt>
+        <dd>An authorized, simulated attack that an organization commissions to find its own weaknesses. Often
+          shortened to pentesting.</dd>
+        <dt>Indicator of compromise (IOC)</dt>
+        <dd>A piece of evidence, such as an IP address, a file name or a user agent, that suggests an intrusion.</dd>
+        <dt>Application identity</dt>
+        <dd>An account that software uses to sign in. Microsoft calls it a service principal. These accounts often
+          hold broad access and get less scrutiny than the accounts people use.</dd>
+        <dt>Control plane</dt>
+        <dd>The systems used to administer everything else, such as cloud consoles, identity providers, hypervisors
+          and backup platforms.</dd>
+        <dt>Password spraying</dt>
+        <dd>Trying a few common passwords against a very large number of accounts.</dd>
+        <dt>Web shell</dt>
+        <dd>A small script that an attacker plants on a web server to run commands on it remotely.</dd>
+        <dt>User agent</dt>
+        <dd>The text a program sends to identify itself when it makes a web request. It is trivial to change.</dd>
+        <dt>SSRF</dt>
+        <dd>Server-side request forgery. A flaw that lets an attacker make a server send requests on the attacker's
+          behalf, often to reach internal systems.</dd>
+        <dt>Honeytoken</dt>
+        <dd>A fake credential or file that no legitimate user should ever touch. Any use of it is a reliable alarm.</dd>
+        <dt>Tarpit</dt>
+        <dd>A decoy service built to respond very slowly, so that an automated attacker wastes time on it.</dd>
+        <dt>Zero trust</dt>
+        <dd>A design approach in which every request is verified, wherever it comes from, and access is kept to the
+          minimum needed.</dd>
+        <dt>Egress</dt>
+        <dd>Traffic leaving your network. Servers rarely need to reach many outside destinations.</dd>
+        <dt>Sigma, YARA, Suricata, KQL</dt>
+        <dd>Common formats for detection rules. Sigma covers log events, YARA covers file contents, Suricata covers
+          network traffic, and KQL is the query language of Microsoft Sentinel and Defender.</dd>
+        <dt>MITRE ATT&amp;CK</dt>
+        <dd>A public catalog of attacker techniques, widely used as a shared vocabulary.</dd>
+        <dt>TLP:CLEAR</dt>
+        <dd>A sharing label from the Traffic Light Protocol. It means the document may be shared without
+          restriction.</dd>
+      </dl>
+    </div>
+
+    <div class="disclaimer">
+      <b>A reading list, offered in good faith.</b> This page is an independent collection of public sources and is
+      not affiliated with any agency or vendor named on it. Every link was opened and read on the date shown under
+      the library, and the short notes are summaries, so please rely on the original documents. Community detection
+      rules are experimental until they have run on your own data. This page links only to defensive material and
+      never to the framework itself. Unofficial copies of ARTEX have been found with backdoors, so please do not go
+      looking for one. Nothing here is professional security advice for your particular environment.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var LS_KEY = "artex-defense-checklist-v1";
+      var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                  "October", "November", "December"];
+
+      var data = null, byId = {}, ticks = {}, activeCat = "all";
+
+      function $(id) { return document.getElementById(id); }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      // Only https links from the data file are ever rendered.
+      function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : "#"; }
+
+      function fmtDate(d, long) {
+        var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d || "");
+        if (!m) return "";
+        var names = long ? FULL : MONTHS;
+        var mon = names[parseInt(m[2], 10) - 1] || "";
+        return (m[3] ? parseInt(m[3], 10) + " " : "") + mon + " " + m[1];
+      }
+
+      function loadTicks() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(LS_KEY));
+          return raw && typeof raw === "object" ? raw : {};
+        } catch (e) { return {}; }
+      }
+      function saveTicks() { try { localStorage.setItem(LS_KEY, JSON.stringify(ticks)); } catch (e) {} }
+
+      function resHtml(r) {
+        var when = fmtDate(r.date);
+        return '<div class="res">' +
+          '<div class="title"><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a></div>" +
+          '<div class="meta">' + esc(r.org) + (when ? " &middot; " + esc(when) : "") + "</div>" +
+          '<div class="sum">' + esc(r.summary) + "</div>" +
+          "</div>";
+      }
+
+      /* four to read first */
+      function renderStart() {
+        var picks = data.resources.filter(function (r) { return r.start; });
+        $("start-list").innerHTML = picks.map(function (r) { return "<li>" + resHtml(r) + "</li>"; }).join("");
+      }
+
+      /* checklist */
+      function allItems() {
+        var out = [];
+        data.checklist.forEach(function (g) { g.items.forEach(function (i) { out.push(i); }); });
+        return out;
+      }
+
+      function renderProgress() {
+        var items = allItems();
+        var done = items.filter(function (i) { return ticks[i.id]; }).length;
+        $("count").innerHTML = "<b>" + done + "</b> of " + items.length + " done";
+        $("bar").style.width = (items.length ? Math.round(done / items.length * 100) : 0) + "%";
+      }
+
+      function renderChecklist() {
+        $("check-list").innerHTML = data.checklist.map(function (g) {
+          return '<div class="cgroup"><h3>' + esc(g.group) + "</h3>" + g.items.map(function (i) {
+            var cid = "c-" + i.id;
+            var from = (i.sources || []).map(function (sid) {
+              var r = byId[sid];
+              return r ? '<a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener" title="' +
+                esc(r.title) + '">' + esc(r.short || r.org) + "</a>" : "";
+            }).join("");
+            return '<div class="item' + (ticks[i.id] ? " done" : "") + '" data-id="' + esc(i.id) + '">' +
+              '<input type="checkbox" id="' + esc(cid) + '"' + (ticks[i.id] ? " checked" : "") + ">" +
+              "<div>" +
+              '<label for="' + esc(cid) + '">' + esc(i.do) + "</label>" +
+              '<div class="why">' + esc(i.why) + "</div>" +
+              (from ? '<div class="from"><span>From</span>' + from + "</div>" : "") +
+              "</div></div>";
+          }).join("") + "</div>";
+        }).join("");
+        renderProgress();
+      }
+
+      function checklistText() {
+        var lines = ["ARTEX hardening checklist", "https://jcsylvan.ai/artex-defense.html", ""];
+        data.checklist.forEach(function (g) {
+          lines.push(g.group);
+          g.items.forEach(function (i) { lines.push((ticks[i.id] ? "[x] " : "[ ] ") + i.do); });
+          lines.push("");
+        });
+        return lines.join("\n").trim() + "\n";
+      }
+
+      function say(msg) {
+        $("copied").textContent = msg;
+        clearTimeout(say.t);
+        say.t = setTimeout(function () { $("copied").textContent = ""; }, 2500);
+      }
+
+      function copyText(text) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          say(ok ? "Copied." : "Copying is blocked in this browser.");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { say("Copied."); }, fallback);
+        } else { fallback(); }
+      }
+
+      /* library */
+      function inCat(r, cat) {
+        return cat === "all" || r.cat === cat || (r.also || []).indexOf(cat) !== -1;
+      }
+
+      function matches(r, q) {
+        if (!q) return true;
+        var hay = (r.title + " " + r.org + " " + r.summary + " " + (r.short || "")).toLowerCase();
+        return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+
+      function renderChips() {
+        var chips = [{ id: "all", label: "All", n: data.resources.length }].concat(data.categories.map(function (c) {
+          return { id: c.id, label: c.label, n: data.resources.filter(function (r) { return inCat(r, c.id); }).length };
+        }));
+        $("chips").innerHTML = chips.map(function (c) {
+          return '<button type="button" class="chip" data-cat="' + esc(c.id) + '" aria-pressed="' +
+            (c.id === activeCat ? "true" : "false") + '">' + esc(c.label) + '<span class="n">' + c.n + "</span></button>";
+        }).join("");
+      }
+
+      function renderLibrary() {
+        var q = $("q").value.trim().toLowerCase();
+        var shown = {};
+        var html = data.categories.filter(function (c) { return activeCat === "all" || c.id === activeCat; })
+          .map(function (c) {
+            var rows = data.resources.filter(function (r) { return inCat(r, c.id) && matches(r, q); });
+            if (!rows.length) return "";
+            rows.forEach(function (r) { shown[r.id] = true; });
+            return '<div class="group"><h3>' + esc(c.label) + "</h3>" +
+              '<div class="blurb">' + esc(c.blurb) + "</div>" +
+              '<ul class="reslist">' + rows.map(function (r) { return "<li>" + resHtml(r) + "</li>"; }).join("") +
+              "</ul></div>";
+          }).join("");
+        var n = Object.keys(shown).length;
+        $("lib-list").innerHTML = html ||
+          '<div class="empty">Nothing matches that search. A shorter word usually helps.</div>';
+        $("lib-count").textContent = "(" + n + (n === data.resources.length ? "" : " of " + data.resources.length) + ")";
+      }
+
+      function wire() {
+        $("check-list").addEventListener("change", function (e) {
+          var box = e.target;
+          if (!box || box.type !== "checkbox") return;
+          var row = box.closest(".item");
+          if (!row) return;
+          var id = row.getAttribute("data-id");
+          if (box.checked) ticks[id] = true; else delete ticks[id];
+          row.classList.toggle("done", box.checked);
+          saveTicks(); renderProgress();
+        });
+        $("copy").addEventListener("click", function () { copyText(checklistText()); });
+        $("reset").addEventListener("click", function () {
+          if (!Object.keys(ticks).length) return;
+          if (!window.confirm("Clear every tick on this checklist?")) return;
+          ticks = {}; saveTicks(); renderChecklist();
+        });
+        $("chips").addEventListener("click", function (e) {
+          var chip = e.target.closest ? e.target.closest(".chip") : null;
+          if (!chip) return;
+          activeCat = chip.getAttribute("data-cat");
+          renderChips(); renderLibrary();
+        });
+        $("q").addEventListener("input", renderLibrary);
+      }
+
+      function fail() {
+        var msg = '<div class="empty">Could not load artex-defense.json. Please reload the page.</div>';
+        $("start-list").innerHTML = '<li class="empty">Could not load artex-defense.json.</li>';
+        $("check-list").innerHTML = msg;
+        $("lib-list").innerHTML = msg;
+      }
+
+      fetch("artex-defense.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (json) {
+          data = json;
+          data.resources.forEach(function (r) { byId[r.id] = r; });
+          ticks = loadTicks();
+          renderStart(); renderChecklist(); renderChips(); renderLibrary(); wire();
+          var when = fmtDate(data.updated, true);
+          $("lib-foot").innerHTML = (when ? "<b>Links checked " + esc(when) + ".</b> " : "") +
+            "Some entries appear under more than one heading. Edit <code>artex-defense.json</code> to add a resource.";
+        })
+        .catch(fail);
+    })();
+  </script>
+</body>
+</html>
