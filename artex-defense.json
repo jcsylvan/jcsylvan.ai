@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-28",
-  "note": "Hand-curated reading list for defending against attacks that use the ARTEX agentic penetration testing framework. Every link was opened and read on the 'updated' date. To add a resource, append an object to 'resources' with a unique 'id' and a 'cat' that matches an 'id' in 'categories'. A 'date' is YYYY-MM-DD, or YYYY-MM when the day is not shown on the page, or empty for standing guidance. 'short' is the label used for source chips in the checklist. Checklist item ids are stable keys for the reader's saved ticks, so do not rename them. This list links to defensive material only and never to the framework itself.",
+  "note": "Hand-curated reading list for defending against attacks that use the ARTEX agentic penetration testing framework. Every link was opened and checked on the 'updated' date. To add a resource, append an object to 'resources' with a unique 'id' and a 'cat' that matches an 'id' in 'categories'. A 'date' is YYYY-MM-DD, or YYYY-MM when the day is not shown on the page, or empty for standing guidance. 'short' is the label used for source chips in the checklist. Checklist item ids are stable keys for the reader's saved ticks, so do not rename them. This list links to defensive material only and never to the framework itself.",
   "categories": [
     { "id": "gov", "label": "Government advisories", "blurb": "Official guidance. Start with the FBI and the NCSC." },
     { "id": "research", "label": "Threat research and case studies", "blurb": "What investigators saw in real intrusions, and what they recommend." },
@@ -28,9 +28,9 @@
     {
       "id": "cert-eu", "cat": "gov", "short": "CERT-EU",
       "title": "From Penetration Testing to Cyber Threat: Beware of ARTEX",
-      "org": "CERT-EU", "date": "2026-10-30",
+      "org": "CERT-EU", "date": "2026-11-05",
       "url": "https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex",
-      "summary": "A short explainer from the cybersecurity service for the European Union's institutions, which reports similar AI-driven activity against the bodies it protects. It points out that ARTEX relies on configurable rules and the model itself to stay in scope, with no hard technical enforcement."
+      "summary": "A short advisory from the cybersecurity service for the European Union's institutions, which reports similar AI-driven activity against the bodies it protects. Its \"What you can do\" section sorts the response into immediate, short-term and continuous steps."
     },
 
     {
@@ -170,9 +170,9 @@
     {
       "id": "td-article", "cat": "detect", "short": "ThreatDefence hunts",
       "title": "ARTEX Agentic Attack Framework: Detection and Hunting",
-      "org": "ThreatDefence", "date": "",
+      "org": "ThreatDefence", "date": "2026-11-16",
       "url": "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
-      "summary": "Sixteen hunts with example queries. The first nine cover identity, web and cloud logs, and the rest cover servers, endpoints and what happens after the agents get in."
+      "summary": "More than twenty numbered hunts with example queries, and the list is still growing. The first nine cover identity, web and cloud logs, and the next seven cover servers, endpoints and what happens after the agents get in."
     },
     {
       "id": "xint", "cat": "detect", "short": "Xint",
@@ -191,16 +191,16 @@
     {
       "id": "prophet", "cat": "detect", "short": "Prophet Security",
       "title": "ARTEX AI Attacks: How to Check Identity, Cloud, Web and AI Gateway Logs",
-      "org": "Prophet Security", "date": "",
+      "org": "Prophet Security", "date": "2026-11-25",
       "url": "https://www.prophetsecurity.ai/blog/artex-ai-attacks",
       "summary": "A walk through each log source and what to look for in it. It reminds readers to treat a user agent match as a lead, since anyone can set a user agent and authorized testers run ARTEX too."
     },
     {
       "id": "socprime", "cat": "detect", "short": "SOC Prime",
       "title": "ARTEX Detection: Hunting the AI Pentest Framework Turned Attack Platform",
-      "org": "SOC Prime", "date": "",
+      "org": "SOC Prime", "date": "2026-11-17",
       "url": "https://socprime.com/blog/artex-detection-hunting-the-ai-pentest-framework-turned-attack-platform/",
-      "summary": "Behaviors worth alerting on across web, endpoint and Linux logs. The mitigation advice includes rate limits by account, session and API key, and credentials that expire quickly."
+      "summary": "Behaviors worth alerting on across web, identity, endpoint, cloud and network logs. The mitigation advice includes rate limits by account, session and API key, and credentials that expire quickly."
     },
 
     {
@@ -356,14 +356,14 @@
     {
       "id": "news-infosec", "cat": "news", "short": "Infosecurity Magazine",
       "title": "NCSC Shares Guidance to Tackle Agentic Threat From ARTEX-Like Tools",
-      "org": "Infosecurity Magazine", "date": "2026-11",
+      "org": "Infosecurity Magazine", "date": "2026-11-25",
       "url": "https://www.infosecurity-magazine.com/news/ncsc-tips-tackle-agentic-threat/",
       "summary": "A short report on the NCSC guidance and the weaknesses it says are being exploited."
     },
     {
       "id": "news-darkreading", "cat": "news", "short": "Dark Reading",
       "title": "Artex: The AI Pen-Test Tool Hackers Turned into a Weapon",
-      "org": "Dark Reading", "date": "",
+      "org": "Dark Reading", "date": "2026-11-10",
       "url": "https://www.darkreading.com/cyberattacks-data-breaches/artex-ai-pen-test-tool-hackers-weapon",
       "summary": "Covers the forks of the framework and the similar tools that remain available."
     }
