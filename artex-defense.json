@@ -1,0 +1,512 @@
+{
+  "updated": "2026-11-28",
+  "note": "Hand-curated reading list for defending against attacks that use the ARTEX agentic penetration testing framework. Every link was opened and checked on the 'updated' date. To add a resource, append an object to 'resources' with a unique 'id' and a 'cat' that matches an 'id' in 'categories'. A 'date' is YYYY-MM-DD, or YYYY-MM when the day is not shown on the page, or empty for standing guidance. 'short' is the label used for source chips in the checklist. Checklist item ids are stable keys for the reader's saved ticks, so do not rename them. This list links to defensive material only and never to the framework itself.",
+  "categories": [
+    { "id": "gov", "label": "Government advisories", "blurb": "Official guidance. Start with the FBI and the NCSC." },
+    { "id": "research", "label": "Threat research and case studies", "blurb": "What investigators saw in real intrusions, and what they recommend." },
+    { "id": "detect", "label": "Detection rules and hunting", "blurb": "Rules, queries and indicator lists you can adapt. Test each one on your own data before you rely on it." },
+    { "id": "harden", "label": "Hardening guidance", "blurb": "Standing references for the weaknesses these attacks use. None of them is specific to ARTEX, which is the point." },
+    { "id": "incident", "label": "ConnectWise Cloud Backup incident", "blurb": "For organizations that have ever authorized the affected ConnectWise applications in a Microsoft 365 tenant." },
+    { "id": "report", "label": "Reporting an incident", "blurb": "Where to go in the United States if you think this has happened to you." },
+    { "id": "news", "label": "News coverage", "blurb": "Readable summaries for colleagues who want the story before the detail." }
+  ],
+  "resources": [
+    {
+      "id": "fbi-flash", "cat": "gov", "start": true, "short": "FBI",
+      "title": "Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+      "org": "FBI FLASH advisory, TLP:CLEAR", "date": "2026-11-13",
+      "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+      "summary": "The United States government baseline, in a 13-page PDF. It covers what ARTEX can do, the evidence to gather if you suspect it, and mitigations in four groups: reduce the external attack surface, harden identity and access, strengthen application protections, and preserve evidence."
+    },
+    {
+      "id": "ncsc-agentic", "cat": "gov", "start": true, "short": "NCSC",
+      "title": "Familiar weaknesses, exploited faster: defending against agentic cyber attacks",
+      "org": "UK National Cyber Security Centre", "date": "2026-11-24",
+      "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+      "summary": "Eight plain questions to test your own defenses, from \"Do you know what's exposed?\" to \"Could you exploit an agent's perseverance?\". It is the most readable starting point for a team with limited time."
+    },
+    {
+      "id": "cert-eu", "cat": "gov", "short": "CERT-EU",
+      "title": "From Penetration Testing to Cyber Threat: Beware of ARTEX",
+      "org": "CERT-EU", "date": "2026-11-05",
+      "url": "https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex",
+      "summary": "A short advisory from the cybersecurity service for the European Union's institutions, which reports similar AI-driven activity against the bodies it protects. Its \"What you can do\" section sorts the response into immediate, short-term and continuous steps."
+    },
+
+    {
+      "id": "ms-defenders", "cat": "research", "also": ["detect"], "start": true, "short": "Microsoft",
+      "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+      "org": "Microsoft Threat Intelligence", "date": "2026-11-25",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "summary": "The most complete single guide. It explains how the framework is built, the network and host signals it leaves, and mitigations by area. It also includes ready-made hunting queries for Microsoft Defender XDR and Microsoft Sentinel, mapped to MITRE ATT&CK."
+    },
+    {
+      "id": "gtig-mandiant", "cat": "research", "start": true, "short": "Google and Mandiant",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "org": "Google Threat Intelligence Group and Mandiant", "date": "2026-10-30",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "summary": "Observations from incident response work since late August 2026, followed by Mandiant's five layers of defense: protect the control plane, restrict identities and keys, harden configurations, protect applications, and detect changes in behavior."
+    },
+    {
+      "id": "ms-storm0940", "cat": "research", "also": ["incident"], "short": "Microsoft, October",
+      "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+      "org": "Microsoft Threat Intelligence", "date": "2026-10-21",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "summary": "The ConnectWise Cloud Backup case, in which the group Microsoft calls Storm-0940 attempted sign-ins to more than 2,250 customer tenants. It lists immediate actions, indicators of compromise and hunting queries."
+    },
+    {
+      "id": "ms-secrets", "cat": "research", "short": "Microsoft, secrets",
+      "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+      "org": "Microsoft Threat Intelligence", "date": "2026-11-05",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+      "summary": "How agents search public code for leaked credentials and then use them. In one case an agent went from scanning GitHub to taking data out of Azure Key Vault in five minutes."
+    },
+    {
+      "id": "ms-finance", "cat": "research", "short": "Microsoft, finance",
+      "title": "ARTEX abuse expands as cybercriminals target financial sector",
+      "org": "Microsoft Threat Intelligence", "date": "2026-11-06",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
+      "summary": "A criminal group Microsoft calls Storm-3358 used ARTEX to scan internet-facing systems, exploit anonymous file upload and server-side request forgery flaws, and install open-source remote access tools. It includes indicators of compromise and Microsoft's notes on decoys and tarpits."
+    },
+    {
+      "id": "cs-korea", "cat": "research", "short": "CrowdStrike",
+      "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+      "org": "CrowdStrike", "date": "2026-10-07",
+      "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+      "summary": "One of the earliest public reports. The way in was a loan progress inquiry service at one bank and an employee mobile work-support system at another, which shows why the applications at the edge of your estate matter."
+    },
+    {
+      "id": "cs-vapor", "cat": "research", "short": "CrowdStrike, VAPOR PANDA",
+      "title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+      "org": "CrowdStrike", "date": "2026-10-29",
+      "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+      "summary": "A campaign against more than 200 organizations. The recommendations include rotating credentials, enforcing signature validation on single sign-on assertions and patching internet-facing appliances. Hunting guidance and indicators are included."
+    },
+    {
+      "id": "wiz-storm", "cat": "research", "short": "Wiz",
+      "title": "ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors",
+      "org": "Wiz Research", "date": "2026-10-22",
+      "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "summary": "Shows how the agent goes after the sign-in services Okta, Microsoft Entra and Amazon Cognito, and what it leaves behind in the logs. It lists IP addresses and user agent strings."
+    },
+    {
+      "id": "huntress-cw", "cat": "research", "also": ["incident"], "short": "Huntress",
+      "title": "AI, Scripts, Operator: Inside the ConnectWise Attack",
+      "org": "Huntress", "date": "2026-10",
+      "url": "https://www.huntress.com/blog/connectwise-attack-ai",
+      "summary": "The same incident seen from inside affected Microsoft 365 tenants. It suggests alerts worth building, such as an application identity that assigns itself the Global Administrator role, and recommends keeping a baseline of how each vendor application normally behaves."
+    },
+    {
+      "id": "aws-madpot", "cat": "research", "short": "Amazon",
+      "title": "Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents",
+      "org": "Amazon Threat Intelligence", "date": "2026-11-13",
+      "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+      "summary": "Amazon's decoy sensors captured requests from ARTEX agents between 3 October and 5 November 2026. The advice is to assume exposed secrets will be found quickly, to bring AI applications and model endpoints under normal production controls, and to watch for unexpected AI spending."
+    },
+    {
+      "id": "censys", "cat": "research", "short": "Censys",
+      "title": "ARTEX: Agentic Asbestos",
+      "org": "Censys", "date": "2026-11-05",
+      "url": "https://censys.com/blog/artex-agentic-asbestos/",
+      "summary": "An internet-wide count of exposed ARTEX control consoles, with 1,465 hosts seen on 4 November 2026. It helps you recognize attacker infrastructure and suggests checking outbound logs for unfamiliar AI model proxies and resellers."
+    },
+    {
+      "id": "checkpoint", "cat": "research", "short": "Check Point",
+      "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+      "org": "Check Point Research", "date": "2026-11-05",
+      "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+      "summary": "Three financially motivated campaigns, taken apart step by step. The weaknesses used were ordinary ones, including hardcoded administrator passwords, missing authentication, weak credentials and overly permissive storage."
+    },
+    {
+      "id": "akamai", "cat": "research", "short": "Akamai",
+      "title": "What ARTEX Reveals About Overlooked Attack Surfaces",
+      "org": "Akamai", "date": "2026-10-23",
+      "url": "https://www.akamai.com/blog/ai/what-artex-reveals-about-overlooked-attack-surfaces",
+      "summary": "The lessons for APIs, drawn from the South Korean breaches. It recommends finding every API you run, checking each for authentication gaps and exposed sensitive data, and watching runtime behavior for abuse."
+    },
+    {
+      "id": "sophos", "cat": "research", "also": ["detect"], "short": "Sophos",
+      "title": "ARTEX: Attackers apply agentic AI",
+      "org": "Sophos X-Ops", "date": "2026-11-10",
+      "url": "https://www.sophos.com/en-us/blog/artex-attackers-apply-agentic-ai",
+      "summary": "Clues to hunt for on servers, including the naming pattern of temporary files and the markers agents use to confirm a command ran. It closes with five recommended actions, such as auditing third-party app consents and automating the first response."
+    },
+    {
+      "id": "elastic", "cat": "research", "also": ["detect"], "short": "Elastic",
+      "title": "Inside the loop: Five AI attack frameworks that never ask permission",
+      "org": "Elastic Security Labs", "date": "2026-11",
+      "url": "https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex",
+      "summary": "Compares ARTEX with four similar frameworks after reading their source code, and publishes a hunting query for bursts of tool activity. It is helpful if you want detections that outlast any one framework."
+    },
+    {
+      "id": "csa", "cat": "research", "short": "Cloud Security Alliance",
+      "title": "The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)",
+      "org": "Cloud Security Alliance", "date": "2026-11-25",
+      "url": "https://cloudsecurityalliance.org/artifacts/aof",
+      "summary": "A strategy briefing for security leaders, written by the alliance's community of chief information security officers. It includes a risk register, a list of controls and immediate action items, and it is free to download."
+    },
+    {
+      "id": "badbyte", "cat": "research", "short": "BadByte",
+      "title": "ARTEX Backdoor: 7,946 Pulls of a Trojanized Docker Image Handing Out Root Shells",
+      "org": "BadByte", "date": "2026-11-04",
+      "url": "https://badbyte.io/artex-backdoor-docker-image/",
+      "summary": "A warning for anyone tempted to study the tool. A tampered copy gave its author full control of every machine that installed it, so treat unofficial mirrors and prebuilt images as hostile."
+    },
+
+    {
+      "id": "td-repo", "cat": "detect", "short": "ThreatDefence",
+      "title": "agentic-attack-detections",
+      "org": "ThreatDefence, on GitHub", "date": "",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "summary": "Open rules under the MIT license: hunting queries for Microsoft Sentinel and Defender XDR, plus Sigma, Suricata, YARA and Zeek content and indicator feeds for ARTEX and similar frameworks. The maintainers say every rule should be treated as experimental until it has run on your own data."
+    },
+    {
+      "id": "mmd-pack", "cat": "detect", "short": "MalwareMustDie",
+      "title": "ARTEX misuse detection pack",
+      "org": "MalwareMustDie, on GitHub", "date": "",
+      "url": "https://github.com/unixfreaxjp/malwaremustdie/blob/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara/README.md",
+      "summary": "A community pack in many formats: Suricata, Snort, Sigma, Microsoft Sentinel queries, osquery, YARA and STIX 2.1. Its indicator list records a source and an expiry date for every entry, which is the right habit for addresses that change hands."
+    },
+    {
+      "id": "td-article", "cat": "detect", "short": "ThreatDefence hunts",
+      "title": "ARTEX Agentic Attack Framework: Detection and Hunting",
+      "org": "ThreatDefence", "date": "2026-11-16",
+      "url": "https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting",
+      "summary": "More than twenty numbered hunts with example queries, and the list is still growing. The first nine cover identity, web and cloud logs, and the next seven cover servers, endpoints and what happens after the agents get in."
+    },
+    {
+      "id": "xint", "cat": "detect", "short": "Xint",
+      "title": "ARTEX Case Study and Defense Guide",
+      "org": "Xint", "date": "",
+      "url": "https://xint.io/resources/artex-case-study-and-defense-guide",
+      "summary": "Xint ran ARTEX in a lab, measured every trace it left, and turned the results into a free detection ruleset and a defense guide, with the South Korean bank breaches as the case study."
+    },
+    {
+      "id": "harness", "cat": "detect", "short": "Harness",
+      "title": "An ARTEX threat hunt across customer API traffic",
+      "org": "Harness", "date": "2026-11-13",
+      "url": "https://www.harness.io/blog/an-artex-threat-hunt-across-customer-api-traffic",
+      "summary": "What a real hunt across seven customer environments looked like, with advice on prioritizing sensitive endpoints and reconstructing sessions."
+    },
+    {
+      "id": "prophet", "cat": "detect", "short": "Prophet Security",
+      "title": "ARTEX AI Attacks: How to Check Identity, Cloud, Web and AI Gateway Logs",
+      "org": "Prophet Security", "date": "2026-11-25",
+      "url": "https://www.prophetsecurity.ai/blog/artex-ai-attacks",
+      "summary": "A walk through each log source and what to look for in it. It reminds readers to treat a user agent match as a lead, since anyone can set a user agent and authorized testers run ARTEX too."
+    },
+    {
+      "id": "socprime", "cat": "detect", "short": "SOC Prime",
+      "title": "ARTEX Detection: Hunting the AI Pentest Framework Turned Attack Platform",
+      "org": "SOC Prime", "date": "2026-11-17",
+      "url": "https://socprime.com/blog/artex-detection-hunting-the-ai-pentest-framework-turned-attack-platform/",
+      "summary": "Behaviors worth alerting on across web, identity, endpoint, cloud and network logs. The mitigation advice includes rate limits by account, session and API key, and credentials that expire quickly."
+    },
+
+    {
+      "id": "ncsc-asset", "cat": "harden", "short": "NCSC asset management",
+      "title": "Asset management",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/guidance/asset-management",
+      "summary": "How to build and keep an inventory of what you own. Agents begin by mapping everything they can reach, so this is the first job."
+    },
+    {
+      "id": "ncsc-easm", "cat": "harden", "short": "NCSC attack surface",
+      "title": "External attack surface management (EASM) buyer's guide",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/guidance/external-attack-surface-management-buyers-guide",
+      "summary": "How to choose a tool or service that finds your internet-facing systems, including the ones you have forgotten."
+    },
+    {
+      "id": "ncsc-ztna", "cat": "harden", "short": "NCSC zero trust",
+      "title": "Zero Trust Network Access (ZTNA)",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/collection/zero-trust/zero-trust-network-access-ztna",
+      "summary": "How to make a service reachable only by authenticated users, which takes it out of an agent's view altogether."
+    },
+    {
+      "id": "ncsc-vuln", "cat": "harden", "short": "NCSC vulnerability management",
+      "title": "Vulnerability management",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/collection/vulnerability-management",
+      "summary": "How to find, prioritize and fix vulnerabilities, starting with the systems that face the internet."
+    },
+    {
+      "id": "ncsc-api", "cat": "harden", "short": "NCSC API security",
+      "title": "Securing HTTP-based APIs",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/collection/securing-http-based-apis",
+      "summary": "The NCSC's guidance on designing and running secure APIs, which its advice on agentic attacks points to directly."
+    },
+    {
+      "id": "owasp-api", "cat": "harden", "short": "OWASP",
+      "title": "OWASP API Security Top 10",
+      "org": "OWASP", "date": "",
+      "url": "https://owasp.org/API-Security/",
+      "summary": "The ten most critical API security risks. It works well as a review checklist for partner portals and mobile backends."
+    },
+    {
+      "id": "ncsc-logging", "cat": "harden", "short": "NCSC logging",
+      "title": "Introduction to logging for security purposes",
+      "org": "UK National Cyber Security Centre", "date": "",
+      "url": "https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes",
+      "summary": "What to collect and keep so that you can detect an incident, investigate it and recover from it."
+    },
+    {
+      "id": "gh-push", "cat": "harden", "short": "GitHub push protection",
+      "title": "Push protection",
+      "org": "GitHub Docs", "date": "",
+      "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+      "summary": "A GitHub feature that blocks a push containing a password or key before it reaches the repository."
+    },
+    {
+      "id": "ms-workload-ca", "cat": "harden", "short": "Microsoft workload identities",
+      "title": "Conditional Access for workload identities",
+      "org": "Microsoft Learn", "date": "",
+      "url": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "summary": "Lets you block application sign-ins that come from unexpected locations or carry elevated risk."
+    },
+    {
+      "id": "ms-basic-auth", "cat": "harden", "short": "Microsoft App Service",
+      "title": "Disable basic authentication in Azure App Service deployments",
+      "org": "Microsoft Learn", "date": "",
+      "url": "https://learn.microsoft.com/azure/app-service/configure-basic-auth-disable",
+      "summary": "Removes username and password access to the publishing endpoints that the FBI advisory singles out."
+    },
+    {
+      "id": "ms-disruption", "cat": "harden", "short": "Microsoft attack disruption",
+      "title": "Automatic attack disruption in Microsoft Defender",
+      "org": "Microsoft Learn", "date": "",
+      "url": "https://learn.microsoft.com/defender-xdr/automatic-attack-disruption",
+      "summary": "Contains compromised accounts and devices without waiting for a person, which matters when an attack can reach privileged access within hours."
+    },
+    {
+      "id": "canarytokens", "cat": "harden", "short": "Canarytokens",
+      "title": "Canarytokens",
+      "org": "Thinkst Applied Research", "date": "",
+      "url": "https://canarytokens.org/",
+      "summary": "A free tool for planting tripwires around your network. You are notified as soon as one is triggered."
+    },
+    {
+      "id": "sentinel-honey", "cat": "harden", "short": "Sentinel HoneyTokens",
+      "title": "Microsoft Sentinel Deception (HoneyTokens) Solution",
+      "org": "Microsoft, on GitHub", "date": "",
+      "url": "https://github.com/Azure/Azure-Sentinel/tree/master/Solutions/HoneyTokens",
+      "summary": "Shows how to plant decoy keys and secrets in Azure Key Vault. Microsoft's ARTEX guidance points to it as a way to give agents attractive but worthless targets."
+    },
+    {
+      "id": "mitre-engage", "cat": "harden", "short": "MITRE Engage",
+      "title": "MITRE Engage",
+      "org": "MITRE", "date": "",
+      "url": "https://engage.mitre.org/",
+      "summary": "A framework for planning deception and other ways of engaging an adversary, useful when you move beyond a few tripwires."
+    },
+
+    {
+      "id": "connectwise", "cat": "incident", "short": "ConnectWise",
+      "title": "Cloud Backup (formerly known as SkyKick) Service Interruption",
+      "org": "ConnectWise Trust Center", "date": "2026-11-19",
+      "url": "https://www.connectwise.com/company/trust/advisories",
+      "summary": "The vendor's running advisory, updated from 16 October to 19 November 2026, with restoration and re-authorization steps and a list of questions and answers. ConnectWise notes that finding one of the application IDs in your tenant does not by itself establish a compromise."
+    },
+
+    {
+      "id": "fbi-field", "cat": "report", "short": "FBI field offices",
+      "title": "FBI field offices",
+      "org": "Federal Bureau of Investigation", "date": "",
+      "url": "https://www.fbi.gov/contact-us/field-offices",
+      "summary": "The FBI advisory asks organizations to report suspected ARTEX activity to their local field office."
+    },
+    {
+      "id": "ic3", "cat": "report", "short": "IC3",
+      "title": "Internet Crime Complaint Center (IC3)",
+      "org": "Federal Bureau of Investigation", "date": "",
+      "url": "https://www.ic3.gov/",
+      "summary": "The FBI's online reporting channel, named in the advisory as the alternative to a field office."
+    },
+    {
+      "id": "cisa-report", "cat": "report", "short": "CISA",
+      "title": "CISA incident reporting",
+      "org": "US Cybersecurity and Infrastructure Security Agency", "date": "",
+      "url": "https://www.cisa.gov/report",
+      "summary": "A secure web form for reporting computer security incidents to CISA."
+    },
+
+    {
+      "id": "news-record", "cat": "news", "short": "The Record",
+      "title": "FBI flash alert says Artex tool automating cyberattacks at 'machine speed'",
+      "org": "The Record", "date": "2026-11",
+      "url": "https://therecord.media/artex-ai-tool-fbi-flash-alert",
+      "summary": "A clear account of the FBI advisory with links to the earlier reporting on South Korea, Japan and ConnectWise."
+    },
+    {
+      "id": "news-techcrunch", "cat": "news", "short": "TechCrunch",
+      "title": "FBI says Artex AI open source hacking tool used to breach networks in 'under three hours'",
+      "org": "TechCrunch", "date": "2026-11-16",
+      "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/",
+      "summary": "The shortest plain-language version, suitable for sharing with people outside security."
+    },
+    {
+      "id": "news-ic-fbi", "cat": "news", "short": "Industrial Cyber",
+      "title": "FBI warns hackers weaponizing ARTEX AI framework to automate attacks on energy, manufacturing, telecom",
+      "org": "Industrial Cyber", "date": "2026-11-17",
+      "url": "https://industrialcyber.co/industrial-cyber-attacks/fbi-warns-hackers-weaponizing-artex-ai-framework-to-automate-attacks-on-energy-manufacturing-telecom/",
+      "summary": "A detailed summary of the advisory's recommendations for readers who would rather not open the PDF."
+    },
+    {
+      "id": "news-infosec", "cat": "news", "short": "Infosecurity Magazine",
+      "title": "NCSC Shares Guidance to Tackle Agentic Threat From ARTEX-Like Tools",
+      "org": "Infosecurity Magazine", "date": "2026-11-25",
+      "url": "https://www.infosecurity-magazine.com/news/ncsc-tips-tackle-agentic-threat/",
+      "summary": "A short report on the NCSC guidance and the weaknesses it says are being exploited."
+    },
+    {
+      "id": "news-darkreading", "cat": "news", "short": "Dark Reading",
+      "title": "Artex: The AI Pen-Test Tool Hackers Turned into a Weapon",
+      "org": "Dark Reading", "date": "2026-11-10",
+      "url": "https://www.darkreading.com/cyberattacks-data-breaches/artex-ai-pen-test-tool-hackers-weapon",
+      "summary": "Covers the forks of the framework and the similar tools that remain available."
+    }
+  ],
+  "checklist": [
+    {
+      "group": "Know and shrink what is exposed",
+      "items": [
+        {
+          "id": "expose-inventory",
+          "do": "List every application that faces the internet, including the forgotten ones.",
+          "why": "Agents map everything reachable and then work through it. The FBI names partner and supplier portals, mobile backends, employee apps, legacy services and third-party integrations as the systems that get less attention and get hit first.",
+          "sources": ["fbi-flash", "ncsc-agentic", "ncsc-asset"]
+        },
+        {
+          "id": "expose-admin",
+          "do": "Take management interfaces off the public internet.",
+          "why": "Cloud administration, application publishing endpoints, hypervisors, backup platforms and network device management belong on trusted networks or dedicated administrative paths.",
+          "sources": ["fbi-flash", "gtig-mandiant", "ms-basic-auth"]
+        },
+        {
+          "id": "expose-ztna",
+          "do": "Put what is left behind sign-in wherever you can.",
+          "why": "The NCSC suggests an identity-aware proxy, VPN-only access or mutual TLS certificates, so that most services are visible only to staff and partners.",
+          "sources": ["ncsc-agentic", "ncsc-ztna"]
+        },
+        {
+          "id": "expose-patch",
+          "do": "Patch internet-facing systems quickly and watch for configuration drift.",
+          "why": "Agents can test known flaws across many targets in minutes. Access settings that have quietly moved away from their original design are part of the same problem.",
+          "sources": ["ncsc-agentic", "ncsc-vuln"]
+        }
+      ]
+    },
+    {
+      "group": "Protect identities, keys and secrets",
+      "items": [
+        {
+          "id": "id-secrets",
+          "do": "Hunt for secrets in code, pipelines, container images and configuration, and rotate anything you find.",
+          "why": "Microsoft watched an agent go from scanning GitHub to taking data from a key vault in five minutes. Turn on push protection so new secrets never reach a repository.",
+          "sources": ["fbi-flash", "ms-secrets", "gh-push"]
+        },
+        {
+          "id": "id-workload",
+          "do": "Treat application identities and API keys like privileged users.",
+          "why": "Give each one an owner, the least access it needs, a short lifetime and limits on where it can sign in from. Mandiant notes that a long-lived key that works from anywhere can turn a single leak into large-scale data access very quickly.",
+          "sources": ["gtig-mandiant", "ms-defenders", "ms-workload-ca"]
+        },
+        {
+          "id": "id-mfa",
+          "do": "Require multifactor authentication for everyone, with phishing-resistant methods for administrators.",
+          "why": "Also remove default credentials and ban weak passwords. In one campaign Microsoft recorded more than 151,000 failed sign-ins, peaking at 2,900 a minute.",
+          "sources": ["ms-defenders", "ncsc-agentic"]
+        },
+        {
+          "id": "id-consent",
+          "do": "Review third-party application consents and remove the ones you no longer use.",
+          "why": "The ConnectWise case reached customers through an application they had already authorized. Monitor new credentials, role assignments and consent grants on every application.",
+          "sources": ["fbi-flash", "sophos", "ms-storm0940"]
+        }
+      ]
+    },
+    {
+      "group": "Make applications and APIs hard to iterate against",
+      "items": [
+        {
+          "id": "app-ratelimit",
+          "do": "Rate-limit by account, token and session as well as by IP address.",
+          "why": "Agents rotate through proxies and VPNs, so blocking addresses alone does little. Look at behavior too: varied requests, rapid failures and rapid retries.",
+          "sources": ["ncsc-agentic", "ncsc-api", "owasp-api"]
+        },
+        {
+          "id": "app-authz",
+          "do": "Enforce authorization on the server and alert on unusual record access.",
+          "why": "On partner and employee portals, the FBI recommends alerting on sequential lookups and on unusually large numbers of records in one session, and returning only the fields an operation needs.",
+          "sources": ["fbi-flash", "akamai"]
+        },
+        {
+          "id": "app-errors",
+          "do": "Give nothing away in error messages.",
+          "why": "An agent reads every error and uses it to shape the next attempt. Keep stack traces, database errors and internal paths in your own logs.",
+          "sources": ["fbi-flash", "ncsc-agentic", "gtig-mandiant"]
+        },
+        {
+          "id": "app-signup",
+          "do": "Slow down account creation and add bot challenges to the flows most open to abuse.",
+          "why": "If anyone can create an account in seconds, account-based limits are easy to walk around. Make sure the underlying API enforces the challenge as well as the web page.",
+          "sources": ["ncsc-agentic"]
+        }
+      ]
+    },
+    {
+      "group": "Detect at machine speed",
+      "items": [
+        {
+          "id": "det-logs",
+          "do": "Collect and keep the logs you would need.",
+          "why": "That means sign-ins for people and applications, cloud management activity, web and API requests, and endpoint activity. You cannot spot unusual behavior without enough history to compare against.",
+          "sources": ["gtig-mandiant", "ncsc-logging"]
+        },
+        {
+          "id": "det-behavior",
+          "do": "Alert on behavior first and on names second.",
+          "why": "Bursts of varied requests, high error rates, rapid retries, an application signing in from a new network, and sudden runs of management calls are durable signals. Tool names and IP addresses change easily.",
+          "sources": ["ms-defenders", "gtig-mandiant", "td-repo"]
+        },
+        {
+          "id": "det-egress",
+          "do": "Restrict and watch outbound traffic from servers.",
+          "why": "Look for new destinations such as webhook services, tunnelling platforms, public file-sharing sites and AI model services that the server has no reason to contact.",
+          "sources": ["gtig-mandiant", "censys"]
+        },
+        {
+          "id": "det-decoys",
+          "do": "Plant tripwires and decoys.",
+          "why": "An agent searches exhaustively, so a fake credential that no real user should touch gives a high-confidence alert. Decoys and tarpits also use up the attacker's time and budget.",
+          "sources": ["ncsc-agentic", "ms-finance", "canarytokens"]
+        }
+      ]
+    },
+    {
+      "group": "Contain first, then investigate",
+      "items": [
+        {
+          "id": "ir-auto",
+          "do": "Agree in advance which containment steps may run automatically.",
+          "why": "Disabling an application identity, revoking sessions or isolating a host should run from a playbook, with an analyst confirming afterwards. Some intrusions reached privileged access in under three hours.",
+          "sources": ["sophos", "elastic", "ms-disruption"]
+        },
+        {
+          "id": "ir-evidence",
+          "do": "Preserve evidence before you make changes you cannot undo.",
+          "why": "Export sign-in and audit records early, and avoid deleting a compromised application as a first response. Do not let exports hold up urgent containment.",
+          "sources": ["fbi-flash", "ms-storm0940"]
+        },
+        {
+          "id": "ir-redteam",
+          "do": "Tell your security operations team about your own testers.",
+          "why": "If your red team uses agentic tools, register their infrastructure and tool names so that authorized activity stands out from the real thing.",
+          "sources": ["sophos"]
+        }
+      ]
+    }
+  ]
+}
