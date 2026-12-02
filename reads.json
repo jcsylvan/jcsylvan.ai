@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-25",
+  "updated": "2026-12-02",
   "articles": [
     {
       "id": "2026-05-30-ai",
@@ -1450,6 +1450,69 @@
       "source": "arXiv · 2611.30809",
       "url": "https://arxiv.org/abs/2611.30809",
       "summary": "Reviews how gallium behaves at germanium surfaces, where epitaxial hyperdoping with substitutional Ga makes germanium superconducting—earlier ion-implanted films were clouded by Ga-rich precipitates. Comparing Ga on Ge(001) and Ge(111) with other dopants, it also proposes that subsurface Ga could supply holes to correlated tin adatom lattices, echoing boron's role in superconducting Sn layers on silicon."
+    },
+    {
+      "id": "2026-12-02-ai",
+      "date": "2026-12-02",
+      "category": "AI",
+      "title": "AGIBenchmark: Evaluating General-Purpose AI Agents in Dynamic Stateful Environments",
+      "source": "arXiv · 2611.40700",
+      "url": "https://arxiv.org/abs/2611.40700",
+      "summary": "Introduces a benchmark of twenty-four synthetic task families across eight daily, enterprise, and technical scenario groups that tests whether agents finish jobs when information is revised mid-task or an action's outcome is ambiguous. Variants feed the same final obligations with and without an explicit correction, and in state-changing tasks leave it unclear whether an operation took effect."
+    },
+    {
+      "id": "2026-12-02-semiconductors",
+      "date": "2026-12-02",
+      "category": "Semiconductors",
+      "title": "Breaking the Myth of Four-Tier Stacked Transistors for Logic: an Investigation from Process to Device and Block-Level PPA",
+      "source": "arXiv · 2611.23806",
+      "url": "https://arxiv.org/abs/2611.23806",
+      "summary": "Builds a dual-sided four-tier transistor-stacking process and a design-technology co-optimization framework under 2A-node rules, then asks whether the density gain survives to the block level. On an Ibex RISC-V core the stacked architecture cuts area by only 12.8% against a 40% nominal cell-height reduction, while running 10.9% slower at equal power."
+    },
+    {
+      "id": "2026-12-02-biotechnology",
+      "date": "2026-12-02",
+      "category": "Biotechnology",
+      "title": "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models",
+      "source": "arXiv · 2611.40569",
+      "url": "https://arxiv.org/abs/2611.40569",
+      "summary": "Masked language modeling reshaped biological sequence models, but continuous lab measurements are still handled by pointwise regression or crude numerical tokenization. POMA treats categorical masked prediction and mean squared error as cases of one masked likelihood objective, keeping full predictive distributions and linking pretrained models through unit-invariant likelihood ratios across molecules, proteins, antibodies, single-cell omics, and regulatory genomics."
+    },
+    {
+      "id": "2026-12-02-sustainable-energy",
+      "date": "2026-12-02",
+      "category": "Sustainable Energy",
+      "title": "Resource Adequacy with Renewables and Storage -- Part II: Numerical Validation and the Capacity Accreditation Gap",
+      "source": "arXiv · 2611.41255",
+      "url": "https://arxiv.org/abs/2611.41255",
+      "summary": "Tests a two-term decomposition of unserved energy against four years of hourly Spanish system data, separating the power-limited shortfall that classical outage convolution captures from the energy-limited shortfall of an emptied storage reservoir. It argues that accrediting batteries by formula—continuous energy divided by four, capped at power rating—misses the energy-limited term that dominates reliability risk."
+    },
+    {
+      "id": "2026-12-02-defense-tech",
+      "date": "2026-12-02",
+      "category": "Defense Tech",
+      "title": "Contracting for Volatility: Allocating U.S. Export Control Risk in Chip Design Licenses",
+      "source": "SSRN",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7710918",
+      "summary": "Argues that EDA and semiconductor IP licenses should allocate export control risk through a public set of modular default clauses rather than generic compliance boilerplate, given how often the rules move. The proposed clauses rest on information forcing, proportional suspension, and reversible remedies, each mapped to the Export Administration Regulations provision it serves."
+    },
+    {
+      "id": "2026-12-02-quantum-computing",
+      "date": "2026-12-02",
+      "category": "Quantum Computing",
+      "title": "Error-tolerant gate set for single-ion logical qubits",
+      "source": "arXiv · 2611.40935",
+      "url": "https://arxiv.org/abs/2611.40935",
+      "summary": "Entangling gates act through shared motion and so produce correlated errors that no single-atom code had yet protected against. Working with spin-cat qubits encoded in individual trapped ions, the authors demonstrate an entangling gate whose own errors the code can flag or fix, reporting 99.97% of errors converted to detected erasures and a post-selected logical infidelity near 2e-5."
+    },
+    {
+      "id": "2026-12-02-materials-science",
+      "date": "2026-12-02",
+      "category": "Materials Science",
+      "title": "Competing magnetism and weakly anisotropic superconductivity in pressurized single-crystal La3Ni2O7",
+      "source": "arXiv · 2611.39741",
+      "url": "https://arxiv.org/abs/2611.39741",
+      "summary": "Uses polarization-resolved electronic Raman spectroscopy to track how magnetism and superconductivity evolve with pressure in single-crystal bilayer nickelate La3Ni2O7. A competing double-Q magnetic and charge instability strengthens toward the pressure-induced structural transition and then vanishes as superconductivity sets in, with the measured gap structure pointing to anisotropic s-wave pairing."
     }
   ]
 }
