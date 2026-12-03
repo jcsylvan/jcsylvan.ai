@@ -393,7 +393,76 @@ function dataTests(data, engine) {
 
 // Extra scenarios beyond the examples in the data file. Same shape as examples[].expect:
 // { name, answers, expect: { stages, banner, layers, markings, notMarkings, handling, lights, stop } }
-const SCENARIOS = [];
+const BASE = { classified: "no", kind: "technical", public: "none" };
+const SCENARIOS = [
+  {
+    name: "a full stack with NOFORN",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "yes", origin: "contract", cuiMarked: "guide", cuiCategories: ["cti"], cuiDissem: ["noforn"], owner: "ours", destination: "dod", dataType: "tech-noncom", funding: "private" }),
+    expect: {
+      stages: { export: "itar-technical-data", government: "cui", ownership: "dfars-limited-rights" },
+      layers: { itar: "applies", ear: "clear", cui: "applies", proprietary: "applies" },
+      banner: "CUI//SP-CTI/SP-EXPT//NOFORN",
+      markings: ["m-cui-banner", "m-cui-block", "m-itar-notice", "m-dfars-limited"],
+      notMarkings: ["m-ear-notice", "m-prop-legend"],
+      lights: { "us-employee": "ok", "foreign-employee": "stop", "foreign-company": "stop", public: "stop" }
+    }
+  },
+  {
+    name: "an EAR99 design kept in house",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "none", owner: "ours", destination: "internal", secret: "yes" }),
+    expect: {
+      stages: { export: "ear99", government: "gov-none", ownership: "trade-secret" },
+      layers: { itar: "clear", ear: "applies", cui: "clear", proprietary: "applies" },
+      markings: ["m-prop-legend"], notMarkings: ["m-cui-banner", "m-itar-notice"],
+      lights: { "us-employee": "ok", public: "stop" }
+    }
+  },
+  {
+    name: "published information carries nothing",
+    answers: { classified: "no", kind: "technical", public: "published", origin: "none" },
+    expect: {
+      layers: { itar: "clear", ear: "clear", cui: "clear", proprietary: "clear" },
+      notMarkings: ["m-cui-banner", "m-itar-notice", "m-ear-notice", "m-prop-legend"],
+      lights: { "us-employee": "ok", "foreign-employee": "ok", "us-supplier": "ok", "foreign-company": "ok", government: "ok", cloud: "ok", public: "ok" }
+    }
+  },
+  { name: "not sure whether it is classified", answers: { classified: "unsure" }, expect: { stop: "classified-stop" } },
+  {
+    name: "someone else's listed drawing going to another company",
+    answers: Object.assign({}, BASE, { jurisdiction: "eccn", required: "yes", origin: "none", owner: "third", destination: "company" }),
+    expect: {
+      stages: { export: "ear-listed", ownership: "third-party" },
+      layers: { itar: "clear", ear: "applies", proprietary: "applies" },
+      markings: ["m-third-party"], notMarkings: ["m-prop-legend"],
+      lights: { "us-supplier": "stop", "foreign-company": "stop", public: "stop" }
+    }
+  },
+  {
+    name: "contract information nobody has labeled",
+    answers: { classified: "no", kind: "business", public: "none", origin: "contract", cuiMarked: "unsure", owner: "ours", destination: "internal", secret: "no" },
+    expect: { stages: { government: "cui-unsure" }, layers: { cui: "open", itar: "clear", ear: "clear" }, markings: ["m-cui-hold"], notMarkings: ["m-cui-banner"], lights: { public: "stop" } }
+  },
+  {
+    name: "a government document with a distribution statement",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "yes", origin: "gov", cuiMarked: "dist", cuiCategories: ["cti"], distLetter: "D", owner: "government" }),
+    expect: {
+      stages: { government: "cui", ownership: "prop-government" },
+      layers: { itar: "applies", cui: "applies", proprietary: "clear" },
+      banner: "CUI//SP-CTI/SP-EXPT", markings: ["m-dist-statement", "m-cui-banner"],
+      lights: { "foreign-employee": "stop", public: "stop" }
+    }
+  },
+  {
+    name: "small business research data for a defense customer",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "contract", cuiMarked: "none", owner: "ours", destination: "dod", dataType: "tech-noncom", funding: "sbir" }),
+    expect: { stages: { government: "fci", ownership: "dfars-sbir-rights" }, layers: { proprietary: "applies" }, markings: ["m-dfars-sbir"], notMarkings: ["m-dfars-limited", "m-cui-banner"] }
+  },
+  {
+    name: "a USML item where the document holds no know-how",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "no", origin: "none", owner: "ours", destination: "internal", secret: "yes" }),
+    expect: { stages: { export: "itar-unconfirmed" }, layers: { itar: "check", ear: "clear" }, lights: { "foreign-employee": "stop" } }
+  }
+];
 
 function runScenario(engine, name, answers, expect) {
   const r = engine.evaluate(answers, { today: "2026-12-03" });
@@ -420,7 +489,7 @@ function scenarioTests(data, engine) {
     check(ex.label && ex.blurb && ex.expect, "example " + ex.id + " has a label, a blurb and an expect block");
     runScenario(engine, ex.id, ex.answers, ex.expect || {});
   });
-  SCENARIOS.forEach((s) => runScenario(engine, s.name, s.answers, s.expect));
+  SCENARIOS.forEach((s) => runScenario(engine, "extra, " + s.name, s.answers, s.expect));
 }
 
 /* ------------------------------------------------------------------ run */
