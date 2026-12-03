@@ -19,6 +19,9 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const ControlStack = require(path.join(ROOT, "control-stack.js"));
 const VERBOSE = process.argv.includes("--verbose");
+// --data=<file> checks another data file, for example a draft, in place of control-stack.json.
+const DATA_ARG = process.argv.find(function (a) { return a.indexOf("--data=") === 0; });
+const DATA_FILE = DATA_ARG ? path.resolve(DATA_ARG.slice(7)) : path.join(__dirname, "..", "control-stack.json");
 
 let section = "", passed = 0, failed = 0;
 const tally = {};
@@ -69,6 +72,7 @@ function fixture() {
         { id: "go", when: { q: "secret", is: "no" } }] },
       { id: "export", verdicts: [
         { id: "x-itar", when: { q: "item", is: "usml" }, title: "ITAR", summary: "On the list.",
+          basis: [{ text: "Both.", cite: "c-one" }, { text: "ITAR only.", layer: "itar" }, { text: "EAR only.", layer: "ear" }],
           sets: [{ layer: "itar", status: "applies" }, { layer: "ear", status: "clear", title: "No EAR", summary: "One or the other." }],
           markings: ["m-legend", "m-legend"], handling: ["h-itar-access"] },
         { id: "x-ear", when: { q: "item", is: "ccl" },
@@ -147,6 +151,8 @@ function engineTests() {
   same(r.stages, { gate: "go", export: "x-itar", government: "g-cui", ownership: "o-ours" }, "first matching verdict wins in each stage");
   same(r.layers.map((l) => l.status), ["applies", "clear", "applies", "applies"], "layer statuses come from sets");
   check(r.layers[1].title === "No EAR" && r.layers[0].title === "ITAR", "a set's own title wins, the verdict title is the fallback");
+  same(r.layers[0].basis.map(function (b) { return b.text; }), ["Both.", "ITAR only."], "a basis line that names a layer shows on that layer only");
+  same(r.layers[1].basis.map(function (b) { return b.text; }), ["Both.", "EAR only."], "a basis line with no layer shows on every layer the verdict sets");
   check(r.cui.banner === "CUI//SP-CTI/SP-EXPT/PROPIN//NOFORN/FEDCON", "banner: Specified first with SP-, alphabetical, then controls in data order", r.cui.banner);
   check(r.cui.categories.find((c) => c.id === "EXPT").auto === true, "autoWhen adds a category that was not ticked");
   same(r.markings.map((m) => m.id), ["m-banner", "m-block", "m-legend", "m-footer"], "markings: slot order, no repeats, own-when and verdict-listed both included");
@@ -423,7 +429,7 @@ engineTests();
 let data = null, engine = null;
 start("data");
 try {
-  data = JSON.parse(fs.readFileSync(path.join(ROOT, "control-stack.json"), "utf8"));
+  data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   engine = ControlStack.create(data);
   check(true, "control-stack.json parses and the engine accepts it");
 } catch (e) {

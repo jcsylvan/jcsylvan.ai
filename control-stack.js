@@ -319,8 +319,11 @@
 
   // ---------- Building the result ----------
 
-  function basisOf(verdict) {
-    return listOf(verdict.basis).filter(isObj).map(function (b) { return { text: b.text, cite: b.cite || null }; });
+  // A basis line may name the one layer it supports. A line with no layer supports every layer the verdict sets.
+  function basisOf(verdict, layerId) {
+    return listOf(verdict.basis).filter(function (b) {
+      return isObj(b) && (layerId == null || b.layer == null || b.layer === layerId);
+    }).map(function (b) { return { text: b.text, cite: b.cite || null }; });
   }
 
   // One state per layer, in data order. A later stage may overwrite an earlier one. Unset means pending.
@@ -329,7 +332,7 @@
     matched.forEach(function (v) {
       listOf(v.sets).forEach(function (set) {
         state[set.layer] = { status: set.status, verdictId: v.id, title: set.title || v.title || "",
-          summary: set.summary || v.summary || "", basis: basisOf(v) };
+          summary: set.summary || v.summary || "", basis: basisOf(v, set.layer) };
       });
     });
     return model.data.layers.map(function (layer) {
