@@ -1,0 +1,1058 @@
+{
+  "placeholder": true,
+  "updated": "2026-12-03",
+  "regsAsOf": "2026-12-03",
+  "note": "PLACEHOLDER DATA. Every question, verdict, marking, rule and citation in this file is stand-in text written to exercise the engine and the page layout. None of it has been checked against a primary source and none of it may be relied on. The verified content replaces this file. The finished tool is a first-pass sorting aid for study. It does not make a commodity jurisdiction or classification determination and it is not legal advice.",
+
+  "layers": [
+    { "id": "itar", "name": "ITAR", "long": "International Traffic in Arms Regulations",
+      "agency": "Department of State, Directorate of Defense Trade Controls",
+      "authority": "22 CFR parts 120 to 130", "color": "#c41e3a",
+      "plain": "Placeholder. Protects technical data about items on the United States Munitions List from reaching foreign persons without approval.",
+      "cite": "c-itar-120-33" },
+    { "id": "ear", "name": "EAR", "long": "Export Administration Regulations",
+      "agency": "Department of Commerce, Bureau of Industry and Security",
+      "authority": "15 CFR parts 730 to 774", "color": "#ff5800",
+      "plain": "Placeholder. Controls dual-use and less sensitive military technology by item, destination, end user and end use.",
+      "cite": "c-ear-734-3" },
+    { "id": "cui", "name": "CUI", "long": "Controlled Unclassified Information",
+      "agency": "National Archives and Records Administration, Information Security Oversight Office",
+      "authority": "32 CFR part 2002", "color": "#8e5bd0",
+      "plain": "Placeholder. Government information that a law, regulation or government-wide policy says must be safeguarded, with Federal Contract Information as its lower tier.",
+      "cite": "c-cui-2002-4" },
+    { "id": "proprietary", "name": "Proprietary", "long": "Proprietary information",
+      "agency": "The owner, backed by contract terms and trade secret law",
+      "authority": "Contract terms, 18 U.S.C. 1836, FAR and DFARS data rights clauses", "color": "#3d8bfd",
+      "plain": "Placeholder. Information a company keeps secret because the secrecy is worth money.",
+      "cite": "c-dtsa-1839" }
+  ],
+
+  "citations": {
+    "c-eo-13526": { "label": "Executive Order 13526", "title": "Classified National Security Information", "url": "https://www.archives.gov/isoo/policy-documents/cnsi-eo.html", "checked": "2026-12-03" },
+    "c-nispom-117": { "label": "32 CFR part 117", "title": "National Industrial Security Program Operating Manual", "url": "https://www.ecfr.gov/current/title-32/part-117", "checked": "2026-12-03" },
+    "c-itar-120-33": { "label": "22 CFR 120.33", "title": "Technical data", "url": "https://www.ecfr.gov/current/title-22/section-120.33", "checked": "2026-12-03" },
+    "c-itar-120-34": { "label": "22 CFR 120.34", "title": "Public domain", "url": "https://www.ecfr.gov/current/title-22/section-120.34", "checked": "2026-12-03" },
+    "c-itar-120-50": { "label": "22 CFR 120.50", "title": "Export", "url": "https://www.ecfr.gov/current/title-22/section-120.50", "checked": "2026-12-03" },
+    "c-itar-120-54": { "label": "22 CFR 120.54", "title": "Activities that are not exports, reexports, retransfers, or temporary imports", "url": "https://www.ecfr.gov/current/title-22/section-120.54", "checked": "2026-12-03" },
+    "c-itar-122-5": { "label": "22 CFR 122.5", "title": "Maintenance of records by registrants", "url": "https://www.ecfr.gov/current/title-22/section-122.5", "checked": "2026-12-03" },
+    "c-itar-127-1": { "label": "22 CFR 127.1", "title": "Violations", "url": "https://www.ecfr.gov/current/title-22/section-127.1", "checked": "2026-12-03" },
+    "c-itar-127-12": { "label": "22 CFR 127.12", "title": "Voluntary disclosures", "url": "https://www.ecfr.gov/current/title-22/section-127.12", "checked": "2026-12-03" },
+    "c-ear-734-3": { "label": "15 CFR 734.3", "title": "Items subject to the EAR", "url": "https://www.ecfr.gov/current/title-15/section-734.3", "checked": "2026-12-03" },
+    "c-ear-734-7": { "label": "15 CFR 734.7", "title": "Published", "url": "https://www.ecfr.gov/current/title-15/section-734.7", "checked": "2026-12-03" },
+    "c-ear-734-13": { "label": "15 CFR 734.13", "title": "Export", "url": "https://www.ecfr.gov/current/title-15/section-734.13", "checked": "2026-12-03" },
+    "c-ear-734-18": { "label": "15 CFR 734.18", "title": "Activities that are not exports, reexports, or transfers", "url": "https://www.ecfr.gov/current/title-15/section-734.18", "checked": "2026-12-03" },
+    "c-ear-758-6": { "label": "15 CFR 758.6", "title": "Destination control statement and other information furnished to consignees", "url": "https://www.ecfr.gov/current/title-15/section-758.6", "checked": "2026-12-03" },
+    "c-ear-762-6": { "label": "15 CFR 762.6", "title": "Period of retention", "url": "https://www.ecfr.gov/current/title-15/section-762.6", "checked": "2026-12-03" },
+    "c-ear-764-3": { "label": "15 CFR 764.3", "title": "Sanctions", "url": "https://www.ecfr.gov/current/title-15/section-764.3", "checked": "2026-12-03" },
+    "c-cui-2002-4": { "label": "32 CFR 2002.4", "title": "Definitions", "url": "https://www.ecfr.gov/current/title-32/section-2002.4", "checked": "2026-12-03" },
+    "c-cui-2002-14": { "label": "32 CFR 2002.14", "title": "Safeguarding", "url": "https://www.ecfr.gov/current/title-32/section-2002.14", "checked": "2026-12-03" },
+    "c-cui-2002-16": { "label": "32 CFR 2002.16", "title": "Accessing and disseminating", "url": "https://www.ecfr.gov/current/title-32/section-2002.16", "checked": "2026-12-03" },
+    "c-cui-2002-20": { "label": "32 CFR 2002.20", "title": "Marking", "url": "https://www.ecfr.gov/current/title-32/section-2002.20", "checked": "2026-12-03" },
+    "c-cui-registry": { "label": "CUI Registry", "title": "Category list and limited dissemination controls", "url": "https://www.archives.gov/cui/registry/category-list", "checked": "2026-12-03" },
+    "c-dodi-5200-48": { "label": "DoD Instruction 5200.48", "title": "Controlled Unclassified Information", "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/520048p.PDF", "checked": "2026-12-03" },
+    "c-dodi-5230-24": { "label": "DoD Instruction 5230.24", "title": "Distribution Statements on DoD Technical Information", "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/523024p.PDF", "checked": "2026-12-03" },
+    "c-nist-800-171": { "label": "NIST SP 800-171", "title": "Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations", "url": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final", "checked": "2026-12-03" },
+    "c-far-52-204-21": { "label": "FAR 52.204-21", "title": "Basic Safeguarding of Covered Contractor Information Systems", "url": "https://www.acquisition.gov/far/52.204-21", "checked": "2026-12-03" },
+    "c-far-52-215-1": { "label": "FAR 52.215-1", "title": "Instructions to Offerors, Competitive Acquisition", "url": "https://www.acquisition.gov/far/52.215-1", "checked": "2026-12-03" },
+    "c-far-52-227-14": { "label": "FAR 52.227-14", "title": "Rights in Data, General", "url": "https://www.acquisition.gov/far/52.227-14", "checked": "2026-12-03" },
+    "c-dfars-7012": { "label": "DFARS 252.204-7012", "title": "Safeguarding Covered Defense Information and Cyber Incident Reporting", "url": "https://www.acquisition.gov/dfars/252.204-7012", "checked": "2026-12-03" },
+    "c-dfars-7013": { "label": "DFARS 252.227-7013", "title": "Rights in Technical Data, Other Than Commercial Products and Commercial Services", "url": "https://www.acquisition.gov/dfars/252.227-7013", "checked": "2026-12-03" },
+    "c-dfars-7014": { "label": "DFARS 252.227-7014", "title": "Rights in Other Than Commercial Computer Software and Software Documentation", "url": "https://www.acquisition.gov/dfars/252.227-7014", "checked": "2026-12-03" },
+    "c-dfars-7018": { "label": "DFARS 252.227-7018", "title": "Rights in Data under the Small Business Innovation Research Program", "url": "https://www.acquisition.gov/dfars/252.227-7018", "checked": "2026-12-03" },
+    "c-dtsa-1836": { "label": "18 U.S.C. 1836", "title": "Civil proceedings for trade secret misappropriation", "url": "https://www.govinfo.gov/link/uscode/18/1836", "checked": "2026-12-03" },
+    "c-dtsa-1839": { "label": "18 U.S.C. 1839", "title": "Definitions, including trade secret", "url": "https://www.govinfo.gov/link/uscode/18/1839", "checked": "2026-12-03" }
+  },
+
+  "passes": [
+    { "id": "gate", "title": "First, the stop sign", "blurb": "One question decides whether this tool may look at the item at all." },
+    { "id": "what", "title": "What it is", "blurb": "Two questions about the kind of information and whether the world can already read it." },
+    { "id": "export", "title": "Export controls", "blurb": "These questions sort technical information between the two export regimes." },
+    { "id": "government", "title": "Government information", "blurb": "These questions find out whether a federal contract puts a safeguarding duty on it." },
+    { "id": "ownership", "title": "Who owns it", "blurb": "These questions find out whose secret it is and which legend it needs before it leaves the building." }
+  ],
+
+  "questions": [
+    {
+      "id": "classified", "pass": "gate", "type": "single",
+      "text": "Is any of it classified, or marked Confidential, Secret or Top Secret?",
+      "help": "Look at the top and bottom of every page and at the cover sheet. A stamp that says SECRET counts even if you think it is out of date.",
+      "cite": ["c-eo-13526"],
+      "options": [
+        { "id": "yes", "label": "Yes", "hint": "It carries a classification marking or came from a classified system.", "note": "Classified information is outside this tool. Placeholder note.", "cite": "c-eo-13526" },
+        { "id": "no", "label": "No", "hint": "Nothing on it or about it suggests classification.", "note": "The item is unclassified, so the sort can continue. Placeholder note." },
+        { "id": "unsure", "label": "I am not sure", "hint": "Some of it might be, or the marking is unclear.", "note": "An unclear classification is treated as classified until a security officer says otherwise. Placeholder note.", "cite": "c-nispom-117" }
+      ]
+    },
+    {
+      "id": "kind", "pass": "what", "type": "single",
+      "text": "What kind of information is it?",
+      "help": "Pick the closest fit. A drawing with a price list stapled to it is a mix.",
+      "options": [
+        { "id": "technical", "label": "Technical information", "hint": "Drawings, specifications, models, test data, build or repair instructions, analyses, software and source code.", "note": "Technical information can fall under export controls. Placeholder note.", "cite": "c-itar-120-33" },
+        { "id": "business", "label": "Business information", "hint": "Prices, costs, plans, customer lists, proposals.", "note": "Business information is outside the export control definitions of technical data and technology. Placeholder note." },
+        { "id": "personal", "label": "Information about identifiable people", "hint": "Names with home addresses, personnel files, medical details.", "note": "Personal information raises privacy duties and sits outside the export control definitions. Placeholder note." },
+        { "id": "mix", "label": "A mix of these", "hint": "At least part of it is technical.", "note": "A mixed item is sorted by its most controlled part. Placeholder note." }
+      ]
+    },
+    {
+      "id": "public", "pass": "what", "type": "single",
+      "text": "Is it already lawfully public?",
+      "help": "Public means anyone can get it without restriction, for example a journal article or a patent. A leak does not count.",
+      "cite": ["c-itar-120-34", "c-ear-734-7"],
+      "options": [
+        { "id": "published", "label": "Published", "hint": "In a book, a journal, a library, a patent or at an open conference.", "note": "Published information is generally outside both export regimes. Placeholder note.", "cite": "c-ear-734-7" },
+        { "id": "released", "label": "Approved for public release", "hint": "The government office that owns it cleared it for release.", "note": "A government release decision takes the information out of the controls. Placeholder note.", "cite": "c-itar-120-34" },
+        { "id": "research", "label": "Fundamental research", "hint": "University style research meant for open publication.", "note": "Fundamental research results that will be published are generally outside the controls. Placeholder note." },
+        { "id": "general", "label": "General principles or basic marketing", "hint": "What schools teach, or a brochure that says what a product does.", "note": "General scientific principles and basic marketing descriptions are outside the technical data definition. Placeholder note." },
+        { "id": "none", "label": "None of these", "hint": "It has not been released to the public.", "note": "Nothing has taken the information out of the controls yet. Placeholder note." }
+      ]
+    },
+    {
+      "id": "jurisdiction", "pass": "export", "type": "single",
+      "text": "What is the information about?",
+      "help": "Ask which list the underlying item sits on. The engineer who owns the part number or the export compliance office usually knows.",
+      "showIf": { "all": [ { "q": "kind", "in": ["technical", "mix"] }, { "q": "public", "is": "none" } ] },
+      "options": [
+        { "id": "usml", "label": "An item on the U.S. Munitions List", "hint": "A defense article, for example a military radar or a missile part.", "note": "The item is described on the U.S. Munitions List, so the ITAR is the regime to test. Placeholder note.", "cite": "c-itar-120-33" },
+        { "id": "series600", "label": "A 600 series or 9x515 item", "hint": "A less sensitive military or spacecraft item on the Commerce Control List.", "note": "The item moved from the munitions list to the Commerce Control List and keeps tight controls. Placeholder note.", "cite": "c-ear-734-3" },
+        { "id": "eccn", "label": "Another listed item", "hint": "It has an Export Control Classification Number such as 5D002.", "note": "The item has a classification number on the Commerce Control List. Placeholder note.", "cite": "c-ear-734-3" },
+        { "id": "ear99", "label": "An EAR99 item", "hint": "Subject to the EAR and on no list.", "note": "EAR99 items need a licence only for a short list of destinations, end users and end uses. Placeholder note.", "cite": "c-ear-734-3" },
+        { "id": "unknown", "label": "Nobody has classified it yet", "hint": "No one has worked out which list it belongs to.", "note": "Until someone classifies the item, the safe course is to treat the information as controlled. Placeholder note." }
+      ]
+    },
+    {
+      "id": "required", "pass": "export", "type": "single",
+      "text": "Is it the know-how needed to design, build, repair, test or operate the item?",
+      "help": "A torque value on an assembly drawing is know-how. A sentence that says the unit weighs four kilograms and bolts to a rack is a general description.",
+      "showIf": { "q": "jurisdiction", "in": ["usml", "series600", "eccn"] },
+      "cite": ["c-itar-120-33"],
+      "options": [
+        { "id": "yes", "label": "Yes, it is know-how", "hint": "Someone could use it to make, fix or run the item.", "note": "Information required for design, production, repair or operation meets the technical data test. Placeholder note.", "cite": "c-itar-120-33" },
+        { "id": "no", "label": "No, it only describes what the item does", "hint": "Top level function, size, weight, appearance.", "note": "A general description may fall outside the definition, and the call belongs to the export compliance office. Placeholder note." }
+      ]
+    },
+    {
+      "id": "usml", "pass": "export", "type": "text", "optional": true,
+      "text": "Which U.S. Munitions List category, if you know it?",
+      "help": "It goes into the export warning. Leave it blank and the marking shows a prompt in its place.",
+      "showIf": { "q": "jurisdiction", "is": "usml" },
+      "placeholder": "XI(d)", "placeholderLabel": "USML category", "maxLength": 20, "field": "usml"
+    },
+    {
+      "id": "eccn", "pass": "export", "type": "text", "optional": true,
+      "text": "Which Export Control Classification Number, if you know it?",
+      "help": "Five characters, for example 9E610. It goes into the export notice.",
+      "showIf": { "q": "jurisdiction", "in": ["series600", "eccn"] },
+      "placeholder": "9E610", "placeholderLabel": "ECCN", "maxLength": 10, "field": "eccn"
+    },
+    {
+      "id": "origin", "pass": "government", "type": "single",
+      "text": "How is it connected to a government contract?",
+      "help": "Think about where it came from. A specification the customer sent you is one thing. Your own catalogue that you also sell to the government is another.",
+      "cite": ["c-cui-2002-4"],
+      "options": [
+        { "id": "gov", "label": "The government gave it to us", "hint": "Furnished under a contract, a solicitation or an agreement.", "note": "Information the government provides under a contract can carry a safeguarding duty. Placeholder note.", "cite": "c-cui-2002-4" },
+        { "id": "contract", "label": "We made or collected it to perform a government contract", "hint": "Deliverables, test results, design work the contract pays for.", "note": "Information created for the government under a contract can be CUI when the contract says so. Placeholder note.", "cite": "c-cui-2002-4" },
+        { "id": "own", "label": "It is our own, and merely used on or delivered under a contract", "hint": "Existing company data that the contract did not pay for.", "note": "A company's own information is CUI only when a contract makes it so. Placeholder note." },
+        { "id": "none", "label": "It has nothing to do with a government contract", "hint": "Purely commercial work.", "note": "With no federal contract in the picture, neither CUI nor Federal Contract Information can attach. Placeholder note." }
+      ]
+    },
+    {
+      "id": "cuiMarked", "pass": "government", "type": "single",
+      "text": "What tells you how the government wants it protected?",
+      "help": "Check the document itself first, then the contract and its security classification guide. An old header that says For Official Use Only is a legacy marking.",
+      "showIf": { "q": "origin", "in": ["gov", "contract"] },
+      "cite": ["c-cui-2002-20"],
+      "options": [
+        { "id": "marked", "label": "It is marked CUI", "hint": "A banner that starts with CUI or CONTROLLED.", "note": "A CUI banner means an agency has designated the information. Placeholder note.", "cite": "c-cui-2002-20" },
+        { "id": "dist", "label": "It carries a distribution statement B to F", "hint": "A block that begins DISTRIBUTION STATEMENT and limits who may receive it.", "note": "A limited distribution statement on defense technical information signals Controlled Technical Information. Placeholder note.", "cite": "c-dodi-5230-24" },
+        { "id": "legacy", "label": "It has a legacy marking", "hint": "For Official Use Only, Sensitive But Unclassified and the like.", "note": "A legacy marking is a flag to ask, and it does not settle the question by itself. Placeholder note.", "cite": "c-dodi-5200-48" },
+        { "id": "guide", "label": "The contract or its classification guide calls it CUI", "hint": "The paperwork names the information even though the page is unmarked.", "note": "A contract that identifies the information as CUI makes it CUI whether or not anyone has marked it yet. Placeholder note." },
+        { "id": "none", "label": "None of these", "hint": "Nothing marks it and nothing in the contract names it.", "note": "Unmarked, unnamed contract information that is not meant for the public is Federal Contract Information. Placeholder note.", "cite": "c-far-52-204-21" },
+        { "id": "unsure", "label": "I am not sure", "hint": "Nobody has checked the contract yet.", "note": "Until someone reads the contract, the safe course is to protect it as CUI. Placeholder note." }
+      ]
+    },
+    {
+      "id": "cuiCategories", "pass": "government", "type": "multi",
+      "text": "Which of these descriptions fit?",
+      "help": "Tick every one that fits. Each maps to a category in the government's CUI Registry, and the categories build the banner.",
+      "showIf": { "q": "cuiMarked", "in": ["marked", "dist", "guide"] },
+      "cite": ["c-cui-registry"],
+      "options": [
+        { "id": "cti", "label": "Technical information with military or space application", "hint": "Engineering drawings, specifications, test data for a defense program.", "note": "This fits the Controlled Technical Information category. Placeholder note.", "cite": "c-cui-registry" },
+        { "id": "expt", "label": "Export controlled information", "hint": "Unclassified information whose export could hurt national security.", "note": "This fits the Export Controlled category. Placeholder note.", "cite": "c-cui-registry" },
+        { "id": "dcrit", "label": "Security details of defense critical infrastructure", "hint": "Vulnerabilities of sites and systems the Department of Defense depends on.", "note": "This fits the DoD Critical Infrastructure Security Information category. Placeholder note." },
+        { "id": "prvcy", "label": "Personal information about people", "hint": "Records that identify an individual.", "note": "This fits the General Privacy category. Placeholder note." },
+        { "id": "propin", "label": "A company's business secrets held by the government", "hint": "Cost and pricing data, another contractor's proposal.", "note": "This fits the General Proprietary Business Information category. Placeholder note." },
+        { "id": "procure", "label": "Procurement and acquisition details", "hint": "Source selection plans, bid evaluations.", "note": "This fits the General Procurement and Acquisition category. Placeholder note." },
+        { "id": "other", "label": "Something else, or I cannot tell", "hint": "The contract says CUI and none of the rows above fit.", "note": "No category could be picked, so the banner shows CUI alone until the contracting officer names one. Placeholder note." }
+      ]
+    },
+    {
+      "id": "cuiDissem", "pass": "government", "type": "multi", "optional": true,
+      "text": "Does it carry a limited dissemination control?",
+      "help": "These are extra limits the agency adds after the categories, for example NOFORN. Most CUI has none, so leaving this blank is normal.",
+      "showIf": { "stage": "government", "is": "cui" },
+      "cite": ["c-cui-registry"],
+      "options": [
+        { "id": "noforn", "label": "NOFORN", "hint": "No foreign dissemination.", "note": "The agency barred release to foreign governments and foreign nationals. Placeholder note." },
+        { "id": "fedonly", "label": "FED ONLY", "hint": "Federal employees only.", "note": "The agency limited the information to federal employees. Placeholder note." },
+        { "id": "fedcon", "label": "FEDCON", "hint": "Federal employees and contractors only.", "note": "The agency limited the information to federal employees and contractors. Placeholder note." },
+        { "id": "nocon", "label": "NOCON", "hint": "No dissemination to contractors.", "note": "The agency barred release to contractors. Placeholder note." },
+        { "id": "dlonly", "label": "DL ONLY", "hint": "Only the people or bodies on an attached list.", "note": "The agency limited the information to a named distribution list. Placeholder note." }
+      ]
+    },
+    {
+      "id": "org", "pass": "government", "type": "text", "optional": true,
+      "text": "Which government office controls it?",
+      "help": "The office that designated the information goes on the first line of the designation block. Use the office name, never a person's private details.",
+      "showIf": { "stage": "government", "is": "cui" },
+      "placeholder": "Example Program Office", "placeholderLabel": "Controlling office", "maxLength": 60, "field": "org"
+    },
+    {
+      "id": "poc", "pass": "government", "type": "text", "optional": true,
+      "text": "Who is the point of contact?",
+      "help": "A role mailbox or a desk phone number is better than a name, because people move on.",
+      "showIf": { "stage": "government", "is": "cui" },
+      "placeholder": "cui-office@example.gov", "placeholderLabel": "Point of contact", "maxLength": 60, "field": "poc"
+    },
+    {
+      "id": "distLetter", "pass": "government", "type": "text", "optional": true,
+      "text": "Which distribution statement letter is on it?",
+      "help": "One letter from B to F. It is the first thing after the words DISTRIBUTION STATEMENT.",
+      "showIf": { "q": "cuiMarked", "is": "dist" },
+      "placeholder": "D", "placeholderLabel": "Letter B to F", "maxLength": 1, "field": "distLetter"
+    },
+    {
+      "id": "distReason", "pass": "government", "type": "text", "optional": true,
+      "text": "What reason does the statement give?",
+      "help": "The statement names a reason such as Critical Technology or Export Controlled. Copy it as written.",
+      "showIf": { "q": "cuiMarked", "is": "dist" },
+      "placeholder": "Critical Technology", "placeholderLabel": "Reason", "maxLength": 60, "field": "distReason"
+    },
+    {
+      "id": "distOffice", "pass": "government", "type": "text", "optional": true,
+      "text": "Which office handles other requests?",
+      "help": "The statement ends by naming the office that decides on wider release.",
+      "showIf": { "q": "cuiMarked", "is": "dist" },
+      "placeholder": "Example Program Office, Building 1", "placeholderLabel": "Controlling DoD office", "maxLength": 80, "field": "distOffice"
+    },
+    {
+      "id": "owner", "pass": "ownership", "type": "single",
+      "text": "Whose information is it?",
+      "help": "Ownership follows who created it or paid for it. A supplier's drawing in your files still belongs to the supplier.",
+      "options": [
+        { "id": "ours", "label": "Ours", "hint": "The company created it or bought it outright.", "note": "The company owns the information and decides how to protect it. Placeholder note." },
+        { "id": "third", "label": "Another company's, held under an agreement", "hint": "Received under a nondisclosure agreement, a licence or a subcontract.", "note": "The agreement with the owner sets the rules, and they travel with the information. Placeholder note." },
+        { "id": "government", "label": "The government's", "hint": "The government created it or owns it under the contract.", "note": "Government-owned information is protected by government markings, and no company legend belongs on it. Placeholder note." },
+        { "id": "public", "label": "Nobody's, because it is public", "hint": "Anyone may use it freely.", "note": "Public information cannot be anyone's secret. Placeholder note." }
+      ]
+    },
+    {
+      "id": "secret", "pass": "ownership", "type": "single",
+      "text": "Is it valuable because it is not generally known, and does the owner take real steps to keep it secret?",
+      "help": "Real steps look like access lists, nondisclosure agreements and marked files. A recipe everyone in the trade knows fails the first half.",
+      "showIf": { "q": "owner", "in": ["ours", "third"] },
+      "cite": ["c-dtsa-1839"],
+      "options": [
+        { "id": "yes", "label": "Yes to both", "hint": "It has value from secrecy and it is actually guarded.", "note": "Both halves of the trade secret test are met. Placeholder note.", "cite": "c-dtsa-1839" },
+        { "id": "no", "label": "No", "hint": "It is widely known, or nobody protects it.", "note": "Without value from secrecy and reasonable protection, trade secret law gives little cover. Placeholder note.", "cite": "c-dtsa-1839" }
+      ]
+    },
+    {
+      "id": "destination", "pass": "ownership", "type": "single",
+      "text": "Where is it going?",
+      "help": "The legend depends on the trip. The same drawing needs one marking in a proposal and a different one as a contract deliverable.",
+      "showIf": { "all": [ { "q": "owner", "in": ["ours", "third"] }, { "q": "secret", "is": "yes" } ] },
+      "options": [
+        { "id": "internal", "label": "It is staying inside the company", "hint": "No outside recipient.", "note": "Internal use needs a company marking and access limits. Placeholder note." },
+        { "id": "proposal", "label": "Into a proposal to the government", "hint": "A bid, a quotation, a white paper.", "note": "Proposal data is protected by the proposal legend when the offeror applies it. Placeholder note.", "cite": "c-far-52-215-1" },
+        { "id": "dod", "label": "A deliverable under a Department of Defense contract", "hint": "The contract lists it as data to be delivered.", "note": "Defense deliverables follow the DFARS data rights clauses and their exact legends. Placeholder note.", "cite": "c-dfars-7013" },
+        { "id": "civilian", "label": "A deliverable under a civilian agency contract", "hint": "For example a contract with NASA or the Department of Energy.", "note": "Civilian agency deliverables follow the FAR data rights clause and its notices. Placeholder note.", "cite": "c-far-52-227-14" },
+        { "id": "company", "label": "To another company", "hint": "A supplier, a partner or a customer.", "note": "Disclosure to another company needs an agreement in place first. Placeholder note." }
+      ]
+    },
+    {
+      "id": "funding", "pass": "ownership", "type": "single",
+      "text": "Who paid to develop the item it describes?",
+      "help": "Follow the money for the development work itself. A product built on company research budget is private expense even if the government later buys it.",
+      "showIf": { "q": "destination", "in": ["dod", "civilian"] },
+      "cite": ["c-dfars-7013"],
+      "options": [
+        { "id": "private", "label": "Exclusively private expense", "hint": "No government contract paid for any of the development.", "note": "Development exclusively at private expense supports the most restrictive legend. Placeholder note.", "cite": "c-dfars-7013" },
+        { "id": "mixed", "label": "Mixed funding", "hint": "Partly company money and partly government money.", "note": "Mixed funding gives the government purpose rights for a set number of years. Placeholder note.", "cite": "c-dfars-7013" },
+        { "id": "government", "label": "Exclusively government funds", "hint": "A contract paid for all of it.", "note": "Development exclusively with government funds gives the government unlimited rights. Placeholder note.", "cite": "c-dfars-7013" },
+        { "id": "sbir", "label": "A Small Business Innovation Research award", "hint": "Or a Small Business Technology Transfer award.", "note": "Data generated under these awards gets its own protection period. Placeholder note.", "cite": "c-dfars-7018" }
+      ]
+    },
+    {
+      "id": "dataType", "pass": "ownership", "type": "single",
+      "text": "What form does the deliverable take?",
+      "help": "Technical data is recorded information such as drawings and manuals. Computer software is the code itself. Commercial means it is sold to the general public.",
+      "showIf": { "all": [ { "q": "destination", "in": ["dod", "civilian"] }, { "not": { "q": "funding", "is": "government" } } ] },
+      "options": [
+        { "id": "tech-noncom", "label": "Technical data, noncommercial", "hint": "Drawings, specifications, manuals for an item made for the government.", "note": "Noncommercial technical data takes the limited rights legend when privately funded. Placeholder note.", "cite": "c-dfars-7013" },
+        { "id": "sw-noncom", "label": "Computer software, noncommercial", "hint": "Source code or executables written for the government.", "note": "Noncommercial software takes the restricted rights legend when privately funded. Placeholder note.", "cite": "c-dfars-7014" },
+        { "id": "tech-com", "label": "Technical data for a commercial product", "hint": "The manual that ships with a catalogue item.", "note": "Commercial technical data is delivered with the rights the public gets. Placeholder note." },
+        { "id": "sw-com", "label": "Commercial computer software", "hint": "Licensed to the public under standard terms.", "note": "Commercial software is delivered under its standard licence. Placeholder note." }
+      ]
+    },
+    {
+      "id": "contract", "pass": "ownership", "type": "text", "optional": true,
+      "text": "What is the contract number?",
+      "help": "The rights legends start with it. A subcontract number goes here too if that is the contract you hold.",
+      "showIf": { "q": "destination", "in": ["dod", "civilian"] },
+      "placeholder": "ABC123-26-C-0001", "placeholderLabel": "Contract number", "maxLength": 40, "field": "contract"
+    },
+    {
+      "id": "contractor", "pass": "ownership", "type": "text", "optional": true,
+      "text": "What company name goes on the legend?",
+      "help": "Use the legal name of the owner as it appears on the contract or the agreement.",
+      "showIf": { "any": [ { "q": "destination", "in": ["proposal", "dod", "civilian"] }, { "stage": "ownership", "in": ["trade-secret", "third-party"] } ] },
+      "placeholder": "Example Supplier Inc.", "placeholderLabel": "Company name", "maxLength": 80, "field": "contractor"
+    }
+  ],
+
+  "stages": [
+    {
+      "id": "gate",
+      "verdicts": [
+        {
+          "id": "classified-stop",
+          "when": { "q": "classified", "in": ["yes", "unsure"] },
+          "stop": true,
+          "title": "Stop. This tool does not handle classified information.",
+          "summary": "Close this page and take the item to your Facility Security Officer, the person your company appoints to run its security program. Do not type, paste or describe any of the content here or anywhere else on an unclassified system. Placeholder summary.",
+          "basis": [
+            { "text": "Classified information is protected under its own system, with its own markings, storage and clearances. Placeholder basis.", "cite": "c-eo-13526" },
+            { "text": "A cleared contractor reports questions about classification to its Facility Security Officer. Placeholder basis.", "cite": "c-nispom-117" }
+          ],
+          "actions": ["a-fso"]
+        },
+        {
+          "id": "gate-clear",
+          "when": { "q": "classified", "is": "no" },
+          "title": "Not classified",
+          "summary": "Nothing suggests the item is classified, so the four unclassified regimes are the ones to test. Placeholder summary.",
+          "basis": [ { "text": "Unclassified information is outside the classified national security information system. Placeholder basis.", "cite": "c-eo-13526" } ],
+          "actions": [ { "id": "a-record", "when": true } ]
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "verdicts": [
+        {
+          "id": "export-not-technical",
+          "when": { "q": "kind", "in": ["business", "personal"] },
+          "title": "Outside the export control definitions",
+          "summary": "Prices, plans and personal records are not the technical information the two export regimes define. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "clear", "title": "Not technical data", "summary": "The ITAR controls technical data about defense articles. Business and personal information does not meet that definition. Placeholder summary." },
+            { "layer": "ear", "status": "clear", "title": "Not technology", "summary": "The EAR controls technology and software. Business and personal information does not meet those definitions. Placeholder summary." }
+          ],
+          "basis": [
+            { "text": "Technical data means information required for the design, production, operation or repair of a defense article. Placeholder basis.", "cite": "c-itar-120-33" },
+            { "text": "The EAR reaches items, and information only when it is technology or software. Placeholder basis.", "cite": "c-ear-734-3" }
+          ]
+        },
+        {
+          "id": "export-public",
+          "when": { "all": [ { "q": "kind", "in": ["technical", "mix"] }, { "q": "public", "in": ["published", "released", "research", "general"] } ] },
+          "title": "Public, so outside both export regimes",
+          "summary": "Information that is lawfully public, cleared for release, fundamental research or general teaching material is carved out of both sets of rules. Keep the proof that it is public. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "clear", "title": "Public domain", "summary": "Information in the public domain is excluded from the ITAR definition of technical data. Placeholder summary." },
+            { "layer": "ear", "status": "clear", "title": "Not subject to the EAR", "summary": "Published information and fundamental research results are not subject to the EAR. Placeholder summary." }
+          ],
+          "basis": [
+            { "text": "Public domain information is excluded from technical data. Placeholder basis.", "cite": "c-itar-120-34" },
+            { "text": "Published information is not subject to the EAR. Placeholder basis.", "cite": "c-ear-734-7" }
+          ]
+        },
+        {
+          "id": "itar-techdata",
+          "when": { "all": [ { "q": "jurisdiction", "is": "usml" }, { "q": "required", "is": "yes" } ] },
+          "title": "ITAR technical data",
+          "summary": "This is know-how about an item on the U.S. Munitions List. Showing it to a foreign person anywhere, including a colleague in the next office, is an export that needs approval from the Department of State first. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "applies", "title": "ITAR technical data", "summary": "The information is required for the design, production, repair or operation of a defense article, so every release to a foreign person needs a licence, an agreement or an exemption. Placeholder summary." },
+            { "layer": "ear", "status": "clear", "title": "Not subject to the EAR", "summary": "An item under the exclusive jurisdiction of the Department of State is not subject to the EAR. One regime at a time. Placeholder summary." }
+          ],
+          "basis": [
+            { "text": "Information required for the design, development, production, manufacture, assembly, operation, repair, testing, maintenance or modification of a defense article is technical data. Placeholder basis.", "cite": "c-itar-120-33" },
+            { "text": "Releasing technical data to a foreign person in the United States is an export. Placeholder basis.", "cite": "c-itar-120-50" },
+            { "text": "Items exclusively controlled by another agency are not subject to the EAR. Placeholder basis.", "cite": "c-ear-734-3" }
+          ],
+          "markings": [ "m-itar-warning", { "id": "m-dcs", "when": { "q": "destination", "is": "company" } } ],
+          "handling": [ "h-itar-access", "h-itar-foreign", "h-itar-storage", "h-itar-cloud", "h-itar-sending", "h-itar-sharing", "h-itar-records", "h-itar-incident", "h-itar-penalties" ],
+          "actions": [ "a-license", "a-mark" ]
+        },
+        {
+          "id": "ear-controlled",
+          "when": { "all": [ { "q": "jurisdiction", "in": ["series600", "eccn"] }, { "q": "required", "is": "yes" } ] },
+          "title": "EAR controlled technology",
+          "summary": "This is technology for an item with a classification number on the Commerce Control List. Whether a licence is needed depends on the number, the destination, the end user and the end use. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "clear", "title": "Not on the U.S. Munitions List", "summary": "The item is described on the Commerce Control List, so the ITAR does not reach it. Placeholder summary." },
+            { "layer": "ear", "status": "applies", "title": "EAR controlled technology", "summary": "The information is technology required for a listed item. Release to a foreign person inside the United States is a deemed export to that person's most recent country of citizenship or permanent residency. Placeholder summary." }
+          ],
+          "basis": [
+            { "text": "Technology for items on the Commerce Control List is subject to the EAR. Placeholder basis.", "cite": "c-ear-734-3" },
+            { "text": "Releasing technology to a foreign person in the United States is a deemed export. Placeholder basis.", "cite": "c-ear-734-13" }
+          ],
+          "markings": [ "m-ear-notice", { "id": "m-dcs", "when": { "q": "destination", "is": "company" } } ],
+          "handling": [ "h-ear-access", "h-ear-foreign", "h-ear-cloud", "h-ear-sending", "h-ear-sharing", "h-ear-records", "h-ear-incident", "h-ear-penalties" ],
+          "actions": [ "a-license", "a-mark" ]
+        },
+        {
+          "id": "ear99",
+          "when": { "q": "jurisdiction", "is": "ear99" },
+          "title": "EAR99",
+          "summary": "The item is subject to the EAR and sits on no list. Most releases need no licence. Embargoed destinations, restricted parties and prohibited end uses still do. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "clear", "title": "Not on the U.S. Munitions List", "summary": "An EAR99 item is by definition outside the U.S. Munitions List. Placeholder summary." },
+            { "layer": "ear", "status": "applies", "title": "EAR99 technology", "summary": "The information is subject to the EAR at the lowest level of control. Screen the destination, the end user and the end use before it leaves the country. Placeholder summary." }
+          ],
+          "basis": [ { "text": "Items subject to the EAR that are not listed on the Commerce Control List are designated EAR99. Placeholder basis.", "cite": "c-ear-734-3" } ],
+          "markings": [ { "id": "m-ear-notice", "when": false } ],
+          "handling": [ "h-ear99-foreign", "h-ear-records", "h-ear-penalties" ]
+        },
+        {
+          "id": "export-general",
+          "when": { "all": [ { "q": "jurisdiction", "in": ["usml", "series600", "eccn"] }, { "q": "required", "is": "no" } ] },
+          "title": "Probably a general description",
+          "summary": "A description of what a controlled item does, without the know-how to make or fix it, usually falls outside both definitions. The line is fine and the export compliance office draws it. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "check", "title": "Confirm it is only a general description", "summary": "General system descriptions are excluded from technical data. Ask the Empowered Official, the person your company authorises to sign export decisions, to confirm before it goes to a foreign person. Placeholder summary." },
+            { "layer": "ear", "status": "check", "title": "Confirm it is not required technology", "summary": "Only technology that is required for a listed item is controlled under its number. Ask the export compliance office to confirm. Placeholder summary." }
+          ],
+          "basis": [
+            { "text": "Basic marketing information on function or purpose and general system descriptions are not technical data. Placeholder basis.", "cite": "c-itar-120-33" },
+            { "text": "The EAR controls technology that is required for a listed item. Placeholder basis.", "cite": "c-ear-734-3" }
+          ],
+          "handling": [ "h-itar-foreign" ],
+          "actions": [ "a-classify" ]
+        },
+        {
+          "id": "export-open",
+          "when": { "q": "jurisdiction", "is": "unknown" },
+          "title": "Nobody has classified it yet",
+          "summary": "Until someone works out which list the item belongs to, treat the information as export controlled. That means no foreign person sees it and it does not leave the country. Placeholder summary.",
+          "sets": [
+            { "layer": "itar", "status": "open", "title": "Jurisdiction not decided", "summary": "The item could be on the U.S. Munitions List. Treat the information as ITAR technical data until the classification is done. Placeholder summary." },
+            { "layer": "ear", "status": "open", "title": "Classification not decided", "summary": "The item could be on the Commerce Control List. The classification will say which controls apply. Placeholder summary." }
+          ],
+          "basis": [ { "text": "An exporter must determine jurisdiction and classification before exporting. Placeholder basis.", "cite": "c-ear-734-3" } ],
+          "handling": [ "h-itar-access", "h-itar-foreign" ],
+          "actions": [ "a-classify" ]
+        }
+      ]
+    },
+    {
+      "id": "government",
+      "verdicts": [
+        {
+          "id": "gov-none",
+          "when": { "q": "origin", "is": "none" },
+          "title": "No government contract, no CUI",
+          "summary": "CUI and Federal Contract Information only exist where the government created the information or a contract or agreement covers it. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "clear", "title": "No federal connection", "summary": "The information was neither created by nor provided for the government under a contract, so it cannot be CUI. Placeholder summary." } ],
+          "basis": [ { "text": "CUI is information the government creates or possesses, or that an entity creates or possesses for or on behalf of the government. Placeholder basis.", "cite": "c-cui-2002-4" } ]
+        },
+        {
+          "id": "gov-own",
+          "when": { "q": "origin", "is": "own" },
+          "title": "Your own information on a government contract",
+          "summary": "Company-owned information does not become CUI just because a contract uses it. Read the contract to see whether it says otherwise. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "check", "title": "Check what the contract says", "summary": "Your own background data is normally outside CUI. The contracting officer, the government official with authority over the contract, can confirm whether any of it was designated. Placeholder summary." } ],
+          "basis": [ { "text": "Information an entity creates outside a government contract is not CUI unless an agreement brings it in. Placeholder basis.", "cite": "c-cui-2002-4" } ],
+          "actions": [ "a-check-contract" ]
+        },
+        {
+          "id": "cui",
+          "when": { "all": [ { "q": "origin", "in": ["gov", "contract"] }, { "q": "cuiMarked", "in": ["marked", "dist", "guide"] } ] },
+          "cui": true,
+          "title": "Controlled Unclassified Information",
+          "summary": "The government has designated this information, on the page or in the contract. Mark it, keep it on systems that meet the safeguarding standard, and share it only for a lawful government purpose. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "applies", "title": "Controlled Unclassified Information", "summary": "An agency designated the information as CUI. The banner goes on every page, the designation block goes on the first page, and the contract's safeguarding clause applies to every system that touches it. Placeholder summary." } ],
+          "basis": [
+            { "text": "Only the designating agency decides that information is CUI, and it tells contractors through markings and contract terms. Placeholder basis.", "cite": "c-cui-2002-4" },
+            { "text": "The banner marking is mandatory on every page of a document that contains CUI. Placeholder basis.", "cite": "c-cui-2002-20" }
+          ],
+          "markings": [
+            "m-cui-banner", "m-cui-block", "m-cui-footer",
+            { "id": "m-dist-statement", "when": { "q": "cuiMarked", "is": "dist" } },
+            { "id": "m-itar-warning", "when": { "stage": "export", "is": "itar-techdata" } }
+          ],
+          "handling": [
+            "h-cui-access", "h-cui-storage", "h-cui-cloud", "h-cui-sending", "h-cui-sharing", "h-cui-destroy", "h-cui-records", "h-cui-penalties",
+            { "id": "h-cui-noforn", "when": { "q": "cuiDissem", "has": "noforn" } },
+            { "id": "h-cui-incident", "when": { "q": "cuiCategories", "hasAny": ["cti", "expt", "dcrit"] } }
+          ],
+          "actions": [
+            "a-mark",
+            { "id": "a-confirm-category", "when": { "q": "cuiCategories", "has": "other" } },
+            { "id": "a-dissem-default", "when": { "q": "cuiDissem", "answered": false } }
+          ]
+        },
+        {
+          "id": "cui-legacy",
+          "when": { "all": [ { "q": "origin", "in": ["gov", "contract"] }, { "q": "cuiMarked", "is": "legacy" } ] },
+          "title": "A legacy marking, to be confirmed",
+          "summary": "For Official Use Only and similar markings predate the CUI program. Some of that material is CUI today and some is not. Do not add a CUI banner yourself. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "check", "title": "Legacy marking, ask before re-marking", "summary": "A legacy marking does not automatically make the information CUI. Protect it as CUI for now and ask the contracting officer whether it qualifies. Placeholder summary." } ],
+          "basis": [ { "text": "Legacy information is not automatically CUI and is re-marked only when the agency reviews it. Placeholder basis.", "cite": "c-dodi-5200-48" } ],
+          "handling": [ "h-cui-access", "h-cui-storage" ],
+          "actions": [ "a-ask-co" ]
+        },
+        {
+          "id": "cui-unsure",
+          "when": { "all": [ { "q": "origin", "in": ["gov", "contract"] }, { "q": "cuiMarked", "is": "unsure" } ] },
+          "title": "Nobody has checked the contract yet",
+          "summary": "Someone needs to read the contract and its attachments. Until then, protect the information as if it were CUI. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "open", "title": "Not yet decided", "summary": "The contract may or may not designate this information. Treat it as CUI until the contracting officer answers. Placeholder summary." } ],
+          "basis": [ { "text": "Agencies identify CUI to contractors in the contract. Placeholder basis.", "cite": "c-cui-2002-16" } ],
+          "handling": [ "h-cui-access", "h-cui-storage" ],
+          "actions": [ "a-ask-co" ]
+        },
+        {
+          "id": "fci",
+          "when": { "all": [ { "q": "origin", "in": ["gov", "contract"] }, { "q": "cuiMarked", "is": "none" } ] },
+          "title": "Federal Contract Information",
+          "summary": "Contract information that is not meant for public release and that nobody designated as CUI is Federal Contract Information. It needs basic safeguarding and no banner. Placeholder summary.",
+          "sets": [ { "layer": "cui", "status": "applies", "title": "Federal Contract Information, the lower tier", "summary": "This is not CUI. It is information provided by or generated for the government under a contract and not intended for public release, so the fifteen basic safeguarding requirements apply. Placeholder summary." } ],
+          "basis": [ { "text": "Federal Contract Information is information not intended for public release that is provided by or generated for the government under a contract. Placeholder basis.", "cite": "c-far-52-204-21" } ],
+          "markings": [ "m-fci-note" ],
+          "handling": [ "h-fci-access", "h-fci-storage" ]
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "verdicts": [
+        {
+          "id": "prop-public",
+          "when": { "q": "owner", "is": "public" },
+          "title": "Public, so nobody's secret",
+          "summary": "Information anyone may use cannot be proprietary. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "clear", "title": "Not proprietary", "summary": "Public information has no owner to protect it. Placeholder summary." } ],
+          "basis": [ { "text": "A trade secret must derive value from not being generally known. Placeholder basis.", "cite": "c-dtsa-1839" } ]
+        },
+        {
+          "id": "prop-government",
+          "when": { "q": "owner", "is": "government" },
+          "title": "Government-owned",
+          "summary": "The government's own information is protected by the government's markings. A company legend on it would be wrong. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "clear", "title": "Not a company's proprietary information", "summary": "The government owns it, so no company proprietary legend belongs on it. Follow the government markings. Placeholder summary." } ],
+          "basis": [ { "text": "Data first produced under a contract with unlimited government rights carries no restrictive legend. Placeholder basis.", "cite": "c-far-52-227-14" } ]
+        },
+        {
+          "id": "prop-not-secret",
+          "when": { "all": [ { "q": "owner", "in": ["ours", "third"] }, { "q": "secret", "is": "no" } ] },
+          "title": "Owned, and probably not a trade secret",
+          "summary": "Without value from secrecy and real steps to protect it, the law gives the owner little to stand on. A contract may still require confidentiality. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "check", "title": "Check for a contract duty", "summary": "The information fails the trade secret test. Read any agreement it came under, because a confidentiality clause can still bind you. Placeholder summary." } ],
+          "basis": [ { "text": "A trade secret requires reasonable measures to keep it secret and independent economic value from secrecy. Placeholder basis.", "cite": "c-dtsa-1839" } ]
+        },
+        {
+          "id": "proposal-data",
+          "when": { "q": "destination", "is": "proposal" },
+          "title": "Proprietary data in a proposal",
+          "summary": "The government will protect proposal data from disclosure outside the evaluation when the offeror marks the title page and each restricted sheet. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Proposal data", "summary": "Mark the title page with the proposal legend and each sheet you want protected with the short footer. Unmarked sheets may be disclosed. Placeholder summary." } ],
+          "basis": [ { "text": "Offerors that do not want data disclosed outside the government mark the title page and each restricted sheet. Placeholder basis.", "cite": "c-far-52-215-1" } ],
+          "markings": [ "m-proposal-legend", "m-proposal-footer" ],
+          "handling": [ "h-prop-access", "h-prop-storage", "h-prop-sharing", "h-prop-penalties" ]
+        },
+        {
+          "id": "unlimited-rights",
+          "when": { "all": [ { "q": "destination", "in": ["dod", "civilian"] }, { "q": "funding", "is": "government" } ] },
+          "title": "Probably unlimited rights",
+          "summary": "When the government paid for all of the development it normally gets unlimited rights, and a restrictive legend would be nonconforming. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "check", "title": "Confirm the government's rights", "summary": "Exclusively government funded development normally means unlimited rights. Ask the contracts office to confirm before removing or adding any legend. Placeholder summary." } ],
+          "basis": [ { "text": "The government has unlimited rights in technical data pertaining to items developed exclusively with government funds. Placeholder basis.", "cite": "c-dfars-7013" } ],
+          "actions": [ "a-check-contract" ]
+        },
+        {
+          "id": "government-purpose-rights",
+          "when": { "all": [ { "q": "destination", "is": "dod" }, { "q": "funding", "is": "mixed" } ] },
+          "title": "Government purpose rights",
+          "summary": "Mixed funding lets the government use the data for government purposes, including competition for government work, for a set period. Commercial use stays with the owner. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Government purpose rights", "summary": "Deliver the data with the government purpose rights legend and its expiration date. Without the legend the government may treat the data as unrestricted. Placeholder summary." } ],
+          "basis": [ { "text": "The government has government purpose rights in technical data pertaining to items developed with mixed funding. Placeholder basis.", "cite": "c-dfars-7013" } ],
+          "markings": [ "m-gpr-legend" ],
+          "handling": [ "h-prop-access", "h-prop-storage", "h-prop-sharing", "h-prop-records", "h-prop-penalties" ]
+        },
+        {
+          "id": "sbir-rights",
+          "when": { "all": [ { "q": "destination", "in": ["dod", "civilian"] }, { "q": "funding", "is": "sbir" } ] },
+          "title": "Small Business Innovation Research data rights",
+          "summary": "Data generated under one of these awards is protected from disclosure outside the government for a set period, if it carries the legend. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Small Business Innovation Research data rights", "summary": "Deliver the data with the program's rights legend. The protection period runs from the award. Placeholder summary." } ],
+          "basis": [ { "text": "The government receives limited rights in data generated under these awards for the protection period. Placeholder basis.", "cite": "c-dfars-7018" } ],
+          "markings": [ "m-sbir-legend" ],
+          "handling": [ "h-prop-access", "h-prop-storage", "h-prop-sharing", "h-prop-penalties" ]
+        },
+        {
+          "id": "limited-rights",
+          "when": { "all": [ { "q": "destination", "in": ["dod", "civilian"] }, { "q": "funding", "in": ["private", "mixed"] }, { "q": "dataType", "answered": true } ] },
+          "title": "Restricted data in a government deliverable",
+          "summary": "Privately developed data can be delivered with rights that keep it inside the government. The protection depends on the exact legend the clause prescribes, word for word. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Limited or restricted rights", "summary": "The item was developed at private expense, so the government may use the data inside the government and may not hand it to your competitors. Use the legend the clause prescribes and nothing else. Placeholder summary." } ],
+          "basis": [
+            { "text": "The government has limited rights in technical data pertaining to items developed exclusively at private expense. Placeholder basis.", "cite": "c-dfars-7013" },
+            { "text": "A contractor may only assert restrictions with the legends the clause authorises. Placeholder basis.", "cite": "c-dfars-7013" }
+          ],
+          "markings": [
+            { "id": "m-limited-rights", "when": { "all": [ { "q": "destination", "is": "dod" }, { "q": "dataType", "is": "tech-noncom" } ] } },
+            { "id": "m-restricted-rights", "when": { "all": [ { "q": "destination", "is": "dod" }, { "q": "dataType", "is": "sw-noncom" } ] } },
+            { "id": "m-far-limited", "when": { "all": [ { "q": "destination", "is": "civilian" }, { "q": "dataType", "in": ["tech-noncom", "sw-noncom"] } ] } },
+            { "id": "m-commercial-legend", "when": { "q": "dataType", "in": ["tech-com", "sw-com"] } }
+          ],
+          "handling": [ "h-prop-access", "h-prop-foreign", "h-prop-storage", "h-prop-cloud", "h-prop-sending", "h-prop-sharing", "h-prop-records", "h-prop-incident", "h-prop-penalties" ],
+          "actions": [ "a-mark" ]
+        },
+        {
+          "id": "third-party",
+          "when": { "all": [ { "q": "owner", "is": "third" }, { "q": "destination", "in": ["internal", "company"] } ] },
+          "title": "Another company's proprietary information",
+          "summary": "You hold it under an agreement, and the agreement decides who may see it, what it may be used for and when it goes back. Passing it on without permission is a breach. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Third-party proprietary information", "summary": "The owner's agreement governs. Keep the owner's markings on it, limit it to the people and the purpose the agreement names, and return or destroy it when the agreement says. Placeholder summary." } ],
+          "basis": [ { "text": "Acquiring or disclosing a trade secret in breach of a duty to keep it secret is misappropriation. Placeholder basis.", "cite": "c-dtsa-1839" } ],
+          "markings": [ "m-third-party" ],
+          "handling": [ "h-prop-access", "h-prop-foreign", "h-prop-storage", "h-prop-cloud", "h-prop-sending", "h-prop-sharing", "h-prop-destroy", "h-prop-incident", "h-prop-penalties" ],
+          "actions": [ "a-nda" ]
+        },
+        {
+          "id": "trade-secret",
+          "when": { "all": [ { "q": "owner", "is": "ours" }, { "q": "secret", "is": "yes" }, { "q": "destination", "in": ["internal", "company"] } ] },
+          "title": "The company's own trade secret",
+          "summary": "It is valuable because it is secret and the company guards it. Keep guarding it, because the legal protection lasts only as long as the reasonable measures do. Placeholder summary.",
+          "sets": [ { "layer": "proprietary", "status": "applies", "title": "Company proprietary", "summary": "Mark it, limit it to people who need it, and put a nondisclosure agreement in place before it goes to anyone outside the company. Placeholder summary." } ],
+          "basis": [
+            { "text": "Information is a trade secret when the owner takes reasonable measures to keep it secret and it has independent economic value from secrecy. Placeholder basis.", "cite": "c-dtsa-1839" },
+            { "text": "The owner of a misappropriated trade secret may bring a civil action. Placeholder basis.", "cite": "c-dtsa-1836" }
+          ],
+          "markings": [ "m-proprietary" ],
+          "handling": [ "h-prop-access", "h-prop-foreign", "h-prop-storage", "h-prop-cloud", "h-prop-sending", "h-prop-sharing", "h-prop-destroy", "h-prop-records", "h-prop-incident", "h-prop-penalties" ],
+          "actions": [ { "id": "a-nda", "when": { "q": "destination", "is": "company" } }, "a-mark" ]
+        }
+      ]
+    }
+  ],
+
+  "cui": {
+    "categoryQuestion": "cuiCategories",
+    "disseminationQuestion": "cuiDissem",
+    "bannerNote": "Placeholder. The banner reads CUI, then two slashes and the category markings with Specified categories first, then two slashes and any limited dissemination controls.",
+    "cite": "c-cui-2002-20",
+    "categories": [
+      { "id": "CTI", "name": "Controlled Technical Information", "specified": true, "group": "Defense", "option": "cti",
+        "plain": "Placeholder. Technical information with military or space application that carries a distribution statement B to F.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/controlled-technical-info.html", "cite": "c-cui-registry" },
+      { "id": "EXPT", "name": "Export Controlled", "specified": true, "group": "Export Control", "option": "expt",
+        "autoWhen": { "stage": "export", "in": ["itar-techdata", "ear-controlled"] },
+        "plain": "Placeholder. Unclassified information whose export could reasonably be expected to harm national security or nonproliferation goals.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/export-control.html", "cite": "c-cui-registry" },
+      { "id": "DCRIT", "name": "DoD Critical Infrastructure Security Information", "specified": true, "group": "Critical Infrastructure", "option": "dcrit",
+        "plain": "Placeholder. Security information about infrastructure the Department of Defense depends on.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/dod-critical-infrastructure-security-information", "cite": "c-cui-registry" },
+      { "id": "PRVCY", "name": "General Privacy", "specified": false, "group": "Privacy", "option": "prvcy",
+        "plain": "Placeholder. Personal information that identifies an individual.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/privacy.html", "cite": "c-cui-registry" },
+      { "id": "PROPIN", "name": "General Proprietary Business Information", "specified": false, "group": "Proprietary Business Information", "option": "propin",
+        "plain": "Placeholder. A company's confidential business information held by the government.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/proprietary-business-info.html", "cite": "c-cui-registry" },
+      { "id": "PROCURE", "name": "General Procurement and Acquisition", "specified": false, "group": "Procurement and Acquisition", "option": "procure",
+        "plain": "Placeholder. Material about buying goods and services for the government, such as bid evaluations.",
+        "url": "https://www.archives.gov/cui/registry/category-detail/procurement-acquisition.html", "cite": "c-cui-registry" }
+    ],
+    "dissemination": [
+      { "id": "NOFORN", "option": "noforn", "label": "No foreign dissemination", "meaning": "Placeholder. May not go to foreign governments, foreign nationals or international organisations.", "cite": "c-cui-registry" },
+      { "id": "FED ONLY", "option": "fedonly", "label": "Federal employees only", "meaning": "Placeholder. May go to employees of the executive branch and nobody else.", "cite": "c-cui-registry" },
+      { "id": "FEDCON", "option": "fedcon", "label": "Federal employees and contractors only", "meaning": "Placeholder. May go to federal employees and to contractors working under a contract with the government.", "cite": "c-cui-registry" },
+      { "id": "NOCON", "option": "nocon", "label": "No dissemination to contractors", "meaning": "Placeholder. May not go to contractors.", "cite": "c-cui-registry" },
+      { "id": "DL ONLY", "option": "dlonly", "label": "Dissemination list controlled", "meaning": "Placeholder. May go only to the people and bodies on the attached list.", "cite": "c-cui-registry" }
+    ]
+  },
+
+  "markings": {
+    "m-cui-banner": { "layer": "cui", "name": "CUI banner", "status": "required", "slot": "banner",
+      "text": "{banner}",
+      "placement": "Top of every page, centred, in bold capitals.",
+      "why": "The banner tells every reader at a glance that the page holds CUI and which categories. Placeholder reason.", "cite": "c-cui-2002-20" },
+    "m-cui-block": { "layer": "cui", "name": "CUI designation indicator", "status": "required", "slot": "block",
+      "text": "Controlled by: {org}\nCUI Category: {cuiCategories}\nLimited Dissemination Control: {cuiDissem}\nPOC: {poc}",
+      "placement": "First page or cover, lower right corner.",
+      "why": "The block says who designated the information and whom to ask about it. Placeholder reason.", "cite": "c-dodi-5200-48" },
+    "m-cui-footer": { "layer": "cui", "name": "CUI footer", "status": "practice", "slot": "footer",
+      "text": "{banner}",
+      "placement": "Bottom of every page, centred.",
+      "why": "Repeating the banner at the foot is common practice so a cropped page still shows its status. Placeholder reason.", "cite": "c-dodi-5200-48" },
+    "m-dist-statement": { "layer": "cui", "name": "Distribution statement", "status": "conditional", "slot": "notice",
+      "text": "DISTRIBUTION STATEMENT {distLetter}. Distribution authorized to the recipients this letter allows only; {distReason}; determined {today}. Other requests for this document shall be referred to {distOffice}. Placeholder wording, to be replaced with the verified statement for each letter.",
+      "placement": "First page or cover, and the title block of a drawing.",
+      "why": "Defense technical information carries a distribution statement that says who may receive it and why. Placeholder reason.", "cite": "c-dodi-5230-24" },
+    "m-fci-note": { "layer": "cui", "name": "Federal Contract Information note", "status": "practice", "slot": "footer",
+      "text": "Federal Contract Information. Not for public release.",
+      "placement": "Bottom of each page, if your company chooses to mark it.",
+      "why": "No rule requires a marking on Federal Contract Information. A short note helps people keep it off public systems. Placeholder reason.", "cite": "c-far-52-204-21" },
+    "m-itar-warning": { "layer": "itar", "name": "ITAR export warning", "status": "practice", "slot": "notice",
+      "text": "WARNING: This document contains technical data whose export is restricted by the Arms Export Control Act (22 U.S.C. 2751 et seq.) and the International Traffic in Arms Regulations (22 CFR parts 120 to 130). It may not be exported, released or disclosed to a foreign person, inside or outside the United States, without prior written authorization from the U.S. Department of State. USML Category {usml}. Violations are subject to severe criminal and civil penalties. Placeholder wording, to be replaced with verified text.",
+      "placement": "First page or cover, and the title block of a drawing.",
+      "why": "The regulations do not prescribe this wording for documents kept at home. Companies add it so nobody releases the data by accident. Placeholder reason.", "cite": "c-itar-120-33" },
+    "m-ear-notice": { "layer": "ear", "name": "EAR export notice", "status": "practice", "slot": "notice",
+      "text": "EXPORT CONTROLLED: This document contains technology subject to the Export Administration Regulations (15 CFR parts 730 to 774), ECCN {eccn}. Export, reexport or release to a foreign person may require a license from the U.S. Department of Commerce. Diversion contrary to U.S. law is prohibited. Placeholder wording, to be replaced with verified text.",
+      "placement": "First page or cover.",
+      "why": "A notice with the classification number saves the next person from working it out again. Placeholder reason.", "cite": "c-ear-734-3" },
+    "m-dcs": { "layer": "ear", "name": "Destination control statement", "status": "conditional", "slot": "notice",
+      "text": "These items are controlled by the U.S. Government and authorized for export only to the country of ultimate destination for use by the ultimate consignee or end-user(s) herein identified. They may not be resold, transferred, or otherwise disposed of, to any other country or to any person other than the authorized ultimate consignee or end-user(s), either in their original form or after being incorporated into other items, without first obtaining approval from the U.S. government or as otherwise authorized by U.S. law and regulations.",
+      "placement": "On the commercial invoice that travels with a tangible export.",
+      "why": "The statement is required on the invoice when a listed item is shipped abroad in tangible form. Placeholder reason.", "cite": "c-ear-758-6" },
+    "m-limited-rights": { "layer": "proprietary", "name": "Limited rights legend", "status": "required", "slot": "legend",
+      "text": "LIMITED RIGHTS\nContract No. {contract}\nContractor Name: {contractor}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (b)(3) of the Rights in Technical Data clause contained in the above identified contract. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings. Any person, other than the Government, who has been provided access to such data must promptly notify the above named Contractor. Placeholder wording, to be replaced with the verified legend.",
+      "placement": "On the transmittal document or storage container and on each page of printed material that contains the restricted data.",
+      "why": "The clause protects privately funded technical data only when it carries this legend in these words. Placeholder reason.", "cite": "c-dfars-7013" },
+    "m-restricted-rights": { "layer": "proprietary", "name": "Restricted rights legend", "status": "required", "slot": "legend",
+      "text": "RESTRICTED RIGHTS\nContract No. {contract}\nContractor Name: {contractor}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose this software are restricted by paragraph (b)(3) of the Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation clause contained in the above identified contract. Any reproduction of computer software or portions thereof marked with this legend must also reproduce the markings. Placeholder wording, to be replaced with the verified legend.",
+      "placement": "On the media, in the source code header and on the transmittal document.",
+      "why": "The clause protects privately funded software only when it carries this legend in these words. Placeholder reason.", "cite": "c-dfars-7014" },
+    "m-far-limited": { "layer": "proprietary", "name": "Limited rights notice", "status": "required", "slot": "legend",
+      "text": "LIMITED RIGHTS NOTICE\n(a) These data are submitted with limited rights under Government Contract No. {contract}. These data may be reproduced and used by the Government with the express limitation that they will not, without written permission of the Contractor, be used for purposes of manufacture nor disclosed outside the Government.\n(b) This notice shall be marked on any reproduction of these data, in whole or in part. Placeholder wording, to be replaced with the verified notice.",
+      "placement": "On the data itself, when the contract includes the alternate that permits delivery of limited rights data.",
+      "why": "Civilian agency contracts protect limited rights data only when the notice is on it. Placeholder reason.", "cite": "c-far-52-227-14" },
+    "m-gpr-legend": { "layer": "proprietary", "name": "Government purpose rights legend", "status": "required", "slot": "legend",
+      "text": "GOVERNMENT PURPOSE RIGHTS\nContract No. {contract}\nContractor Name: {contractor}\nExpiration Date: [EXPIRATION DATE]\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (b)(2) of the Rights in Technical Data clause contained in the above identified contract. No restrictions apply after the expiration date shown above. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings. Placeholder wording, to be replaced with the verified legend.",
+      "placement": "On the transmittal document or storage container and on each page of printed material that contains the data.",
+      "why": "Mixed funding data keeps its commercial protection only when it carries this legend. Placeholder reason.", "cite": "c-dfars-7013" },
+    "m-sbir-legend": { "layer": "proprietary", "name": "Small Business Innovation Research data rights legend", "status": "required", "slot": "legend",
+      "text": "SBIR/STTR DATA RIGHTS\nContract No. {contract}\nContractor Name: {contractor}\nProtection Period Expiration Date: [EXPIRATION DATE]\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose technical data or computer software marked with this legend are restricted during the period shown as provided in the rights clause contained in the above identified contract. Placeholder wording, to be replaced with the verified legend.",
+      "placement": "On each page of the data and on the transmittal document.",
+      "why": "The protection period only helps data that carries the legend. Placeholder reason.", "cite": "c-dfars-7018" },
+    "m-commercial-legend": { "layer": "proprietary", "name": "Commercial licence notice", "status": "practice", "slot": "legend",
+      "text": "Commercial product data of {contractor}. Provided to the Government under the same licence customarily provided to the public. Placeholder wording.",
+      "placement": "On the cover or the licence page.",
+      "why": "No clause prescribes a legend for commercial data. A plain notice points the reader to the licence. Placeholder reason.", "cite": "c-far-52-227-14" },
+    "m-proposal-legend": { "layer": "proprietary", "name": "Proposal title page legend", "status": "conditional", "slot": "legend",
+      "text": "This proposal includes data that shall not be disclosed outside the Government and shall not be duplicated, used, or disclosed, in whole or in part, for any purpose other than to evaluate this proposal. If, however, a contract is awarded to this offeror as a result of, or in connection with, the submission of this data, the Government shall have the right to duplicate, use, or disclose the data to the extent provided in the resulting contract. The data subject to this restriction are contained in sheets [INSERT NUMBERS OR OTHER IDENTIFICATION OF SHEETS].",
+      "placement": "Title page of the proposal.",
+      "why": "The government honours the restriction when the offeror puts this legend on the title page. Placeholder reason.", "cite": "c-far-52-215-1" },
+    "m-proposal-footer": { "layer": "proprietary", "name": "Proposal sheet legend", "status": "conditional", "slot": "footer",
+      "text": "Use or disclosure of data contained on this sheet is subject to the restriction on the title page of this proposal.",
+      "placement": "Each sheet of the proposal that holds restricted data.",
+      "why": "The title page legend only covers the sheets that carry this line. Placeholder reason.", "cite": "c-far-52-215-1" },
+    "m-proprietary": { "layer": "proprietary", "name": "Company proprietary marking", "status": "practice", "slot": "legend",
+      "text": "{contractor} PROPRIETARY. This document contains confidential and proprietary information. It may not be copied, used or disclosed without the prior written permission of {contractor}.",
+      "placement": "Cover and the foot of each page.",
+      "why": "No law prescribes the words. A consistent marking is one of the reasonable measures that keep trade secret protection alive. Placeholder reason.", "cite": "c-dtsa-1839" },
+    "m-third-party": { "layer": "proprietary", "name": "Third-party proprietary marking", "status": "practice", "slot": "legend",
+      "text": "Proprietary information of {contractor}, held under a nondisclosure agreement. Use and disclosure are limited to the purpose and the people that agreement names.",
+      "placement": "Keep the owner's own marking. Add this line only if the owner's copy is unmarked.",
+      "why": "The owner's agreement usually requires that its markings stay on every copy. Placeholder reason.", "cite": "c-dtsa-1839" }
+  },
+
+  "handling": {
+    "dimensions": [
+      { "id": "access", "title": "Who may see it" },
+      { "id": "foreign", "title": "Foreign persons" },
+      { "id": "storage", "title": "Storage and IT systems" },
+      { "id": "cloud", "title": "Cloud" },
+      { "id": "sending", "title": "Sending it" },
+      { "id": "sharing", "title": "Sharing it outside the company" },
+      { "id": "destroying", "title": "Destroying it" },
+      { "id": "records", "title": "Keeping records" },
+      { "id": "incident", "title": "When something goes wrong" },
+      { "id": "penalties", "title": "Penalties" }
+    ],
+    "rules": {
+      "h-itar-access": { "dimension": "access", "layer": "itar", "rank": 90, "text": "Only U.S. persons with a need to know. A U.S. person is a citizen, a lawful permanent resident or a protected individual such as a refugee. Check status before granting access, and keep the list of who has it. Placeholder rule.", "cite": "c-itar-120-50" },
+      "h-ear-access": { "dimension": "access", "layer": "ear", "rank": 70, "text": "Employees with a need to know. Before a foreign person joins the list, check whether the classification number needs a licence for that person's country. Placeholder rule.", "cite": "c-ear-734-13" },
+      "h-cui-access": { "dimension": "access", "layer": "cui", "rank": 60, "text": "Anyone with a lawful government purpose, which in practice means people working on the contract. Honour any limited dissemination control on the banner. Placeholder rule.", "cite": "c-cui-2002-16" },
+      "h-fci-access": { "dimension": "access", "layer": "cui", "rank": 30, "text": "Limit it to authorised users of your company systems. Keep it off public websites and public file shares. Placeholder rule.", "cite": "c-far-52-204-21" },
+      "h-prop-access": { "dimension": "access", "layer": "proprietary", "rank": 40, "text": "People who need it for their work and who are bound by a confidentiality duty, either as employees or under an agreement. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-itar-foreign": { "dimension": "foreign", "layer": "itar", "rank": 95, "text": "No foreign person may see it, hear it described or reach the folder it lives in, in the United States or abroad, until the Department of State has approved a licence or agreement or an exemption clearly applies. That includes employees, interns, visitors and IT administrators. Placeholder rule.", "cite": "c-itar-120-50" },
+      "h-cui-noforn": { "dimension": "foreign", "layer": "cui", "rank": 85, "text": "The banner says NOFORN, so no foreign national may receive it, whatever export licence exists. Placeholder rule.", "cite": "c-cui-registry" },
+      "h-ear-foreign": { "dimension": "foreign", "layer": "ear", "rank": 75, "text": "Releasing it to a foreign person in the United States is a deemed export to that person's country. Check the classification number against the country before the person gets access. Placeholder rule.", "cite": "c-ear-734-13" },
+      "h-ear99-foreign": { "dimension": "foreign", "layer": "ear", "rank": 25, "text": "Most foreign persons may see EAR99 technology. Screen for embargoed countries and restricted parties first. Placeholder rule.", "cite": "c-ear-734-3" },
+      "h-prop-foreign": { "dimension": "foreign", "layer": "proprietary", "rank": 20, "text": "Nationality does not matter to proprietary protection. The confidentiality agreement does. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-cui-storage": { "dimension": "storage", "layer": "cui", "rank": 80, "text": "Keep it on systems that meet the security requirements the contract names, normally the 110 requirements of NIST Special Publication 800-171. Lock paper copies away when nobody is with them. Placeholder rule.", "cite": "c-nist-800-171" },
+      "h-itar-storage": { "dimension": "storage", "layer": "itar", "rank": 70, "text": "Store it where only the approved U.S. persons can reach it. Folder permissions and locked cabinets both count. Placeholder rule.", "cite": "c-itar-120-50" },
+      "h-fci-storage": { "dimension": "storage", "layer": "cui", "rank": 40, "text": "Company systems that hold it must meet the fifteen basic safeguarding requirements, such as limiting access to authorised users and keeping malware protection up to date. Placeholder rule.", "cite": "c-far-52-204-21" },
+      "h-prop-storage": { "dimension": "storage", "layer": "proprietary", "rank": 30, "text": "Use access-controlled folders and locked storage. Reasonable measures are what keep it a trade secret. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-cui-cloud": { "dimension": "cloud", "layer": "cui", "rank": 90, "text": "Use only a cloud service that meets the Federal Risk and Authorization Management Program Moderate baseline or its equivalent, and that agrees to the incident reporting terms in the contract clause. Placeholder rule.", "cite": "c-dfars-7012" },
+      "h-itar-cloud": { "dimension": "cloud", "layer": "itar", "rank": 85, "text": "Unclassified technical data may sit in a cloud when it is encrypted end to end to the standard the rule names, the keys stay with U.S. persons and no restricted country is involved. Otherwise keep it in a U.S. region administered by U.S. persons. Placeholder rule.", "cite": "c-itar-120-54" },
+      "h-ear-cloud": { "dimension": "cloud", "layer": "ear", "rank": 60, "text": "End to end encrypted storage is not an export when the conditions in the rule are met. Check where the provider's administrators sit. Placeholder rule.", "cite": "c-ear-734-18" },
+      "h-prop-cloud": { "dimension": "cloud", "layer": "proprietary", "rank": 20, "text": "Use company approved services with access controls. Check that the provider's terms do not give it rights in your content. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-itar-sending": { "dimension": "sending", "layer": "itar", "rank": 90, "text": "Sending it abroad or to a foreign person by any means is an export. Email that crosses a border in clear text counts. Encrypt it and confirm every recipient is an authorised U.S. person. Placeholder rule.", "cite": "c-itar-120-50" },
+      "h-cui-sending": { "dimension": "sending", "layer": "cui", "rank": 70, "text": "Encrypt it in transit with validated cryptography. Put the banner {banner} at the top of the message and never in the subject line details. Placeholder rule.", "cite": "c-cui-2002-14" },
+      "h-ear-sending": { "dimension": "sending", "layer": "ear", "rank": 60, "text": "Check the destination and the recipient against the licence requirements before it leaves the country. Placeholder rule.", "cite": "c-ear-734-13" },
+      "h-prop-sending": { "dimension": "sending", "layer": "proprietary", "rank": 30, "text": "Send it only to people covered by a confidentiality agreement, and use encrypted channels for anything that would hurt if it leaked. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-itar-sharing": { "dimension": "sharing", "layer": "itar", "rank": 90, "text": "A U.S. supplier may receive it when the supplier is a U.S. person and needs it for the work. Tell the supplier in writing that it is ITAR controlled. Placeholder rule.", "cite": "c-itar-120-50" },
+      "h-cui-sharing": { "dimension": "sharing", "layer": "cui", "rank": 70, "text": "Share it with a subcontractor only when the work needs it, and flow down the safeguarding clause in the subcontract first. Placeholder rule.", "cite": "c-dfars-7012" },
+      "h-ear-sharing": { "dimension": "sharing", "layer": "ear", "rank": 60, "text": "Give the recipient the classification number so they can meet their own obligations. Placeholder rule.", "cite": "c-ear-734-3" },
+      "h-prop-sharing": { "dimension": "sharing", "layer": "proprietary", "rank": 50, "text": "Sign a nondisclosure agreement before any of it leaves. If it belongs to someone else, check that their agreement lets you pass it on. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-cui-destroy": { "dimension": "destroying", "layer": "cui", "rank": 80, "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Cross-cut shredding for paper and sanitisation to the published standard for media. Placeholder rule.", "cite": "c-cui-2002-14" },
+      "h-prop-destroy": { "dimension": "destroying", "layer": "proprietary", "rank": 40, "text": "Return or destroy another company's information when the agreement ends, and keep the certificate if the agreement asks for one. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      "h-itar-records": { "dimension": "records", "layer": "itar", "rank": 90, "text": "Keep records of every export and every exemption used for five years from the end of the authorisation. Placeholder rule.", "cite": "c-itar-122-5" },
+      "h-ear-records": { "dimension": "records", "layer": "ear", "rank": 80, "text": "Keep export records for five years from the export or from the end of the transaction, whichever is later. Placeholder rule.", "cite": "c-ear-762-6" },
+      "h-cui-records": { "dimension": "records", "layer": "cui", "rank": 40, "text": "Follow the retention period the contract sets. Keep system audit logs long enough to investigate an incident. Placeholder rule.", "cite": "c-nist-800-171" },
+      "h-prop-records": { "dimension": "records", "layer": "proprietary", "rank": 20, "text": "Keep the development and funding records that prove who paid for the item. A rights assertion is only as good as the records behind it. Placeholder rule.", "cite": "c-dfars-7013" },
+
+      "h-cui-incident": { "dimension": "incident", "layer": "cui", "rank": 90, "text": "Report a cyber incident that affects it to the Department of Defense within 72 hours of discovery, and preserve images of the affected systems for 90 days. Placeholder rule.", "cite": "c-dfars-7012" },
+      "h-itar-incident": { "dimension": "incident", "layer": "itar", "rank": 80, "text": "Tell the Empowered Official at once. The company can file a voluntary disclosure with the Department of State, which counts in its favour. Placeholder rule.", "cite": "c-itar-127-12" },
+      "h-ear-incident": { "dimension": "incident", "layer": "ear", "rank": 70, "text": "Tell the export compliance office at once. A voluntary self-disclosure to the Bureau of Industry and Security is a mitigating factor. Placeholder rule.", "cite": "c-ear-764-3" },
+      "h-prop-incident": { "dimension": "incident", "layer": "proprietary", "rank": 30, "text": "Tell the legal department quickly. If the information belongs to someone else, the agreement probably requires prompt notice to the owner. Placeholder rule.", "cite": "c-dtsa-1836" },
+
+      "h-itar-penalties": { "dimension": "penalties", "layer": "itar", "rank": 90, "text": "Criminal fines up to one million dollars and up to twenty years in prison for each wilful violation, civil penalties for each violation, and debarment from exporting. Placeholder rule.", "cite": "c-itar-127-1" },
+      "h-ear-penalties": { "dimension": "penalties", "layer": "ear", "rank": 80, "text": "Criminal fines up to one million dollars and up to twenty years in prison for each wilful violation, civil penalties for each violation, and denial of export privileges. Placeholder rule.", "cite": "c-ear-764-3" },
+      "h-cui-penalties": { "dimension": "penalties", "layer": "cui", "rank": 50, "text": "Contract remedies first, which can include termination. A false statement about safeguarding can lead to liability under the False Claims Act. Placeholder rule.", "cite": "c-dfars-7012" },
+      "h-prop-penalties": { "dimension": "penalties", "layer": "proprietary", "rank": 40, "text": "The owner can sue for an injunction and damages, and wilful misappropriation can double the damages. Placeholder rule.", "cite": "c-dtsa-1836" }
+    }
+  },
+
+  "sharing": {
+    "recipients": [
+      { "id": "us-employee", "title": "A U.S. person employee", "plain": "A colleague who is a U.S. citizen, a lawful permanent resident or a protected individual, and who needs it for the work." },
+      { "id": "foreign-employee", "title": "A foreign person inside the United States", "plain": "An employee, intern or visitor who is not a U.S. person, even one sitting at the next desk." },
+      { "id": "us-supplier", "title": "A U.S. subcontractor or supplier", "plain": "Another company in the United States that needs it to do its part of the work." },
+      { "id": "foreign-party", "title": "A company or person outside the United States", "plain": "Anyone abroad, including your own overseas office." },
+      { "id": "government", "title": "The government customer", "plain": "The agency that holds the contract." },
+      { "id": "cloud", "title": "A cloud service", "plain": "Storage, email or collaboration tools run by someone else." },
+      { "id": "public", "title": "The public", "plain": "A website, a conference talk, a press release, a social media post." }
+    ],
+    "rules": [
+      { "recipient": "us-employee", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "ok", "text": "A U.S. person with a need to know may have it. Confirm U.S. person status first. Placeholder rule.", "cite": "c-itar-120-50" },
+      { "recipient": "us-employee", "layer": "cui", "when": { "stage": "government", "is": "cui" }, "light": "ok", "text": "Sharing for a lawful government purpose is what the CUI program expects. Placeholder rule.", "cite": "c-cui-2002-16" },
+      { "recipient": "us-employee", "layer": "proprietary", "when": { "stage": "ownership", "is": "third-party" }, "light": "conditions", "text": "Only the people and the purpose the owner's agreement names. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      { "recipient": "foreign-employee", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "stop", "text": "Release to a foreign person in the United States is an export. It needs a licence, an agreement or an exemption first. Placeholder rule.", "cite": "c-itar-120-50" },
+      { "recipient": "foreign-employee", "layer": "itar", "when": { "stage": "export", "in": ["export-general", "export-open"] }, "light": "conditions", "text": "Hold it back until the export compliance office confirms what it is. Placeholder rule.", "cite": "c-itar-120-33" },
+      { "recipient": "foreign-employee", "layer": "ear", "when": { "stage": "export", "is": "ear-controlled" }, "light": "conditions", "text": "A deemed export. Whether a licence is needed depends on the classification number and the person's country. Placeholder rule.", "cite": "c-ear-734-13" },
+      { "recipient": "foreign-employee", "layer": "ear", "when": { "stage": "export", "is": "ear99" }, "light": "ok", "text": "EAR99 technology may be released to most foreign persons after screening. Placeholder rule.", "cite": "c-ear-734-3" },
+      { "recipient": "foreign-employee", "layer": "cui", "when": { "all": [ { "stage": "government", "is": "cui" }, { "q": "cuiDissem", "has": "noforn" } ] }, "light": "stop", "text": "The banner says NOFORN. No foreign national may receive it. Placeholder rule.", "cite": "c-cui-registry" },
+      { "recipient": "foreign-employee", "layer": "cui", "when": { "all": [ { "stage": "government", "is": "cui" }, { "not": { "q": "cuiDissem", "has": "noforn" } } ] }, "light": "conditions", "text": "CUI has no blanket nationality bar. The contract may add one, so check it before sharing. Placeholder rule.", "cite": "c-cui-2002-16" },
+
+      { "recipient": "us-supplier", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "conditions", "text": "A U.S. company may receive it. Tell the supplier in writing that it is ITAR controlled and that its own foreign person employees may not see it. Placeholder rule.", "cite": "c-itar-120-50" },
+      { "recipient": "us-supplier", "layer": "cui", "when": { "stage": "government", "is": "cui" }, "light": "conditions", "text": "Flow down the safeguarding clause in the subcontract before the first file moves. Placeholder rule.", "cite": "c-dfars-7012" },
+      { "recipient": "us-supplier", "layer": "cui", "when": { "stage": "government", "is": "fci" }, "light": "conditions", "text": "Flow down the basic safeguarding clause in the subcontract. Placeholder rule.", "cite": "c-far-52-204-21" },
+      { "recipient": "us-supplier", "layer": "proprietary", "when": { "stage": "ownership", "in": ["trade-secret", "limited-rights", "government-purpose-rights", "sbir-rights", "proposal-data"] }, "light": "conditions", "text": "Put a nondisclosure agreement in place before it leaves. Placeholder rule.", "cite": "c-dtsa-1839" },
+      { "recipient": "us-supplier", "layer": "proprietary", "when": { "stage": "ownership", "is": "third-party" }, "light": "stop", "text": "It is not yours to pass on. Get the owner's written permission first. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      { "recipient": "foreign-party", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "stop", "text": "An export. It needs a licence or agreement from the Department of State before anything is sent, shown or described. Placeholder rule.", "cite": "c-itar-120-50" },
+      { "recipient": "foreign-party", "layer": "itar", "when": { "stage": "export", "in": ["export-general", "export-open"] }, "light": "stop", "text": "Do not send it abroad until the classification is done. Placeholder rule.", "cite": "c-itar-120-33" },
+      { "recipient": "foreign-party", "layer": "ear", "when": { "stage": "export", "is": "ear-controlled" }, "light": "conditions", "text": "Check the classification number against the destination country, then screen the recipient and the end use. Placeholder rule.", "cite": "c-ear-734-13" },
+      { "recipient": "foreign-party", "layer": "ear", "when": { "stage": "export", "is": "ear99" }, "light": "conditions", "text": "No licence for most destinations. Screen for embargoes, restricted parties and prohibited end uses. Placeholder rule.", "cite": "c-ear-734-3" },
+      { "recipient": "foreign-party", "layer": "cui", "when": { "stage": "government", "in": ["cui", "cui-legacy", "cui-unsure"] }, "light": "stop", "text": "Do not send CUI abroad unless the contract and the agency expressly allow it. Placeholder rule.", "cite": "c-cui-2002-16" },
+
+      { "recipient": "government", "layer": "cui", "when": { "stage": "government", "is": "cui" }, "light": "ok", "text": "The agency that designated it may of course have it back. Placeholder rule.", "cite": "c-cui-2002-16" },
+      { "recipient": "government", "layer": "proprietary", "when": { "stage": "ownership", "in": ["limited-rights", "government-purpose-rights", "sbir-rights"] }, "light": "conditions", "text": "Deliver it with the prescribed legend on it. An unmarked delivery can cost you the protection. Placeholder rule.", "cite": "c-dfars-7013" },
+      { "recipient": "government", "layer": "proprietary", "when": { "stage": "ownership", "is": "proposal-data" }, "light": "conditions", "text": "Mark the title page and each restricted sheet before you submit. Placeholder rule.", "cite": "c-far-52-215-1" },
+      { "recipient": "government", "layer": "proprietary", "when": { "stage": "ownership", "in": ["trade-secret", "third-party"] }, "light": "conditions", "text": "Mark it as proprietary before handing it over, and say so in the cover letter. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      { "recipient": "cloud", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "conditions", "text": "End to end encryption to the standard in the rule, or a U.S. region run by U.S. persons. Placeholder rule.", "cite": "c-itar-120-54" },
+      { "recipient": "cloud", "layer": "ear", "when": { "stage": "export", "is": "ear-controlled" }, "light": "conditions", "text": "End to end encryption that meets the rule keeps storage from being an export. Placeholder rule.", "cite": "c-ear-734-18" },
+      { "recipient": "cloud", "layer": "cui", "when": { "stage": "government", "is": "cui" }, "light": "conditions", "text": "Only a service at the Moderate baseline or equivalent that accepts the incident reporting terms. Placeholder rule.", "cite": "c-dfars-7012" },
+      { "recipient": "cloud", "layer": "proprietary", "when": { "stage": "ownership", "in": ["trade-secret", "third-party"] }, "light": "conditions", "text": "Company approved services only. Read the provider's terms for any rights it takes in your content. Placeholder rule.", "cite": "c-dtsa-1839" },
+
+      { "recipient": "public", "layer": "itar", "when": { "stage": "export", "is": "itar-techdata" }, "light": "stop", "text": "Publishing technical data without approval is an unauthorised export to everyone at once. Placeholder rule.", "cite": "c-itar-127-1" },
+      { "recipient": "public", "layer": "ear", "when": { "stage": "export", "is": "ear-controlled" }, "light": "stop", "text": "Publishing controlled technology releases it to every country at once. Get an export review first. Placeholder rule.", "cite": "c-ear-734-7" },
+      { "recipient": "public", "layer": "ear", "when": { "stage": "export", "is": "export-public" }, "light": "ok", "text": "It is already public. Keep the evidence of where it was published. Placeholder rule.", "cite": "c-ear-734-7" },
+      { "recipient": "public", "layer": "cui", "when": { "stage": "government", "in": ["cui", "cui-legacy", "cui-unsure", "fci"] }, "light": "stop", "text": "Not for public release. Only the agency can clear it. Placeholder rule.", "cite": "c-cui-2002-16" },
+      { "recipient": "public", "layer": "proprietary", "when": { "stage": "ownership", "in": ["trade-secret", "third-party", "proposal-data", "limited-rights", "government-purpose-rights", "sbir-rights"] }, "light": "stop", "text": "Publication ends the secrecy, and the secrecy is the whole point. Placeholder rule.", "cite": "c-dtsa-1839" }
+    ]
+  },
+
+  "actions": {
+    "a-fso": { "text": "Take the item to your Facility Security Officer today, and do not copy it, photograph it or describe it in email on the way. Placeholder action.", "cite": "c-nispom-117" },
+    "a-classify": { "text": "Ask the export compliance office to classify the item. The License Screener on this site is a place to start, and a formal commodity jurisdiction request settles a hard case. Placeholder action.", "cite": "c-ear-734-3" },
+    "a-license": { "text": "Before any foreign person sees it, ask the export compliance office which licence, agreement or exemption covers the release. Placeholder action.", "cite": "c-itar-120-50" },
+    "a-ask-co": { "text": "Email the contracting officer and ask in writing whether the information is CUI and, if so, under which category. Keep the answer. Placeholder action.", "cite": "c-cui-2002-4" },
+    "a-check-contract": { "text": "Read the contract and its attachments for any clause that names this information, and ask the contracts office if the wording is unclear. Placeholder action.", "cite": "c-far-52-227-14" },
+    "a-confirm-category": { "text": "No category fitted, so ask the contracting officer which CUI Registry category applies. The banner stays at CUI alone until you hear back. Placeholder action.", "cite": "c-cui-registry" },
+    "a-dissem-default": { "text": "No limited dissemination control was chosen, so the default applies and the information may go to anyone with a lawful government purpose. Placeholder action.", "cite": "c-cui-2002-16" },
+    "a-nda": { "text": "Put a signed nondisclosure agreement in place with the recipient before anything is sent. Placeholder action.", "cite": "c-dtsa-1839" },
+    "a-mark": { "text": "Apply the markings above before the document is saved, printed or sent. Placeholder action.", "cite": "c-cui-2002-20" },
+    "a-record": { "text": "Save or print this record, dated {today}, and file it with the document. A first sort is only useful if the next person can find it. Placeholder action." }
+  },
+
+  "decoder": {
+    "bannerLabel": "CUI banner",
+    "bannerImplies": { "classified": "no", "origin": "contract", "cuiMarked": "marked" },
+    "patterns": [
+      { "id": "d-classified", "re": "\\b(?:TOP\\s+SECRET|SECRET|CONFIDENTIAL)\\s*//", "flags": "",
+        "label": "Classification marking", "meaning": "Placeholder. This looks like a classification banner. Stop and take the item to your Facility Security Officer.", "cite": "c-eo-13526",
+        "implies": { "classified": "yes" } },
+      { "id": "d-itar-warning", "re": "arms\\s+export\\s+control\\s+act|international\\s+traffic\\s+in\\s+arms|\\bITAR\\b|22\\s*C\\.?F\\.?R\\.?\\s*(?:parts?\\s*)?12\\d", "flags": "i", "layer": "itar",
+        "label": "ITAR warning", "meaning": "Placeholder. Whoever marked this believed it holds technical data controlled under the ITAR.", "cite": "c-itar-120-33",
+        "implies": { "classified": "no", "kind": "technical", "public": "none", "jurisdiction": "usml", "required": "yes" } },
+      { "id": "d-ear-notice", "re": "[Ee]xport\\s+[Aa]dministration\\s+[Rr]egulations|EXPORT\\s+ADMINISTRATION\\s+REGULATIONS|\\bEAR\\b|\\bECCN\\b|15\\s*C\\.?F\\.?R\\.?\\s*(?:[Pp]arts?\\s*)?7[3-7]\\d", "flags": "", "layer": "ear",
+        "label": "EAR notice", "meaning": "Placeholder. Whoever marked this believed it holds technology subject to the EAR.", "cite": "c-ear-734-3",
+        "implies": { "classified": "no", "kind": "technical", "public": "none", "jurisdiction": "eccn", "required": "yes" } },
+      { "id": "d-dist-statement", "re": "DISTRIBUTION\\s+STATEMENT\\s+[B-F]\\b", "flags": "i", "layer": "cui",
+        "label": "Distribution statement B to F", "meaning": "Placeholder. A limited distribution statement on defense technical information, which signals Controlled Technical Information.", "cite": "c-dodi-5230-24",
+        "implies": { "classified": "no", "origin": "contract", "cuiMarked": "dist", "cuiCategories": ["cti"] } },
+      { "id": "d-fouo", "re": "\\bFOUO\\b|FOR\\s+OFFICIAL\\s+USE\\s+ONLY", "flags": "i", "layer": "cui",
+        "label": "For Official Use Only", "meaning": "Placeholder. A legacy marking from before the CUI program. It is a reason to ask, and it does not settle whether the information is CUI.", "cite": "c-dodi-5200-48",
+        "implies": { "classified": "no", "origin": "gov", "cuiMarked": "legacy" } },
+      { "id": "d-limited-rights", "re": "LIMITED\\s+RIGHTS", "flags": "i", "layer": "proprietary",
+        "label": "Limited rights legend", "meaning": "Placeholder. A contractor delivered this technical data to the government and restricted its use outside the government.", "cite": "c-dfars-7013",
+        "implies": { "owner": "third", "secret": "yes", "destination": "dod", "funding": "private", "dataType": "tech-noncom" } },
+      { "id": "d-proprietary", "re": "\\bproprietary\\b|company\\s+confidential|trade\\s+secret", "flags": "i", "layer": "proprietary",
+        "label": "Proprietary legend", "meaning": "Placeholder. A company claims this as its confidential information.", "cite": "c-dtsa-1839",
+        "implies": { "owner": "third", "secret": "yes" } }
+    ]
+  },
+
+  "matrix": {
+    "rows": [
+      { "id": "authority", "title": "Governing authority",
+        "itar": { "text": "Arms Export Control Act and 22 CFR parts 120 to 130. Placeholder.", "cite": "c-itar-120-33" },
+        "ear": { "text": "Export Control Reform Act and 15 CFR parts 730 to 774. Placeholder.", "cite": "c-ear-734-3" },
+        "cui": { "text": "Executive Order 13556 and 32 CFR part 2002, applied to contractors through contract clauses. Placeholder.", "cite": "c-cui-2002-4" },
+        "proprietary": { "text": "Contract terms, state and federal trade secret law, and the data rights clauses. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "covers", "title": "What it protects",
+        "itar": { "text": "Technical data about defense articles on the U.S. Munitions List. Placeholder.", "cite": "c-itar-120-33" },
+        "ear": { "text": "Technology and software for items on the Commerce Control List, and EAR99 items at a low level. Placeholder.", "cite": "c-ear-734-3" },
+        "cui": { "text": "Government information that a law, regulation or government-wide policy requires agencies to safeguard. Placeholder.", "cite": "c-cui-2002-4" },
+        "proprietary": { "text": "Information with value from secrecy that the owner takes reasonable steps to protect. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "decides", "title": "Who decides it applies",
+        "itar": { "text": "The exporter classifies its own item. The Department of State settles doubt through a commodity jurisdiction determination. Placeholder.", "cite": "c-itar-120-33" },
+        "ear": { "text": "The exporter classifies its own item. The Bureau of Industry and Security will issue a classification on request. Placeholder.", "cite": "c-ear-734-3" },
+        "cui": { "text": "The designating agency, never the contractor. Placeholder.", "cite": "c-cui-2002-4" },
+        "proprietary": { "text": "The owner. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "marking", "title": "Is a marking required?",
+        "itar": { "text": "No prescribed marking for documents at rest. A warning is common practice. Placeholder.", "cite": "c-itar-120-33" },
+        "ear": { "text": "A destination control statement on the invoice for tangible exports of listed items. Placeholder.", "cite": "c-ear-758-6" },
+        "cui": { "text": "Yes. A banner on every page and a designation block on the first. Placeholder.", "cite": "c-cui-2002-20" },
+        "proprietary": { "text": "Required word for word in government deliverables, and wise everywhere else. Placeholder.", "cite": "c-dfars-7013" } },
+      { "id": "foreign", "title": "Foreign persons",
+        "itar": { "text": "Any release is an export that needs approval, wherever it happens. Placeholder.", "cite": "c-itar-120-50" },
+        "ear": { "text": "Release in the United States is a deemed export to the person's country, and a licence may or may not be needed. Placeholder.", "cite": "c-ear-734-13" },
+        "cui": { "text": "No blanket bar. NOFORN and contract terms can add one. Placeholder.", "cite": "c-cui-2002-16" },
+        "proprietary": { "text": "Nationality is irrelevant. The agreement decides. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "systems", "title": "IT systems",
+        "itar": { "text": "No named standard. Access must be limited to authorised U.S. persons, and encrypted cloud storage has its own carve-out. Placeholder.", "cite": "c-itar-120-54" },
+        "ear": { "text": "No named standard. End to end encryption keeps storage and transit from being an export. Placeholder.", "cite": "c-ear-734-18" },
+        "cui": { "text": "NIST Special Publication 800-171 for contractor systems, with a cloud baseline on top. Placeholder.", "cite": "c-nist-800-171" },
+        "proprietary": { "text": "Reasonable measures, which the owner defines. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "public", "title": "Public release",
+        "itar": { "text": "Needs government approval. Information already in the public domain is outside the definition. Placeholder.", "cite": "c-itar-120-34" },
+        "ear": { "text": "Published information is not subject to the EAR. Publishing controlled technology needs a review first. Placeholder.", "cite": "c-ear-734-7" },
+        "cui": { "text": "Only the agency can decontrol and release it. Placeholder.", "cite": "c-cui-2002-16" },
+        "proprietary": { "text": "The owner may publish, and loses the secret by doing so. Placeholder.", "cite": "c-dtsa-1839" } },
+      { "id": "penalties", "title": "If it goes wrong",
+        "itar": { "text": "Criminal and civil penalties per violation, and debarment. Placeholder.", "cite": "c-itar-127-1" },
+        "ear": { "text": "Criminal and civil penalties per violation, and denial of export privileges. Placeholder.", "cite": "c-ear-764-3" },
+        "cui": { "text": "Contract remedies, and exposure under the False Claims Act for false statements. Placeholder.", "cite": "c-dfars-7012" },
+        "proprietary": { "text": "Injunctions and damages in a civil suit. Placeholder.", "cite": "c-dtsa-1836" } }
+    ]
+  },
+
+  "glossary": [
+    { "term": "CUI Basic", "plain": "Placeholder. CUI whose governing law or policy sets no special handling, so the standard safeguards apply.", "cite": "c-cui-2002-4" },
+    { "term": "CUI Specified", "plain": "Placeholder. CUI whose governing law or policy sets its own handling rules. Its category shows in the banner with an SP prefix.", "cite": "c-cui-2002-4" },
+    { "term": "Deemed export", "plain": "Placeholder. Releasing controlled technology to a foreign person inside the United States, which the rules treat as an export to that person's country.", "cite": "c-ear-734-13" },
+    { "term": "Empowered Official", "plain": "Placeholder. The person a company authorises to sign export licence applications and to refuse a transaction.", "cite": "c-itar-120-50" },
+    { "term": "Export Control Classification Number", "plain": "Placeholder. The five-character code, such as 9E610, that places an item on the Commerce Control List. Often shortened to ECCN.", "cite": "c-ear-734-3" },
+    { "term": "Facility Security Officer", "plain": "Placeholder. The person a cleared company appoints to run its security program for classified information.", "cite": "c-nispom-117" },
+    { "term": "Federal Contract Information", "plain": "Placeholder. Information not intended for public release that the government provides or a contractor generates under a contract. The tier below CUI.", "cite": "c-far-52-204-21" },
+    { "term": "Foreign person", "plain": "Placeholder. Anyone who is not a U.S. citizen, a lawful permanent resident or a protected individual, and any foreign company or government.", "cite": "c-itar-120-50" },
+    { "term": "Government purpose rights", "plain": "Placeholder. The government's right to use data for any government purpose, including competitive procurement, for a set period.", "cite": "c-dfars-7013" },
+    { "term": "Limited dissemination control", "plain": "Placeholder. An extra limit an agency adds to CUI, such as NOFORN, shown after the categories in the banner.", "cite": "c-cui-registry" },
+    { "term": "Limited rights", "plain": "Placeholder. The government's right to use privately funded technical data inside the government only.", "cite": "c-dfars-7013" },
+    { "term": "Technical data", "plain": "Placeholder. Under the ITAR, information required to design, build, operate or repair a defense article.", "cite": "c-itar-120-33" },
+    { "term": "Trade secret", "plain": "Placeholder. Information that has value because it is not generally known and that its owner takes reasonable measures to keep secret.", "cite": "c-dtsa-1839" },
+    { "term": "U.S. Munitions List", "plain": "Placeholder. The list of defense articles and services the ITAR controls. Often shortened to USML.", "cite": "c-itar-120-33" }
+  ],
+
+  "examples": [
+    {
+      "id": "ex-defense-drawing", "label": "A defense drawing under contract",
+      "blurb": "A supplier drew a part for a military radar under a Department of Defense contract, at its own expense, and the page is marked CUI.",
+      "answers": {
+        "classified": "no", "kind": "technical", "public": "none",
+        "jurisdiction": "usml", "required": "yes", "usml": "XI(d)",
+        "origin": "contract", "cuiMarked": "marked", "cuiCategories": ["cti"], "cuiDissem": ["fedcon"],
+        "org": "Example Program Office", "poc": "cui-office@example.gov",
+        "owner": "ours", "secret": "yes", "destination": "dod", "funding": "private", "dataType": "tech-noncom",
+        "contract": "ABC123-26-C-0001", "contractor": "Example Supplier Inc."
+      },
+      "expect": {
+        "stages": { "gate": "gate-clear", "export": "itar-techdata", "government": "cui", "ownership": "limited-rights" },
+        "banner": "CUI//SP-CTI/SP-EXPT//FEDCON",
+        "markings": ["m-cui-banner", "m-cui-block", "m-cui-footer", "m-itar-warning", "m-limited-rights"],
+        "notMarkings": ["m-restricted-rights", "m-dist-statement", "m-proposal-legend", "m-dcs"]
+      }
+    },
+    {
+      "id": "ex-encryption-source", "label": "Commercial source code for a partner",
+      "blurb": "A company wrote encryption software with its own money and wants to send the source code to another company.",
+      "answers": {
+        "classified": "no", "kind": "technical", "public": "none",
+        "jurisdiction": "eccn", "required": "yes", "eccn": "5D002",
+        "origin": "none",
+        "owner": "ours", "secret": "yes", "destination": "company", "contractor": "Example Supplier Inc."
+      },
+      "expect": {
+        "stages": { "gate": "gate-clear", "export": "ear-controlled", "government": "gov-none", "ownership": "trade-secret" },
+        "banner": null,
+        "markings": ["m-ear-notice", "m-dcs", "m-proprietary"],
+        "notMarkings": ["m-cui-banner", "m-itar-warning", "m-third-party"]
+      }
+    },
+    {
+      "id": "ex-proposal-pricing", "label": "Pricing in a proposal",
+      "blurb": "A company is putting its labour rates into a bid for a government contract.",
+      "answers": {
+        "classified": "no", "kind": "business", "public": "none",
+        "origin": "own",
+        "owner": "ours", "secret": "yes", "destination": "proposal", "contractor": "Example Supplier Inc."
+      },
+      "expect": {
+        "stages": { "gate": "gate-clear", "export": "export-not-technical", "government": "gov-own", "ownership": "proposal-data" },
+        "banner": null,
+        "markings": ["m-proposal-legend", "m-proposal-footer"],
+        "notMarkings": ["m-cui-banner", "m-proprietary", "m-ear-notice"]
+      }
+    },
+    {
+      "id": "ex-conference-paper", "label": "A published conference paper",
+      "blurb": "An engineer wants to reuse figures from a paper the company presented at an open conference last year.",
+      "answers": {
+        "classified": "no", "kind": "technical", "public": "published",
+        "origin": "none",
+        "owner": "public"
+      },
+      "expect": {
+        "stages": { "gate": "gate-clear", "export": "export-public", "government": "gov-none", "ownership": "prop-public" },
+        "banner": null,
+        "markings": [],
+        "notMarkings": ["m-itar-warning", "m-ear-notice", "m-cui-banner", "m-proprietary"]
+      }
+    },
+    {
+      "id": "ex-legacy-report", "label": "An old report marked FOUO",
+      "blurb": "The customer handed over a test report from years ago. It says For Official Use Only and nobody knows what the hardware is classified as.",
+      "answers": {
+        "classified": "no", "kind": "technical", "public": "none",
+        "jurisdiction": "unknown",
+        "origin": "gov", "cuiMarked": "legacy",
+        "owner": "government"
+      },
+      "expect": {
+        "stages": { "gate": "gate-clear", "export": "export-open", "government": "cui-legacy", "ownership": "prop-government" },
+        "banner": null,
+        "markings": [],
+        "notMarkings": ["m-cui-banner", "m-itar-warning"]
+      }
+    }
+  ]
+}
