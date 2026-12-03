@@ -72,6 +72,7 @@
     .chip:hover { border-color: #f0c040; color: #f0c040; }
     a.cite { font-size: 0.72rem; white-space: nowrap; border-bottom: 1px dotted #6a5a20; }
     a.cite:hover { text-decoration: none; border-bottom-style: solid; }
+    @media (max-width: 480px) { a.cite { white-space: normal; } }
     .cites { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; }
 
     .lchip { display: inline-block; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 10px; border: 1px solid var(--c); color: #e0e0e0; background: color-mix(in srgb, var(--c) 22%, #0a0a0a); white-space: nowrap; }
@@ -194,6 +195,7 @@
     table.ref td { padding: 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; line-height: 1.55; color: #bbb; overflow-wrap: anywhere; }
     table.ref tr:last-child td { border-bottom: none; }
     table.ref td.k { color: #e0e0e0; font-weight: 600; }
+    table.ref td.one { white-space: nowrap; }
     table.ref .cl { display: none; }
     dl.gloss { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 0.7rem 1.25rem; }
     dl.gloss dt { color: #f0c040; font-size: 0.8rem; line-height: 1.5; }
@@ -858,7 +860,7 @@
           return el("tr", {}, [
             el("td", { class: "k", text: (c.specified ? "SP-" : "") + c.id }),
             el("td", {}, [/^https:/.test(c.url || "") ? el("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", text: c.name }) : c.name]),
-            el("td", { text: c.specified ? "Specified" : "Basic" }),
+            el("td", { class: "one", text: c.specified ? "Specified" : "Basic" }),
             el("td", { text: c.plain || "" })
           ]);
         })));

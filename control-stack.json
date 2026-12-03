@@ -1,8 +1,7 @@
 {
- "placeholder": true,
  "updated": "2026-12-03",
  "regsAsOf": "2026-12-03",
- "note": "DRAFT, still being checked against the sources. A first-pass sorting aid, offered for study. It does not make a commodity jurisdiction or classification determination, it does not designate anything as Controlled Unclassified Information, and it is not legal advice.",
+ "note": "A first-pass sorting aid, offered for study. It does not make a commodity jurisdiction or classification determination, it does not designate anything as Controlled Unclassified Information, and it is not legal advice.",
  "layers": [
   {
    "id": "itar",
@@ -21,7 +20,7 @@
    "agency": "Department of Commerce, Bureau of Industry and Security",
    "authority": "15 CFR parts 730 to 774",
    "color": "#ff5800",
-   "plain": "Controls commercial and dual-use items, the less sensitive military and space items, and the technology and software behind them.",
+   "plain": "Controls commercial and dual-use items, the military and spacecraft items on the Commerce Control List, and the technology and software for them.",
    "cite": "c-15cfr-734-3"
   },
   {
@@ -31,7 +30,7 @@
    "agency": "National Archives and Records Administration, with each agency running its own program",
    "authority": "Executive Order 13556 and 32 CFR part 2002",
    "color": "#8e5bd0",
-   "plain": "Protects unclassified information that a law, a regulation or a government-wide policy tells the government to safeguard, wherever a contractor holds it for the government.",
+   "plain": "Protects unclassified information that a law, a regulation or a government-wide policy requires or permits an agency to handle with safeguarding or dissemination controls.",
    "cite": "c-32cfr-2002-4"
   },
   {
@@ -108,13 +107,13 @@
   },
   "c-15cfr-744": {
    "label": "15 CFR Part 744",
-   "title": "Control policy: end-user and end-use based",
+   "title": "Control Policy: End-User and End-Use Based",
    "url": "https://www.ecfr.gov/current/title-15/part-744",
    "checked": "2026-12-03"
   },
   "c-15cfr-772-1": {
    "label": "15 CFR 772.1",
-   "title": "Definitions of terms as used in the EAR",
+   "title": "Definitions of terms as used in the Export Administration Regulations (EAR)",
    "url": "https://www.ecfr.gov/current/title-15/section-772.1",
    "checked": "2026-12-03"
   },
@@ -150,7 +149,7 @@
   },
   "c-dodi-5200-48": {
    "label": "DoDI 5200.48",
-   "title": "Controlled Unclassified Information",
+   "title": "Controlled Unclassified Information (CUI)",
    "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/520048p.PDF",
    "checked": "2026-12-03"
   },
@@ -179,8 +178,8 @@
    "checked": "2026-12-03"
   },
   "c-far-3-104": {
-   "label": "FAR 3.104",
-   "title": "Procurement integrity",
+   "label": "FAR 3.104-4",
+   "title": "Disclosure, protection, and marking of contractor bid or proposal information and source selection information",
    "url": "https://www.ecfr.gov/current/title-48/section-3.104-4",
    "checked": "2026-12-03"
   },
@@ -250,10 +249,46 @@
    "url": "https://www.ecfr.gov/current/title-48/section-252.227-7018",
    "checked": "2026-12-03"
   },
+  "c-15cfr-734-10": {
+   "label": "15 CFR 734.10",
+   "title": "Patents and standards-related activity",
+   "url": "https://www.ecfr.gov/current/title-15/section-734.10",
+   "checked": "2026-12-03"
+  },
+  "c-cui-marking-handbook": {
+   "label": "CUI Marking Handbook",
+   "title": "Marking Controlled Unclassified Information, Version 1.1",
+   "url": "https://www.archives.gov/files/cui/20161206-cui-marking-handbook-v1-1.pdf",
+   "checked": "2026-12-03"
+  },
+  "c-dfars-227-7103-12": {
+   "label": "DFARS 227.7103-12",
+   "title": "Government right to establish conformity of markings",
+   "url": "https://www.ecfr.gov/current/title-48/section-227.7103-12",
+   "checked": "2026-12-03"
+  },
   "c-22cfr-120-12": {
    "label": "22 CFR 120.12",
    "title": "Commodity jurisdiction determination requests",
    "url": "https://www.ecfr.gov/current/title-22/section-120.12",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-120-15": {
+   "label": "22 CFR 120.15",
+   "title": "Exemptions",
+   "url": "https://www.ecfr.gov/current/title-22/section-120.15",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-120-31": {
+   "label": "22 CFR 120.31",
+   "title": "Defense article",
+   "url": "https://www.ecfr.gov/current/title-22/section-120.31",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-120-32": {
+   "label": "22 CFR 120.32",
+   "title": "Defense service",
+   "url": "https://www.ecfr.gov/current/title-22/section-120.32",
    "checked": "2026-12-03"
   },
   "c-22cfr-120-54": {
@@ -272,6 +307,12 @@
    "label": "22 CFR 120.56",
    "title": "Release",
    "url": "https://www.ecfr.gov/current/title-22/section-120.56",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-120-57": {
+   "label": "22 CFR 120.57",
+   "title": "Authorization types",
+   "url": "https://www.ecfr.gov/current/title-22/section-120.57",
    "checked": "2026-12-03"
   },
   "c-22cfr-120-62": {
@@ -310,6 +351,12 @@
    "url": "https://www.ecfr.gov/current/title-22/section-124.1",
    "checked": "2026-12-03"
   },
+  "c-22cfr-125-1": {
+   "label": "22 CFR 125.1",
+   "title": "Exports subject to this part",
+   "url": "https://www.ecfr.gov/current/title-22/section-125.1",
+   "checked": "2026-12-03"
+  },
   "c-22cfr-125-2": {
    "label": "22 CFR 125.2",
    "title": "Exports of unclassified technical data",
@@ -326,6 +373,18 @@
    "label": "22 CFR 126.1",
    "title": "Prohibited exports, imports, and sales to or from certain countries",
    "url": "https://www.ecfr.gov/current/title-22/section-126.1",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-126-18": {
+   "label": "22 CFR 126.18",
+   "title": "Exemptions regarding intra-company, intra-organization, and intra-governmental transfers to employees who are dual nationals or third-country nationals",
+   "url": "https://www.ecfr.gov/current/title-22/section-126.18",
+   "checked": "2026-12-03"
+  },
+  "c-22cfr-127-7": {
+   "label": "22 CFR 127.7",
+   "title": "Debarment",
+   "url": "https://www.ecfr.gov/current/title-22/section-127.7",
    "checked": "2026-12-03"
   },
   "c-22cfr-127-10": {
@@ -346,6 +405,18 @@
    "url": "https://www.govinfo.gov/link/uscode/22/2778",
    "checked": "2026-12-03"
   },
+  "c-ddtc-compliance-guidelines": {
+   "label": "DDTC ITAR Compliance Program Guidelines",
+   "title": "International Traffic in Arms Regulations (ITAR) Compliance Program Guidelines",
+   "url": "https://www.pmddtc.state.gov/sys_attachment.do?sys_id=1216c09a1b671d14d1f1ea02f54bcb25",
+   "checked": "2026-12-03"
+  },
+  "c-15cfr-6-3": {
+   "label": "15 CFR 6.3",
+   "title": "Adjustments for inflation to civil monetary penalties",
+   "url": "https://www.ecfr.gov/current/title-15/section-6.3",
+   "checked": "2026-12-03"
+  },
   "c-15cfr-734-15": {
    "label": "15 CFR 734.15",
    "title": "Release",
@@ -360,8 +431,14 @@
   },
   "c-15cfr-734-19": {
    "label": "15 CFR 734.19",
-   "title": "Transfer of access information",
+   "title": "Transfer of access information and export, reexport, and transfer (in-country) of software keys",
    "url": "https://www.ecfr.gov/current/title-15/section-734.19",
+   "checked": "2026-12-03"
+  },
+  "c-15cfr-738-2": {
+   "label": "15 CFR 738.2",
+   "title": "Commerce Control List (CCL) structure",
+   "url": "https://www.ecfr.gov/current/title-15/section-738.2",
    "checked": "2026-12-03"
   },
   "c-15cfr-738-supp1": {
@@ -372,13 +449,19 @@
   },
   "c-15cfr-740": {
    "label": "15 CFR Part 740",
-   "title": "License exceptions",
+   "title": "License Exceptions",
    "url": "https://www.ecfr.gov/current/title-15/part-740",
+   "checked": "2026-12-03"
+  },
+  "c-15cfr-740-2": {
+   "label": "15 CFR 740.2",
+   "title": "Restrictions on all License Exceptions",
+   "url": "https://www.ecfr.gov/current/title-15/section-740.2",
    "checked": "2026-12-03"
   },
   "c-15cfr-740-9": {
    "label": "15 CFR 740.9",
-   "title": "Temporary imports, exports, reexports, and transfers (TMP)",
+   "title": "Temporary imports, exports, reexports, and transfers (in-country) (TMP)",
    "url": "https://www.ecfr.gov/current/title-15/section-740.9",
    "checked": "2026-12-03"
   },
@@ -390,7 +473,7 @@
   },
   "c-15cfr-746": {
    "label": "15 CFR Part 746",
-   "title": "Embargoes and other special controls",
+   "title": "Embargoes and Other Special Controls",
    "url": "https://www.ecfr.gov/current/title-15/part-746",
    "checked": "2026-12-03"
   },
@@ -426,7 +509,7 @@
   },
   "c-50usc-4819": {
    "label": "50 U.S.C. 4819",
-   "title": "Penalties under the Export Control Reform Act",
+   "title": "Penalties",
    "url": "https://www.govinfo.gov/link/uscode/50/4819",
    "checked": "2026-12-03"
   },
@@ -454,6 +537,12 @@
    "url": "https://www.ecfr.gov/current/title-32/section-2002.18",
    "checked": "2026-12-03"
   },
+  "c-32cfr-2002-50": {
+   "label": "32 CFR 2002.50",
+   "title": "Challenges to designation of information as CUI",
+   "url": "https://www.ecfr.gov/current/title-32/section-2002.50",
+   "checked": "2026-12-03"
+  },
   "c-32cfr-2002-56": {
    "label": "32 CFR 2002.56",
    "title": "Sanctions for misuse of CUI",
@@ -472,10 +561,22 @@
    "url": "https://www.ecfr.gov/current/title-48/section-252.204-7000",
    "checked": "2026-12-03"
   },
+  "c-dfars-252-204-7021": {
+   "label": "DFARS 252.204-7021",
+   "title": "Contractor Compliance With the Cybersecurity Maturity Model Certification Level Requirements",
+   "url": "https://www.ecfr.gov/current/title-48/section-252.204-7021",
+   "checked": "2026-12-03"
+  },
   "c-nist-800-171": {
-   "label": "NIST SP 800-171",
+   "label": "NIST SP 800-171 Rev. 2",
    "title": "Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations",
    "url": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final",
+   "checked": "2026-12-03"
+  },
+  "c-nist-800-88": {
+   "label": "NIST SP 800-88 Rev. 1",
+   "title": "Guidelines for Media Sanitization",
+   "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final",
    "checked": "2026-12-03"
   },
   "c-18usc-1832": {
@@ -504,14 +605,20 @@
   },
   "c-dfars-227-7103-7": {
    "label": "DFARS 227.7103-7",
-   "title": "Use and non-disclosure agreement",
+   "title": "Use and nondisclosure agreement",
    "url": "https://www.ecfr.gov/current/title-48/section-227.7103-7",
    "checked": "2026-12-03"
   },
   "c-dfars-252-227-7037": {
    "label": "DFARS 252.227-7037",
-   "title": "Validation of Restrictive Markings on Technical Data",
+   "title": "Validation of Asserted Restrictions on Technical Data",
    "url": "https://www.ecfr.gov/current/title-48/section-252.227-7037",
+   "checked": "2026-12-03"
+  },
+  "c-far-52-227-19": {
+   "label": "FAR 52.227-19",
+   "title": "Commercial Computer Software License",
+   "url": "https://www.ecfr.gov/current/title-48/section-52.227-19",
    "checked": "2026-12-03"
   }
  },
@@ -629,7 +736,7 @@
      "id": "published",
      "label": "Published through an ordinary public channel",
      "hint": "Sold in bookshops or by open subscription, held in public libraries, printed in a published patent, or handed out freely at a conference in the United States that is open to the public.",
-     "note": "Information published through one of these channels is in the public domain under the ITAR and published under the EAR.",
+     "note": "Information published through one of these channels is in the public domain under the ITAR and published under the EAR. A patent or a published patent application has its own EAR section with the same result.",
      "cite": "c-22cfr-120-34"
     },
     {
@@ -674,7 +781,7 @@
     ]
    },
    "text": "Which export list is the item on?",
-   "help": "Ask about the item the information describes, for example the antenna a drawing shows. Your export compliance office keeps the classification. A commodity jurisdiction ruling from the State Department or a classification ruling from the Commerce Department also answers this.",
+   "help": "Ask about the item the information describes, for example the antenna a drawing shows. Your export compliance office keeps the classification. A commodity jurisdiction ruling from the State Department settles which regime applies. A classification from the Commerce Department gives the number on its list, and it does not decide that the item is under the EAR.",
    "cite": [
     "c-22cfr-120-11",
     "c-15cfr-734-3"
@@ -938,7 +1045,7 @@
     {
      "id": "nnpi",
      "label": "Naval nuclear propulsion information",
-     "hint": "Design, operation and maintenance of naval reactors and their support."
+     "hint": "Safety of naval reactors and propulsion plants, and control of radiation."
     },
     {
      "id": "prvcy",
@@ -948,22 +1055,22 @@
     {
      "id": "propin",
      "label": "A company's business secrets held by the government",
-     "hint": "Cost and pricing data, another contractor's proposal."
+     "hint": "Financial information, trade secrets, product research and designs."
     },
     {
      "id": "procure",
      "label": "Procurement and acquisition details",
-     "hint": "Acquisition plans, bid evaluations, contractor performance records."
+     "hint": "Cost or pricing data, contract information, indirect costs and labor rates."
     },
     {
      "id": "ssel",
      "label": "Source selection information",
-     "hint": "Rankings, evaluations and competitive range decisions before an award."
+     "hint": "Material an agency prepares to evaluate bids and proposals, not yet public."
     },
     {
      "id": "opsec",
      "label": "Operations security information",
-     "hint": "Details an adversary could piece together about a mission or capability."
+     "hint": "Critical information an agency's operations security program has identified."
     },
     {
      "id": "other",
@@ -982,20 +1089,25 @@
     "is": "cui"
    },
    "text": "Does it carry a limited dissemination control?",
-   "help": "These are extra limits the agency adds after the categories, for example NOFORN. Only the agency may add one. Most CUI has none, so leaving this blank is normal.",
+   "help": "These are extra limits the agency adds after the categories, for example NOFORN. Only the designating agency may apply one. Most CUI has none, so leaving this blank is normal. The registry also has two controls for legally privileged material, which this page leaves out.",
    "cite": [
     "c-cui-registry"
    ],
    "options": [
     {
-     "id": "noforn",
-     "label": "NOFORN",
-     "hint": "No foreign dissemination."
+     "id": "display",
+     "label": "DISPLAY ONLY",
+     "hint": "Listed countries may see it and may not keep a copy."
+    },
+    {
+     "id": "dlonly",
+     "label": "DL ONLY",
+     "hint": "Only the people or bodies on an attached list."
     },
     {
      "id": "fedonly",
      "label": "FED ONLY",
-     "hint": "Federal employees only."
+     "hint": "Federal employees and armed forces only."
     },
     {
      "id": "fedcon",
@@ -1008,9 +1120,19 @@
      "hint": "No dissemination to contractors."
     },
     {
-     "id": "dlonly",
-     "label": "DL ONLY",
-     "hint": "Only the people or bodies on an attached list."
+     "id": "noforn",
+     "label": "NOFORN",
+     "hint": "No foreign dissemination."
+    },
+    {
+     "id": "relto",
+     "label": "REL TO",
+     "hint": "Releasable only to the countries it lists."
+    },
+    {
+     "id": "relido",
+     "label": "RELIDO",
+     "hint": "A disclosure official may decide on further release."
     }
    ]
   },
@@ -1398,8 +1520,7 @@
     "stage": "ownership",
     "in": [
      "dfars-government-purpose-rights",
-     "dfars-sbir-rights",
-     "far-sbir-rights"
+     "dfars-sbir-rights"
     ]
    },
    "text": "Date the restriction expires",
@@ -1539,7 +1660,7 @@
        "layer": "ear",
        "status": "clear",
        "title": "Published, so not subject to the EAR",
-       "summary": "Published information is not subject to the EAR. One exception to remember is encryption source code, which stays subject to the EAR after publication until Commerce has been notified."
+       "summary": "Published information is not subject to the EAR. One exception to remember is encryption software. Published source code that uses non-standard cryptography needs a notice to the Commerce Department, so ask the export compliance office before posting any."
       }
      ],
      "basis": [
@@ -1555,8 +1676,13 @@
       },
       {
        "layer": "ear",
-       "text": "Published technology and software are not subject to the EAR. Published encryption software classified under ECCN 5D002 is treated separately.",
+       "text": "Published technology and software are not subject to the EAR. Published encryption software classified under ECCN 5D002 stays subject to the EAR unless it meets the conditions the regulation sets for publicly available encryption code.",
        "cite": "c-15cfr-734-7"
+      },
+      {
+       "layer": "ear",
+       "text": "Technology in a patent or an open patent application available from a patent office is not subject to the EAR.",
+       "cite": "c-15cfr-734-10"
       }
      ]
     },
@@ -1573,7 +1699,7 @@
        "layer": "itar",
        "status": "check",
        "title": "Confirm the ITAR's narrow research route",
-       "summary": "The ITAR treats fundamental research as public domain only when it is done at an accredited institution of higher learning in the United States and nobody accepted limits on publication or on who may take part. If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm before sharing."
+       "summary": "The ITAR treats fundamental research as public domain only when it is done at an accredited institution of higher learning in the United States nobody accepted limits on publication, and government funding brought no specific access and dissemination controls. If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm before sharing."
       },
       {
        "layer": "ear",
@@ -2235,7 +2361,7 @@
        "cite": "c-far-52-215-1"
       },
       {
-       "text": "Federal law bars government officials from disclosing contractor bid or proposal information before award.",
+       "text": "Nobody may disclose contractor bid or proposal information to a person the agency head or the contracting officer has not authorized to receive it.",
        "cite": "c-far-3-104"
       }
      ]
@@ -2317,7 +2443,7 @@
       ]
      },
      "title": "Unlimited rights for the government",
-     "summary": "Development paid for entirely by the government normally gives the government unlimited rights. A restrictive legend on such a deliverable is a nonconforming marking that the government can make you remove.",
+     "summary": "Development paid for entirely by the government normally gives the government unlimited rights. A restrictive legend on such a deliverable would be an unjustified marking, which the government can challenge.",
      "sets": [
       {
        "layer": "proprietary",
@@ -2332,8 +2458,8 @@
        "cite": "c-dfars-252-227-7013"
       },
       {
-       "text": "A marking the clause does not authorize is nonconforming, and the contractor must remove or correct it at its own expense when told to.",
-       "cite": "c-dfars-252-227-7013"
+       "text": "A legend in the authorized format that does not accurately show the government's rights is an unjustified marking, which the contracting officer may challenge.",
+       "cite": "c-dfars-227-7103-12"
       }
      ]
     },
@@ -2571,7 +2697,7 @@
        "layer": "proprietary",
        "status": "check",
        "title": "Confirm before you mark",
-       "summary": "With unlimited rights the government may use the data and share it with anyone. Ask the contracts office to confirm, and deliver without a restrictive notice if they agree. An unauthorized notice can be canceled or ignored."
+       "summary": "With unlimited rights the government may use the data and share it with anyone. Ask the contracts office to confirm, and deliver without a restrictive notice if they agree. The contracting officer can cancel or ignore a notice the contract does not authorize, after giving the contractor a chance to justify it."
       }
      ],
      "basis": [
@@ -2602,12 +2728,12 @@
        "layer": "proprietary",
        "status": "applies",
        "title": "SBIR or STTR data rights",
-       "summary": "Deliver with the SBIR rights notice from the contract clause, including the expiration date. During the protection period the government may use the data for government purposes and may not disclose it outside the government."
+       "summary": "Deliver with the SBIR rights notice from the contract clause. During the protection period the government may use the data for government purposes and may not disclose it outside the government."
       }
      ],
      "basis": [
       {
-       "text": "The small business clause for civilian agencies protects data generated under the award for the protection period and prescribes the notice to use.",
+       "text": "The small business clause for civilian agencies protects data generated under the award for the protection period and authorizes the notice to use.",
        "cite": "c-far-52-227-20"
       }
      ]
@@ -2849,8 +2975,8 @@
  "cui": {
   "categoryQuestion": "cuiCategories",
   "disseminationQuestion": "cuiDissem",
-  "bannerNote": "A CUI banner starts with CUI. Category markings follow after two slashes, with SP- in front of each Specified category and single slashes between categories. Limited dissemination controls come last, after two more slashes.",
-  "cite": "c-cui-registry",
+  "bannerNote": "A CUI banner starts with CUI. Category markings follow after two slashes, in alphabetical order with single slashes between them. Specified categories carry SP- in front and come first. Limited dissemination controls come last, after two more slashes, also in alphabetical order. Category markings for Basic CUI are optional unless the agency asks for them.",
+  "cite": "c-cui-marking-handbook",
   "categories": [
    {
     "id": "CTI",
@@ -2876,27 +3002,27 @@
       "ear-listed"
      ]
     },
-    "plain": "Unclassified information about items, technology or software whose export the ITAR or the EAR restricts.",
+    "plain": "Unclassified information about items, technology or software whose export could reasonably be expected to harm national security or nonproliferation goals. It is Specified under the ITAR and EAR authorities and Basic under some others.",
     "url": "https://www.archives.gov/cui/registry/category-detail/export-control.html",
     "cite": "c-cui-registry"
    },
    {
     "id": "DCRIT",
     "name": "DoD Critical Infrastructure Security Information",
-    "specified": true,
+    "specified": false,
     "group": "Defense",
     "option": "dcrit",
-    "plain": "Security details of critical infrastructure that the Department of Defense owns or depends on.",
+    "plain": "Information that would reveal vulnerabilities in Department of Defense critical infrastructure if it were disclosed.",
     "url": "https://www.archives.gov/cui/registry/category-detail/dod-critical-infrastructure-security-information.html",
     "cite": "c-cui-registry"
    },
    {
     "id": "NNPI",
     "name": "Naval Nuclear Propulsion Information",
-    "specified": true,
+    "specified": false,
     "group": "Defense",
     "option": "nnpi",
-    "plain": "Information about the design, operation and maintenance of naval nuclear propulsion plants.",
+    "plain": "Information about the safety of reactors and naval nuclear propulsion plants, and the control of radiation and radioactivity from that work. It is Basic under one of its laws and Specified under another.",
     "url": "https://www.archives.gov/cui/registry/category-detail/naval-nuclear-propulsion-info.html",
     "cite": "c-cui-registry"
    },
@@ -2906,7 +3032,7 @@
     "specified": false,
     "group": "Privacy",
     "option": "prvcy",
-    "plain": "Personal information that identifies an individual.",
+    "plain": "Personal information about an individual. It is Basic under almost all of its authorities.",
     "url": "https://www.archives.gov/cui/registry/category-detail/privacy.html",
     "cite": "c-cui-registry"
    },
@@ -2916,27 +3042,27 @@
     "specified": false,
     "group": "Proprietary Business Information",
     "option": "propin",
-    "plain": "A company's confidential business information held by the government.",
+    "plain": "A company's confidential business information held by the government, such as financial data, trade secrets and product designs. It is Basic under most of its authorities and Specified under a few.",
     "url": "https://www.archives.gov/cui/registry/category-detail/proprietary-business-info.html",
     "cite": "c-cui-registry"
    },
    {
     "id": "PROCURE",
     "name": "General Procurement and Acquisition",
-    "specified": false,
+    "specified": true,
     "group": "Procurement and Acquisition",
     "option": "procure",
-    "plain": "Contractor bid or proposal information and other material tied to buying goods and services.",
+    "plain": "Material tied to buying goods and services, including cost or pricing data, contract information, indirect costs and direct labor rates.",
     "url": "https://www.archives.gov/cui/registry/category-detail/procurement-acquisition.html",
     "cite": "c-cui-registry"
    },
    {
     "id": "SSEL",
     "name": "Source Selection",
-    "specified": false,
+    "specified": true,
     "group": "Procurement and Acquisition",
     "option": "ssel",
-    "plain": "Information the government uses to evaluate proposals and choose a winner before an award.",
+    "plain": "Information an agency prepares to evaluate a bid or a proposal and has not made public. It is Specified under the Federal Acquisition Regulation authorities and Basic under one statute.",
     "url": "https://www.archives.gov/cui/registry/category-detail/source-selection.html",
     "cite": "c-cui-registry"
    },
@@ -2944,47 +3070,70 @@
     "id": "OPSEC",
     "name": "Operations Security",
     "specified": false,
-    "group": "Defense",
+    "group": "Intelligence",
     "option": "opsec",
-    "plain": "Details that would let an adversary piece together a mission, a capability or an intention.",
-    "url": "https://www.archives.gov/cui/registry/category-detail/operations-security-information",
+    "plain": "Critical information that would give evidence of the planning and execution of sensitive government activities, identified through an agency's formal operations security process.",
+    "url": "https://www.archives.gov/cui/registry/category-detail/opsec",
     "cite": "c-cui-registry"
    }
   ],
   "dissemination": [
    {
-    "id": "NOFORN",
-    "option": "noforn",
-    "label": "No foreign dissemination",
-    "meaning": "No foreign government, foreign national or international organization may receive it.",
-    "cite": "c-cui-registry"
-   },
-   {
-    "id": "FED ONLY",
-    "option": "fedonly",
-    "label": "Federal employees only",
-    "meaning": "Only employees of the federal government may receive it.",
-    "cite": "c-cui-registry"
-   },
-   {
-    "id": "FEDCON",
-    "option": "fedcon",
-    "label": "Federal employees and contractors only",
-    "meaning": "Only federal employees and people working under a contract with the federal government may receive it.",
-    "cite": "c-cui-registry"
-   },
-   {
-    "id": "NOCON",
-    "option": "nocon",
-    "label": "No dissemination to contractors",
-    "meaning": "Contractors may not receive it, even those working for the government.",
+    "id": "DISPLAY ONLY",
+    "option": "display",
+    "label": "Display only",
+    "list": "[USA, LIST]",
+    "meaning": "The foreign countries and international organizations it lists may be shown it and may not keep a copy.",
     "cite": "c-cui-registry"
    },
    {
     "id": "DL ONLY",
     "option": "dlonly",
     "label": "Dissemination list controlled",
-    "meaning": "Only the people or organizations on the attached list may receive it.",
+    "meaning": "Only the people, organizations or entities on the dissemination list that comes with it may receive it.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "FED ONLY",
+    "option": "fedonly",
+    "label": "Federal employees only",
+    "meaning": "Only employees of executive branch departments and agencies and members of the armed forces may receive it.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "FEDCON",
+    "option": "fedcon",
+    "label": "Federal employees and contractors only",
+    "meaning": "Federal employees, members of the armed forces and people working under a contract with the federal government may receive it. Contractors get it only to further the contract.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "NOCON",
+    "option": "nocon",
+    "label": "No dissemination to contractors",
+    "meaning": "Federal contractors may not receive it. State, local and tribal employees may.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "NOFORN",
+    "option": "noforn",
+    "label": "No foreign dissemination",
+    "meaning": "No foreign government, foreign national, foreign or international organization, or person who is not a U.S. citizen may receive it.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "REL TO",
+    "option": "relto",
+    "label": "Authorized for release to certain nationals only",
+    "list": "[USA, LIST]",
+    "meaning": "Releasable only to the foreign countries and international organizations it lists. The list starts with USA, followed by country codes.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "id": "RELIDO",
+    "option": "relido",
+    "label": "Releasable by information disclosure official",
+    "meaning": "The originator lets a senior foreign disclosure and release authority decide on further sharing. It is used on intelligence material.",
     "cite": "c-cui-registry"
    }
   ]
@@ -3001,8 +3150,8 @@
    },
    "text": "WARNING: This document contains technical data subject to the International Traffic in Arms Regulations (ITAR), 22 CFR parts 120 to 130. It may not be exported, reexported, retransferred or released to a foreign person, in the United States or abroad, without prior authorization from the U.S. Department of State or an applicable ITAR exemption. USML Category {usml}.",
    "placement": "Cover page and each page that holds technical data, plus the file name or the first line of an email.",
-   "why": "No section of the ITAR requires a legend on technical data kept in the United States. Companies add one so that nobody releases the data by accident.",
-   "cite": "c-22cfr-125-2"
+   "why": "The ITAR sets marking wording only for certain exports, such as the exemption certification and the destination control statement. It prescribes no legend for technical data kept in the United States. The State Department's compliance guidelines ask whether a company marks its technical data with an export legend, so companies add one. This wording is a sample, and a legend does not decide whether the data is controlled.",
+   "cite": "c-ddtc-compliance-guidelines"
   },
   "m-itar-hold": {
    "layer": "itar",
@@ -3019,7 +3168,7 @@
    },
    "text": "EXPORT CONTROL REVIEW PENDING. Treat as ITAR technical data. Do not release to a foreign person or send outside the United States until the export compliance office has classified it.",
    "placement": "Cover page or first line, until the classification is done.",
-   "why": "A temporary notice keeps unclassified work from slipping out while the question is open. No regulation prescribes it.",
+   "why": "A temporary notice keeps work that has no export classification yet from slipping out while the question is open. No regulation prescribes it.",
    "cite": "c-22cfr-120-11"
   },
   "m-dod-export-warning-itar": {
@@ -3044,8 +3193,36 @@
    },
    "text": "WARNING - This document contains technical data whose export is restricted by the Arms Export Control Act (Section 2751 of Title 22, United States Code) or the Export Control Reform Act of 2018 (Chapter 58 Sections 4801-4852 of Title 50, United States Code). Violations of these export laws are subject to severe criminal penalties. Disseminate in accordance with provisions of DoD Directive 5230.25 and DoD Instruction 2040.02.",
    "placement": "On the cover or first page of a Department of Defense technical document, with its distribution statement.",
-   "why": "Department of Defense technical documents that hold export-controlled technical data carry this warning. It applies to defense work through the contract. Other customers do not use it.",
+   "why": "Department of Defense Instruction 5230.24 requires this warning on the department's technical information that contains export-controlled technical information, together with Distribution Statement B, C, D or E. Use it on Department of Defense work when the contract or the controlling office calls for it. Other customers do not use it. The department's issuance site now carries the name Department of War, and this instruction keeps its 2023 number and wording.",
    "cite": "c-dodi-5230-24"
+  },
+  "m-itar-exemption-cert": {
+   "layer": "itar",
+   "name": "ITAR exemption certification",
+   "status": "conditional",
+   "slot": "notice",
+   "when": {
+    "stage": "export",
+    "is": "itar-technical-data"
+   },
+   "text": "22 CFR [insert ITAR exemption] applicable.",
+   "placement": "On the package or letter that holds the technical data, only when it is exported under an ITAR exemption. Replace the bracketed words with the section and paragraph of the exemption.",
+   "why": "The ITAR requires this certification each time technical data is exported under one of its exemptions. Cite the section, the paragraph and any subordinate paragraph. For an oral, visual or electronic export, write the certification down. Keep it for five years. It is not needed while the data stays with U.S. persons in the United States.",
+   "cite": "c-22cfr-120-15"
+  },
+  "m-itar-dcs": {
+   "layer": "itar",
+   "name": "Destination control statement",
+   "status": "conditional",
+   "slot": "notice",
+   "when": {
+    "stage": "export",
+    "is": "itar-technical-data"
+   },
+   "text": "These items are controlled by the U.S. government and authorized for export only to the country of ultimate destination for use by the ultimate consignee or end-user(s) herein identified. They may not be resold, transferred, or otherwise disposed of, to any other country or to any person other than the authorized ultimate consignee or end-user(s), either in their original form or after being incorporated into other items, without first obtaining approval from the U.S. government or as otherwise authorized by U.S. law and regulations.",
+   "placement": "On the commercial invoice when the technical data is shipped, retransferred or reexported in tangible form under a license or other approval. It does not go on the document itself.",
+   "why": "The ITAR requires the exporter to put this statement on the commercial invoice, together with the country of ultimate destination, the end-user and the license or other approval number or exemption citation. The rule covers tangible shipments, so it does not reach an email or a download.",
+   "cite": "c-22cfr-123-9"
   },
   "m-ear-notice": {
    "layer": "ear",
@@ -3060,8 +3237,8 @@
     ]
    },
    "text": "This document contains technology subject to the Export Administration Regulations (EAR), 15 CFR parts 730 to 774, classified under ECCN {eccn}. Export, reexport, or release to a foreign person, in the United States or abroad, may require a license from the U.S. Department of Commerce.",
-   "placement": "Cover page or first line, and the file name where that helps.",
-   "why": "The EAR does not require a legend on technology kept in the United States. Companies add one so that the classification travels with the document.",
+   "placement": "Put it on the cover page or first line, and in the file name where that helps.",
+   "why": "This legend is company practice, and its wording is a common form that no regulation prescribes. The marking rule in the Export Administration Regulations (EAR) is the destination control statement, which goes on the invoice for a tangible export. Companies add a notice like this one so that the classification travels with the document.",
    "cite": "c-15cfr-734-13"
   },
   "m-ear-dcs": {
@@ -3076,9 +3253,9 @@
      "ear-listed"
     ]
    },
-   "text": "These items are controlled by the U.S. Government and authorized for export only to the country of ultimate destination for use by the ultimate consignee or end-user(s) herein identified. They may not be resold, transferred, or otherwise disposed of, to any other country or to any person other than the authorized ultimate consignee or end-user(s), either in their original form or after being incorporated into other items, without first obtaining approval from the U.S. government or as otherwise authorized by U.S. law and regulations.",
-   "placement": "On the commercial invoice when a tangible copy is shipped out of the United States. It does not go on the document itself.",
-   "why": "The EAR requires this statement on the commercial invoice for tangible exports of items on the Commerce Control List. For 600 series and 9x515 items the invoice also shows the classification number.",
+   "text": "These items are controlled by the U.S. Government and authorized for export only to the country of ultimate destination for use by the ultimate consignee or end-user(s) herein identified. They may not be resold, transferred, or otherwise disposed of, to any other country or to any person other than the authorized ultimate consignee or end-user(s), either in their original form or after being incorporated into other items, without first obtaining approval from the U.S. government or as otherwise authorized by U.S. law and regulations",
+   "placement": "Put it on the commercial invoice when a tangible copy is shipped out of the United States. It does not go on the document itself.",
+   "why": "The Export Administration Regulations (EAR) require this statement on the commercial invoice when an item on the Commerce Control List is exported in tangible form. A shipment that qualifies for License Exception BAG for baggage or License Exception GFT for gift parcels is excused, and so is an EAR99 item. For 600 series items, 9x515 items and certain other entries that 15 CFR 758.6 lists, the invoice also shows the Export Control Classification Number (ECCN). The wording is quoted from the regulation, which prints it with no closing period.",
    "cite": "c-15cfr-758-6"
   },
   "m-dod-export-warning-ear": {
@@ -3105,8 +3282,8 @@
     ]
    },
    "text": "WARNING - This document contains technical data whose export is restricted by the Arms Export Control Act (Section 2751 of Title 22, United States Code) or the Export Control Reform Act of 2018 (Chapter 58 Sections 4801-4852 of Title 50, United States Code). Violations of these export laws are subject to severe criminal penalties. Disseminate in accordance with provisions of DoD Directive 5230.25 and DoD Instruction 2040.02.",
-   "placement": "On the cover or first page of a Department of Defense technical document, with its distribution statement.",
-   "why": "Department of Defense technical documents that hold export-controlled technical data carry this warning. It applies to defense work through the contract. Other customers do not use it.",
+   "placement": "Put it with the distribution statement, which goes on the first page or cover of a Department of Defense technical document. Where the full warning will not fit, the instruction allows an abbreviated marking with the full statement in the notice that goes with the release.",
+   "why": "Department of Defense Instruction 5230.24, paragraph 4.3.e.(2), requires this warning on Department of Defense technical information that is found to contain export-controlled technical information. The controlling Department of Defense office makes that finding, so follow the contract and that office's direction. Information marked this way also carries Distribution Statement B, C, D or E with Export Controlled named as a reason. The instruction covers Department of Defense technical information only.",
    "cite": "c-dodi-5230-24"
   },
   "m-cui-banner": {
@@ -3119,8 +3296,8 @@
     "is": "cui"
    },
    "text": "{banner}",
-   "placement": "Top of every page that holds CUI, centered, in bold capitals.",
-   "why": "The banner tells every reader at a glance that the page holds CUI. Specified categories must appear in it.",
+   "placement": "Top of each page that holds CUI, the same on every page. Bold capitals, centered, where that is feasible.",
+   "why": "Every CUI document carries a banner, and every Specified category must appear in it. Department of Defense documents need at least the word CUI at the top and bottom of each page, with the categories listed in the designation block. Where the source document has a banner, copy it.",
    "cite": "c-32cfr-2002-20"
   },
   "m-cui-footer": {
@@ -3143,13 +3320,45 @@
    "status": "required",
    "slot": "block",
    "when": {
-    "stage": "government",
-    "is": "cui"
+    "all": [
+     {
+      "stage": "government",
+      "is": "cui"
+     },
+     {
+      "not": {
+       "q": "cuiMarked",
+       "is": "dist"
+      }
+     }
+    ]
    },
-   "text": "Controlled by: {org}\nCUI Category: {cuiCategories}\nLimited Dissemination Control: {cuiDissem}\nPOC: {poc}",
-   "placement": "First page or cover, lower right corner.",
-   "why": "Every CUI document has to show who designated it. The Department of Defense uses this block to give the office, the categories, any dissemination limit and a contact.",
+   "text": "Controlled by: [name of DoD component, if not on letterhead]\nControlled by: {org}\nCUI Category: {cuiCategories}\nDistribution/Dissemination Control: {cuiDissem}\nPOC: {poc}",
+   "placement": "First page or cover.",
+   "why": "Every CUI document has to show who designated it. The Department of Defense uses this five-line block for the component, the office, the categories, any dissemination control and a contact. Other agencies may show the designator in another form, such as letterhead.",
    "cite": "c-dodi-5200-48"
+  },
+  "m-cui-block-dist": {
+   "layer": "cui",
+   "name": "CUI designation indicator for technical information",
+   "status": "required",
+   "slot": "block",
+   "when": {
+    "all": [
+     {
+      "stage": "government",
+      "is": "cui"
+     },
+     {
+      "q": "cuiMarked",
+      "is": "dist"
+     }
+    ]
+   },
+   "text": "Controlled By: [name of DoD component]\nControlled By: {org}\nCUI Category: {cuiCategories}\nDistribution Statement: {distLetter}\nPOC: {poc}",
+   "placement": "Bottom right of the first page or cover, with the full distribution statement directly beneath it.",
+   "why": "On Department of Defense technical information the fourth line of the block gives the distribution statement letter, and the statement itself sits directly below the block.",
+   "cite": "c-dodi-5230-24"
   },
   "m-dist-statement": {
    "layer": "cui",
@@ -3168,23 +3377,23 @@
      }
     ]
    },
-   "text": "DISTRIBUTION STATEMENT {distLetter}. Distribution authorized to [THE AUDIENCE FOR THIS LETTER, COPIED FROM THE SOURCE DOCUMENT] ({distReason}) ({distDate}). Other requests for this document shall be referred to {distOffice}.",
-   "placement": "Cover or first page of a Department of Defense technical document. Copy the statement exactly as the controlling office assigned it.",
-   "why": "The controlling Department of Defense office assigns the statement, and it stays on every copy and on new documents built from the same data. A contractor does not choose or change the letter.",
+   "text": "Distribution Statement {distLetter}. Distribution authorized to [audience for this letter, copied from the source document]; {distReason}; {distDate}. Other requests for this document must be referred to {distOffice}.",
+   "placement": "First page or cover of a Department of Defense technical document, directly beneath the designation block. Copy the statement exactly as the controlling office assigned it.",
+   "why": "The controlling Department of Defense office assigns the statement, and nobody else may change its wording. The audiences are U.S. Government agencies for B, those agencies and their contractors for C, the Department of Defense and U.S. DoD contractors only for D, and DoD Components only for E. Statement F has its own sentence, which reads: Further distribution only as directed by the controlling DoD office or higher DoD authority.",
    "cite": "c-dodi-5230-24"
   },
   "m-cui-hold": {
    "layer": "cui",
-   "name": "Possible CUI cover note",
+   "name": "Cover note while the question is open",
    "status": "practice",
    "slot": "notice",
    "when": {
     "stage": "government",
     "is": "cui-unsure"
    },
-   "text": "POSSIBLE CUI. Protect as Controlled Unclassified Information until the contracting officer confirms its status.",
-   "placement": "Cover note or first line, until the answer comes back.",
-   "why": "A temporary note keeps the document protected while the question is open. No regulation prescribes it, and it comes off once the agency answers.",
+   "text": "HOLD FOR REVIEW. This may be Controlled Unclassified Information. Protect it as CUI until the contracting officer confirms its status.",
+   "placement": "A cover note or the first line of a message, kept out of the banner line, until the answer comes back.",
+   "why": "A temporary note keeps the document protected while the question is open. No regulation prescribes it and it does not count as a CUI marking, so it comes off once the agency answers.",
    "cite": "c-32cfr-2002-20"
   },
   "m-prop-legend": {
@@ -3198,7 +3407,7 @@
    },
    "text": "{contractor} PROPRIETARY. This document contains confidential and proprietary information of {contractor}. Do not copy, use or disclose it without the written permission of {contractor}.",
    "placement": "Cover page or title block.",
-   "why": "No law prescribes the wording. A clear legend is one of the reasonable steps that keep trade secret protection alive.",
+   "why": "No law prescribes the wording. A clear legend helps show the reasonable measures that trade secret law asks the owner to take.",
    "cite": "c-18usc-1839"
   },
   "m-prop-footer": {
@@ -3232,7 +3441,7 @@
   "m-proposal-title": {
    "layer": "proprietary",
    "name": "Proposal title page legend",
-   "status": "required",
+   "status": "conditional",
    "slot": "legend",
    "when": {
     "stage": "ownership",
@@ -3240,13 +3449,13 @@
    },
    "text": "This proposal includes data that shall not be disclosed outside the Government and shall not be duplicated, used, or disclosed—in whole or in part—for any purpose other than to evaluate this proposal. If, however, a contract is awarded to this offeror as a result of—or in connection with—the submission of this data, the Government shall have the right to duplicate, use, or disclose the data to the extent provided in the resulting contract. This restriction does not limit the Government's right to use information contained in this data if it is obtained from another source without restriction. The data subject to this restriction are contained in sheets [insert numbers or other identification of sheets].",
    "placement": "Title page of the proposal.",
-   "why": "An offeror that wants its proposal data protected must mark the title page with this legend. The wording comes from the solicitation provision.",
+   "why": "The solicitation provision prescribes this wording. It applies when the solicitation includes the provision and the offeror wants its proposal data restricted.",
    "cite": "c-far-52-215-1"
   },
   "m-proposal-sheet": {
    "layer": "proprietary",
    "name": "Proposal sheet notice",
-   "status": "required",
+   "status": "conditional",
    "slot": "footer",
    "when": {
     "stage": "ownership",
@@ -3254,7 +3463,7 @@
    },
    "text": "Use or disclosure of data contained on this sheet is subject to the restriction on the title page of this proposal.",
    "placement": "Every sheet you want restricted.",
-   "why": "The title page legend covers only the sheets that carry this notice.",
+   "why": "The title page legend covers only the sheets that carry this notice. Like the title page legend, it applies when the solicitation includes the provision.",
    "cite": "c-far-52-215-1"
   },
   "m-dfars-limited": {
@@ -3266,9 +3475,9 @@
     "stage": "ownership",
     "is": "dfars-limited-rights"
    },
-   "text": "LIMITED RIGHTS\nContract No. {contract}\nContractor Name {contractor}\nContractor Address {address}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (b)(3) of the Rights in Technical Data—Other Than Commercial Products and Commercial Services clause contained in the above identified contract. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings. Any person, other than the Government, who has been provided access to such data must promptly notify the above named Contractor.",
-   "placement": "On the transmittal document or storage container and on each page that holds the restricted data. Identify the restricted portions of a page.",
-   "why": "The clause allows only the legends it prescribes. Data delivered without one is presumed to come with unlimited rights.",
+   "text": "LIMITED RIGHTS\nContract Number {contract}\nContractor Name {contractor}\nContractor Address {address}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (c)(3) of the DFARS 252.227-7013, Rights in Technical Data—Other Than Commercial Products and Commercial Services, clause contained in the above identified contract. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings. Any person, other than the Government, who has been provided access to such data must promptly notify the above named Contractor.",
+   "placement": "On the transmittal document or storage container and on each printed page that holds the restricted data. When only part of a page is restricted, circle or underscore that part, or identify it with a note.",
+   "why": "The clause authorizes only the legends it prescribes. Data delivered without a legend is presumed to come with unlimited rights.",
    "cite": "c-dfars-252-227-7013"
   },
   "m-dfars-restricted": {
@@ -3280,9 +3489,9 @@
     "stage": "ownership",
     "is": "dfars-restricted-rights"
    },
-   "text": "RESTRICTED RIGHTS\nContract No. {contract}\nContractor Name {contractor}\nContractor Address {address}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose this software are restricted by paragraph (b)(3) of the Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation clause contained in the above identified contract. Any reproduction of computer software or portions thereof marked with this legend must also reproduce the markings. Any person, other than the Government, who has been provided access to such software must promptly notify the above named Contractor.",
-   "placement": "On the transmittal document or storage container, and in the software itself where that is practical, for example in a header or a splash screen.",
-   "why": "The clause allows only the legends it prescribes. Software delivered without one is presumed to come with unlimited rights.",
+   "text": "RESTRICTED RIGHTS\nContract Number {contract}\nContractor Name {contractor}\nContractor Address {address}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose this software are restricted by paragraph (c)(3) of the DFARS 252.227-7014, Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation, clause contained in the above identified contract. Any reproduction of computer software or portions thereof marked with this legend must also reproduce the markings. Any person, other than the Government, who has been provided access to such software must promptly notify the above named Contractor.",
+   "placement": "On the transmittal document or software storage container, and on each page of printed material that holds the software. A legend display must never interrupt or delay software that might be used in combat, unless the contracting officer has agreed in writing before delivery.",
+   "why": "The clause authorizes only the legends it prescribes. Software delivered without a legend is presumed to come with unlimited rights.",
    "cite": "c-dfars-252-227-7014"
   },
   "m-dfars-gpr-data": {
@@ -3302,9 +3511,9 @@
      }
     ]
    },
-   "text": "GOVERNMENT PURPOSE RIGHTS\nContract No. {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration Date {expiry}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (b)(2) of the Rights in Technical Data—Other Than Commercial Products and Commercial Services clause contained in the above identified contract. No restrictions apply after the expiration date shown above. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings.",
-   "placement": "On the transmittal document or storage container and on each page that holds the restricted data.",
-   "why": "The clause allows only the legends it prescribes. Data delivered without one is presumed to come with unlimited rights.",
+   "text": "GOVERNMENT PURPOSE RIGHTS\nContract Number {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration Date {expiry}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose these technical data are restricted by paragraph (c)(2) of the DFARS 252.227-7013, Rights in Technical Data—Other Than Commercial Products and Commercial Services, clause contained in the above identified contract. No restrictions apply after the expiration date shown above. Any reproduction of technical data or portions thereof marked with this legend must also reproduce the markings.",
+   "placement": "On the transmittal document or storage container and on each printed page that holds the restricted data.",
+   "why": "The clause authorizes only the legends it prescribes. Data delivered without a legend is presumed to come with unlimited rights.",
    "cite": "c-dfars-252-227-7013"
   },
   "m-dfars-gpr-software": {
@@ -3324,9 +3533,9 @@
      }
     ]
    },
-   "text": "GOVERNMENT PURPOSE RIGHTS\nContract No. {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration Date {expiry}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose this software are restricted by paragraph (b)(2) of the Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation clause contained in the above identified contract. No restrictions apply after the expiration date shown above. Any reproduction of the software or portions thereof marked with this legend must also reproduce the markings.",
-   "placement": "On the transmittal document or storage container, and in the software itself where that is practical.",
-   "why": "The clause allows only the legends it prescribes. Software delivered without one is presumed to come with unlimited rights.",
+   "text": "GOVERNMENT PURPOSE RIGHTS\nContract Number {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration Date {expiry}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose this software are restricted by paragraph (c)(2) of the DFARS 252.227-7014, Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation, clause contained in the above identified contract. No restrictions apply after the expiration date shown above. Any reproduction of the software or portions thereof marked with this legend must also reproduce the markings.",
+   "placement": "On the transmittal document or software storage container, and on each page of printed material that holds the software. A legend display must never interrupt or delay software that might be used in combat, unless the contracting officer has agreed in writing before delivery.",
+   "why": "The clause authorizes only the legends it prescribes. Software delivered without a legend is presumed to come with unlimited rights.",
    "cite": "c-dfars-252-227-7014"
   },
   "m-dfars-sbir": {
@@ -3338,9 +3547,9 @@
     "stage": "ownership",
     "is": "dfars-sbir-rights"
    },
-   "text": "SBIR/STTR DATA RIGHTS\nContract No. {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration of SBIR/STTR Data Protection Period {expiry}\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose technical data or computer software marked with this legend are restricted during the period shown as provided in paragraph (c)(2) of the Rights in Other Than Commercial Technical Data and Computer Software—Small Business Innovation Research (SBIR) Program and Small Business Technology Transfer (STTR) Program clause contained in the above identified contract. After the expiration date, no restrictions apply to the Government's use of the technical data or computer software, except as provided in the clause. Any reproduction of technical data, computer software, or portions thereof marked with this legend must also reproduce the markings.",
-   "placement": "On the transmittal document or storage container and on each page that holds the restricted data.",
-   "why": "The small business clause prescribes this legend. Data delivered without it is presumed to come with unlimited rights.",
+   "text": "SBIR/STTR DATA RIGHTS\nContract Number {contract}\nContractor Name {contractor}\nContractor Address {address}\nExpiration of SBIR/STTR Data Protection Period {expiry}\nExpiration of the Government Purpose Rights Period ________\nThe Government's rights to use, modify, reproduce, release, perform, display, or disclose technical data or computer software marked with this legend are restricted during the period shown as provided in paragraph (c)(5) of the DFARS 252.227-7018, Rights in Other Than Commercial Technical Data and Computer Software—Small Business Innovation Research Program and Small Business Technology Transfer Program, clause contained in the above identified contract. After the SBIR/STTR data protection period expiration date shown above, the Government has perpetual government purpose rights as provided in paragraph (c)(4) of that clause, unless otherwise indicated by the government purpose rights expiration date shown above. Any reproduction of technical data, computer software, or portions thereof marked with this legend must also reproduce the markings.",
+   "placement": "On the transmittal document or storage container and on each printed page that holds the restricted data.",
+   "why": "The small business clause prescribes this legend, and the contractor enters the date the protection period ends. Data delivered without a legend is presumed to come with unlimited rights.",
    "cite": "c-dfars-252-227-7018"
   },
   "m-commercial-notice": {
@@ -3358,7 +3567,7 @@
    },
    "text": "{contractor} PROPRIETARY. Commercial product data or commercial computer software, furnished with the rights the contract and the accompanying commercial license provide.",
    "placement": "Cover page, title block or license file.",
-   "why": "The commercial clauses prescribe no legend. A plain notice puts the government and its support contractors on notice that the data is not free to share.",
+   "why": "The defense clause for commercial technical data prescribes no legend, and it frees the government from liability for releasing data that carries no restrictive marking. A plain notice tells the government and its support contractors that the data is not free to share.",
    "cite": "c-dfars-252-227-7015"
   },
   "m-far-limited": {
@@ -3370,9 +3579,9 @@
     "stage": "ownership",
     "is": "far-limited-rights"
    },
-   "text": "Limited Rights Notice\n(a) These data are submitted with limited rights under Government Contract No. {contract} (and subcontract ______, if appropriate). These data may be reproduced and used by the Government with the express limitation that they will not, without written permission of the Contractor, be used for purposes of manufacture nor disclosed outside the Government; except that the Government may disclose these data outside the Government for the following purposes, if any; provided that the Government makes such disclosure subject to prohibition against further use and disclosure: [Agencies may list additional purposes or, if none, so state.]\n(b) This notice shall be marked on any reproduction of these data, in whole or in part.",
+   "text": "Limited Rights Notice (DEC 2007)\n(a) These data are submitted with limited rights under Government Contract No. {contract} (and subcontract ________, if appropriate). These data may be reproduced and used by the Government with the express limitation that they will not, without written permission of the Contractor, be used for purposes of manufacture nor disclosed outside the Government; except that the Government may disclose these data outside the Government for the following purposes, if any; provided that the Government makes such disclosure subject to prohibition against further use and disclosure: [Agencies may list additional purposes as set forth in 27.404-2(c)(1) or if none, so state.]\n(b) This notice shall be marked on any reproduction of these data, in whole or in part.",
    "placement": "On the data, and on every reproduction.",
-   "why": "This notice applies only when the contract includes Alternate II of the Rights in Data clause. Without that alternate the clause has you withhold the data.",
+   "why": "This notice applies only when the contract includes Alternate II of the Rights in Data clause. Without that alternate the clause lets you withhold the data.",
    "cite": "c-far-52-227-14"
   },
   "m-far-restricted": {
@@ -3384,24 +3593,46 @@
     "stage": "ownership",
     "is": "far-restricted-rights"
    },
-   "text": "Restricted Rights Notice Short Form\nUse, reproduction, or disclosure is subject to restrictions set forth in Contract No. {contract} (and subcontract ______, if appropriate) with {contractor} (name of Contractor and subcontractor).",
-   "placement": "On the software, where the full Restricted Rights Notice will not fit. Use the full notice from the clause wherever it does fit.",
-   "why": "This notice applies only when the contract includes Alternate III of the Rights in Data clause. Without that alternate the clause has you withhold the software.",
+   "text": "Restricted Rights Notice Short Form (JUN 1987)\nUse, reproduction, or disclosure is subject to restrictions set forth in Contract No. {contract} (and subcontract, if appropriate) with {contractor} (name of Contractor and subcontractor).",
+   "placement": "On the software, where it is impractical to include the full Restricted Rights Notice. Use the full notice from the clause wherever it fits.",
+   "why": "This notice applies only when the contract includes Alternate III of the Rights in Data clause. Without that alternate the clause lets you withhold the software.",
    "cite": "c-far-52-227-14"
   },
   "m-far-sbir": {
    "layer": "proprietary",
    "name": "SBIR Rights Notice",
-   "status": "required",
+   "status": "conditional",
    "slot": "legend",
    "when": {
     "stage": "ownership",
     "is": "far-sbir-rights"
    },
-   "text": "SBIR Rights Notice\nThese SBIR data are furnished with SBIR rights under Contract No. {contract} (and subcontract ______, if appropriate). For a period of [THE PROTECTION PERIOD IN THE CONTRACT CLAUSE] after acceptance of all items to be delivered under this contract, the Government will use these data for Government purposes only, and they shall not be disclosed outside the Government (including disclosure for procurement purposes) during such period without permission of the Contractor, except that, subject to the foregoing use and disclosure prohibitions, these data may be disclosed for use by support Contractors. After the protection period, the Government has a paid-up license to use, and to authorize others to use on its behalf, these data for Government purposes, but is relieved of all disclosure prohibitions and assumes no liability for unauthorized use of these data by third parties. This notice shall be affixed to any reproductions of these data, in whole or in part.",
+   "text": "SBIR Rights Notice (DEC 2007)\nThese SBIR data are furnished with SBIR rights under Contract No. {contract} (and subcontract ________, if appropriate). For a period of 4 years, unless extended in accordance with FAR 27.409(h), after acceptance of all items to be delivered under this contract, the Government will use these data for Government purposes only, and they shall not be disclosed outside the Government (including disclosure for procurement purposes) during such period without permission of the Contractor, except that, subject to the foregoing use and disclosure prohibitions, these data may be disclosed for use by support Contractors. After the protection period, the Government has a paid-up license to use, and to authorize others to use on its behalf, these data for Government purposes, but is relieved of all disclosure prohibitions and assumes no liability for unauthorized use of these data by third parties. This notice shall be affixed to any reproductions of these data, in whole or in part.",
    "placement": "On the data, and on every reproduction.",
-   "why": "The small business clause for civilian agencies prescribes this notice. Copy the protection period from the clause in your contract, because it has changed over the years.",
+   "why": "The small business clause for civilian agencies authorizes this notice. Data delivered without it is deemed to come with unlimited rights. Copy the notice from the clause in your own contract, in case your agency uses a different version.",
    "cite": "c-far-52-227-20"
+  },
+  "m-far-commercial-software": {
+   "layer": "proprietary",
+   "name": "Commercial computer software notice",
+   "status": "conditional",
+   "slot": "legend",
+   "when": {
+    "all": [
+     {
+      "stage": "ownership",
+      "is": "far-commercial"
+     },
+     {
+      "q": "dataType",
+      "is": "sw-com"
+     }
+    ]
+   },
+   "text": "Notice—Notwithstanding any other lease or license agreement that may pertain to, or accompany the delivery of, this computer software, the rights of the Government regarding its use, reproduction and disclosure are as set forth in Government Contract No. {contract}.",
+   "placement": "On the commercial computer software delivered under the contract.",
+   "why": "This applies when the contract includes the Commercial Computer Software License clause. The clause asks for a notice substantially like this one.",
+   "cite": "c-far-52-227-19"
   }
  },
  "handling": {
@@ -3457,7 +3688,7 @@
       "export-online"
      ]
     },
-    "text": "U.S. persons in the United States may have it with no license. A U.S. person is a citizen, a lawful permanent resident, or a person granted refugee or asylum status. Keep it to the people who need it for their work.",
+    "text": "U.S. persons in the United States may have it with no license, because a transfer between them is not an export. A U.S. person is a U.S. citizen or national, a lawful permanent resident, or a person admitted as a refugee or granted asylum. Keep it to the people who need it for their work.",
     "cite": "c-22cfr-120-62"
    },
    "h-itar-foreign": {
@@ -3473,7 +3704,7 @@
       "export-online"
      ]
     },
-    "text": "Showing, sending or describing it to a foreign person is an export, even inside the United States and even to a colleague. Get a State Department license, an approved agreement or an exemption first. The authorization must cover every country where the person holds or has held citizenship or permanent residency.",
+    "text": "Showing, sending or describing it to a foreign person is an export, even inside the United States and even to a colleague. Get a State Department license, an approved agreement or an exemption first. The authorization must cover every country where the person holds or has held citizenship or holds permanent residency.",
     "cite": "c-22cfr-120-50"
    },
    "h-itar-126-1": {
@@ -3489,7 +3720,7 @@
       "export-online"
      ]
     },
-    "text": "For the countries listed in 22 CFR 126.1 the policy is denial, and most exemptions cannot be used. Screen nationality before anyone gets access.",
+    "text": "The United States denies licenses for the countries listed in 22 CFR 126.1, and exemptions cannot be used for them apart from a few narrow exceptions the section names. On December 1, 2026 the full-denial table listed Belarus, Burma, China, Cuba, Iran, North Korea and Venezuela. A second table listed 15 more countries, Russia among them, with terms set country by country. Check every nationality against the current list before anyone gets access.",
     "cite": "c-22cfr-126-1"
    },
    "h-itar-storage": {
@@ -3505,8 +3736,8 @@
       "export-online"
      ]
     },
-    "text": "The ITAR names no storage standard. What it punishes is unauthorized release, so keep it where only authorized people can open it. A system administrator who can read the files counts as someone with access.",
-    "cite": "c-22cfr-120-56"
+    "text": "The ITAR does not explicitly require specific cybersecurity or encryption measures for storing technical data. It does make unauthorized export and release unlawful, and the State Department expects companies to protect technical data from intrusion and theft. Keep it where only authorized people can open it. A foreign person system administrator who can open the files has access to them.",
+    "cite": "c-ddtc-compliance-guidelines"
    },
    "h-itar-cloud": {
     "dimension": "cloud",
@@ -3521,7 +3752,7 @@
       "export-online"
      ]
     },
-    "text": "Storing or sending it through a service outside the United States is not an export when all five conditions hold. It is unclassified. It is encrypted end to end. The encryption meets FIPS 140-2 or its successors, or is at least as strong as AES-128. It is not intentionally sent to or stored in a country listed in 22 CFR 126.1 or in Russia. It is not sent from one of those countries. Miss one condition and the transfer needs authorization.",
+    "text": "Sending, taking or storing it outside the United States is not an export when all five conditions hold. It is unclassified. It is secured with end-to-end encryption. The encryption uses modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or other means with security strength at least comparable to the 128 bits of the Advanced Encryption Standard (AES-128). It is not intentionally sent to a person in, or stored in, a country listed in 22 CFR 126.1. It is not sent from one of those countries. If one condition fails, the carve-out is lost and the usual export rules apply.",
     "cite": "c-22cfr-120-54"
    },
    "h-itar-keys": {
@@ -3537,7 +3768,7 @@
       "export-online"
      ]
     },
-    "text": "Passwords and decryption keys that open the data need the same protection as the data. Giving one to a foreign person takes the same authorization as giving them the file.",
+    "text": "Decryption keys, network access codes and passwords that open the data are access information. Giving one to a foreign person takes the same authorization as releasing the data itself. Using one to let a foreign person see the unencrypted data is a release.",
     "cite": "c-22cfr-120-55"
    },
    "h-itar-sending": {
@@ -3553,7 +3784,7 @@
       "export-online"
      ]
     },
-    "text": "Sending it out of the United States by any channel is an export, and so is carrying it abroad on a laptop or phone. An exemption lets U.S. persons take technical data abroad for their own use when they keep it secured and away from foreign persons.",
+    "text": "Sending or taking it out of the United States in any manner is an export, and that includes carrying it abroad on a laptop or phone. An exemption covers technical data sent to or taken by a U.S. person who is traveling or on temporary assignment abroad. The person must be employed directly by a U.S. person or by the U.S. government. Only U.S. persons and authorized foreign persons may possess or use the data, sufficient security precautions such as encryption must be in place, and the data may not be used for foreign production or defense services. The exemption cannot be used for a country listed in 22 CFR 126.1.",
     "cite": "c-22cfr-125-4"
    },
    "h-itar-records": {
@@ -3564,7 +3795,7 @@
      "stage": "export",
      "is": "itar-technical-data"
     },
-    "text": "Registered companies keep records of what technical data they made, received and passed on, and of every license and exemption they used, for five years. Each use of an exemption needs its own written record.",
+    "text": "A company that must register with the State Department keeps records of the manufacture, acquisition and disposition of technical data, and of its licenses, approvals and exemption use. The records stay for five years from the expiration of the license or other approval, or from the date of the transaction. Each export under an exemption needs its own record, and the written exemption certification is kept for five years.",
     "cite": "c-22cfr-122-5"
    },
    "h-itar-incident": {
@@ -3580,7 +3811,7 @@
       "export-online"
      ]
     },
-    "text": "Tell the export compliance office the moment you suspect a wrong release. The State Department strongly encourages voluntary disclosure, starting with a notice right after discovery and a full report within 60 days. If a country listed in 22 CFR 126.1 is involved, reporting is mandatory.",
+    "text": "Tell the export compliance office the moment you suspect a wrong release. The State Department strongly encourages voluntary disclosure. The first notice goes in immediately after a violation is discovered, and the full disclosure follows within 60 calendar days of that notice. If a country listed in 22 CFR 126.1 is involved, anyone who knows of the transfer must inform the State Department immediately.",
     "cite": "c-22cfr-127-12"
    },
    "h-itar-penalties": {
@@ -3596,7 +3827,7 @@
       "export-online"
      ]
     },
-    "text": "A willful violation can bring a fine of up to $1,000,000 and up to 20 years in prison for each violation. Civil penalties reach the greater of $1,271,078 or twice the value of the transaction for each violation, and the State Department can bar a company from all defense trade.",
+    "text": "A willful violation is a crime that carries a fine of up to $1,000,000, up to 20 years in prison, or both, for each violation. The civil penalty for each violation can reach the greater of $1,271,078 or twice the value of the transaction. The State Department can also debar a person or company from all activity under the ITAR, generally for three years.",
     "cite": "c-22cfr-127-10"
    },
    "h-ear-access": {
@@ -3612,8 +3843,8 @@
       "ear99"
      ]
     },
-    "text": "U.S. persons in the United States may have it with no license. Sharing it with them is not an export.",
-    "cite": "c-15cfr-734-13"
+    "text": "A person in the United States who is not a foreign person may have it with no license. That means U.S. citizens, lawful permanent residents and the protected individuals that 8 U.S.C. 1324b(a)(3) defines. Passing it between such persons inside the United States is not an export.",
+    "cite": "c-15cfr-734-18"
    },
    "h-ear-foreign": {
     "dimension": "foreign",
@@ -3623,7 +3854,7 @@
      "stage": "export",
      "is": "ear-listed"
     },
-    "text": "Releasing technology or source code to a foreign person in the United States is a deemed export to that person's most recent country of citizenship or permanent residency. Check the classification number's reasons for control against that country before giving access. A release includes letting someone look at it and talking it through.",
+    "text": "Releasing technology or source code to a foreign person in the United States is a deemed export to that person's most recent country of citizenship or permanent residency. Check the reasons for control on the Export Control Classification Number (ECCN) against that country before giving access. A release includes letting the person look at it and talking it through.",
     "cite": "c-15cfr-734-13"
    },
    "h-ear-foreign-600": {
@@ -3634,7 +3865,7 @@
      "stage": "export",
      "is": "ear-600-series"
     },
-    "text": "For a 600 series or 9x515 item, a deemed export needs a license for nationals of every country except Canada unless a license exception applies. Applications for countries under a U.S. arms embargo face a policy of denial.",
+    "text": "A 600 series or 9x515 entry that carries the National Security Column 1 or Regional Stability Column 1 control needs a license for every destination except Australia, Canada and the United Kingdom. That reaches a deemed export to a national of any other country. Read the entry, because some paragraphs differ, such as the .y paragraphs that 15 CFR 742.6 controls for China, Russia and Venezuela. Few license exceptions are open, and applications for countries under a U.S. arms embargo are reviewed under the arms embargo policies in 22 CFR 126.1.",
     "cite": "c-15cfr-742-6"
    },
    "h-ear-foreign-check": {
@@ -3656,7 +3887,7 @@
      "stage": "export",
      "is": "ear99"
     },
-    "text": "Most foreign persons may receive EAR99 technology with no license. Embargoed destinations, parties on the government's restricted lists and prohibited end uses are the exceptions, so screen before you share.",
+    "text": "EAR99 technology has no entry on the Commerce Control List, so it has no reason for control to check against the Commerce Country Chart. A license can still be required under the embargo and sanctions rules for the person's country, or because the person or the end use is restricted under 15 CFR part 744. Screen before you share.",
     "cite": "c-15cfr-744"
    },
    "h-ear-storage": {
@@ -3671,7 +3902,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "The EAR names no storage standard. Keep it where foreign persons who lack authorization cannot open it, and remember that an administrator who can read the files has access.",
+    "text": "The Export Administration Regulations (EAR) control who the technology is released to, wherever it is stored. Keep it where a foreign person who lacks authorization cannot open or view it. A system administrator who can read the files in unencrypted form has access.",
     "cite": "c-15cfr-734-15"
    },
    "h-ear-cloud": {
@@ -3686,7 +3917,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Sending or storing it through a cloud service is not an export when it is unclassified, encrypted end to end with FIPS 140-2 compliant modules or an equally effective method, and not intentionally stored in a country in Country Group D:5 or in Russia.",
+    "text": "Sending, taking or storing it is not an export when four conditions are met. It is unclassified. It is secured with end-to-end encryption, which means it is never unencrypted between the sender and the recipient and no third party is given the means to decrypt it. The encryption uses cryptographic modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or an equally effective method. It is not intentionally stored in a country in Country Group D:5, the list of countries under a U.S. arms embargo, which includes China and Russia.",
     "cite": "c-15cfr-734-18"
    },
    "h-ear-keys": {
@@ -3701,7 +3932,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Passwords and decryption keys that would let a foreign person open the data need the same authorization as the data.",
+    "text": "Passwords, network access codes and decryption keys are access information. Handing them over needs the same authorization as the data when you know the handover would release the technology or software without a required authorization.",
     "cite": "c-15cfr-734-19"
    },
    "h-ear-sending": {
@@ -3716,7 +3947,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Sending it out of the United States by any channel is an export, and so is carrying it abroad on a laptop. Check whether the destination needs a license first. A license exception can cover a U.S. person traveling with technology for their own work when it stays secured.",
+    "text": "Sending it out of the United States in any manner is an export, and so is carrying it abroad on a laptop or phone. Check whether the destination needs a license first. License Exception TMP, the exception for temporary exports, can cover technology that a U.S. person or a foreign person employee of a U.S. person takes on travel or a temporary assignment abroad. Its conditions include security precautions against unauthorized release, direct employment by a U.S. person or the U.S. government, and no use for foreign production or technical assistance.",
     "cite": "c-15cfr-740-9"
    },
    "h-ear-sending-99": {
@@ -3727,7 +3958,7 @@
      "stage": "export",
      "is": "ear99"
     },
-    "text": "EAR99 information may go to most countries with no license. Check the embargo rules for the destination and screen the recipient first.",
+    "text": "EAR99 information has no reason for control to check against the Commerce Country Chart. The embargo and sanctions rules in 15 CFR part 746 still reach it. They cover most EAR99 items for Cuba and listed EAR99 items for Russia and Belarus, among other destinations. Check the destination under part 746 and screen the recipient and the end use first.",
     "cite": "c-15cfr-746"
    },
    "h-ear-records": {
@@ -3743,7 +3974,7 @@
       "ear99"
      ]
     },
-    "text": "Keep export records for five years, including what was sent, to whom, and the license or exception relied on.",
+    "text": "Keep the records that the Export Administration Regulations (EAR) require for five years. The period runs from the latest of the export, any known reexport or transfer, and the end of the transaction. Do not destroy a record that a government agency has asked for without that agency's written authorization.",
     "cite": "c-15cfr-762-6"
    },
    "h-ear-incident": {
@@ -3759,7 +3990,7 @@
       "ear99"
      ]
     },
-    "text": "Tell the export compliance office the moment you suspect a wrong release. The Commerce Department encourages voluntary self-disclosure and treats it as a mitigating factor.",
+    "text": "Tell the export compliance office the moment you suspect a wrong release. The Commerce Department strongly encourages voluntary self-disclosure and treats it as a mitigating factor. It treats a deliberate decision to stay silent about a significant apparent violation as an aggravating factor.",
     "cite": "c-15cfr-764-5"
    },
    "h-ear-penalties": {
@@ -3775,8 +4006,8 @@
       "ear99"
      ]
     },
-    "text": "A willful violation can bring a fine of up to $1,000,000 and up to 20 years in prison for each violation. Civil penalties reach the greater of a six-figure sum that is adjusted every year or twice the value of the transaction, and the Commerce Department can deny a company its export privileges.",
-    "cite": "c-50usc-4819"
+    "text": "A willful violation can bring a criminal fine of up to $1,000,000 and, for an individual, up to 20 years in prison. The civil penalty for each violation can reach $374,474, an amount that is adjusted for inflation, or twice the value of the transaction, whichever is greater. The Commerce Department can also deny export privileges.",
+    "cite": "c-15cfr-6-3"
    },
    "h-cui-access": {
     "dimension": "access",
@@ -3790,7 +4021,7 @@
       "cui-unsure"
      ]
     },
-    "text": "Share it only with people who need it for a lawful government purpose, which for a contractor means work under the contract. No security clearance is needed.",
+    "text": "Share it only where access furthers a lawful government purpose, which for a contractor means work under the contract, and no dissemination control stands in the way. The CUI rule sets no security clearance requirement.",
     "cite": "c-32cfr-2002-16"
    },
    "h-cui-ldc": {
@@ -3809,7 +4040,7 @@
       }
      ]
     },
-    "text": "The limited dissemination control on this document narrows who may have it: {cuiDissem}. Only the agency may add or remove one.",
+    "text": "The limited dissemination control on this document narrows who may have it: {cuiDissem}. Only the designating agency may apply one, and every holder must follow it.",
     "cite": "c-32cfr-2002-16"
    },
    "h-cui-foreign": {
@@ -3824,8 +4055,8 @@
       "cui-unsure"
      ]
     },
-    "text": "CUI has no blanket bar on foreign persons. A NOFORN control is one, the export rules apply separately, and the contract may add its own limit. Ask the contracting officer before a foreign person gets access.",
-    "cite": "c-32cfr-2002-16"
+    "text": "The government-wide CUI rule has no blanket bar on foreign persons. On a defense contract, release to a foreign entity needs a positive foreign disclosure decision first, and the export rules apply separately. Ask the contracting officer before a foreign person gets access.",
+    "cite": "c-dodi-5200-48"
    },
    "h-cui-noforn": {
     "dimension": "foreign",
@@ -3835,7 +4066,7 @@
      "q": "cuiDissem",
      "has": "noforn"
     },
-    "text": "NOFORN means no foreign government, foreign national or international organization may receive it, whatever a license says.",
+    "text": "NOFORN bars foreign governments, foreign nationals, foreign or international organizations and anyone who is not a U.S. citizen. That reaches a lawful permanent resident. It applies on top of the export rules, and under the Department of Defense instruction only the originator can approve an exception.",
     "cite": "c-cui-registry"
    },
    "h-cui-storage": {
@@ -3850,7 +4081,7 @@
       "cui-unsure"
      ]
     },
-    "text": "Keep electronic copies only on company systems that implement the security requirements of NIST Special Publication 800-171. Keep paper in a controlled area, and lock it away when nobody authorized is with it.",
+    "text": "Keep electronic copies only on company systems that meet the security requirements of NIST Special Publication 800-171, in the version the contract calls for. Keep paper under your direct control or behind at least one physical barrier, such as a locked desk, cabinet or room.",
     "cite": "c-dfars-252-204-7012"
    },
    "h-cui-cmmc": {
@@ -3861,8 +4092,8 @@
      "stage": "government",
      "is": "cui"
     },
-    "text": "Defense contracts are phasing in the Cybersecurity Maturity Model Certification (CMMC). Systems that hold CUI need Level 2, shown by a self-assessment or an outside assessment as the contract states.",
-    "cite": "c-32cfr-170"
+    "text": "Defense contracts are phasing in the Cybersecurity Maturity Model Certification (CMMC). Systems that hold CUI need the level the contract states, which may be Level 2 by self-assessment, Level 2 by an outside assessor, or Level 3.",
+    "cite": "c-dfars-252-204-7021"
    },
    "h-cui-cloud": {
     "dimension": "cloud",
@@ -3876,7 +4107,7 @@
       "cui-unsure"
      ]
     },
-    "text": "On a defense contract, a cloud service that stores, processes or sends it must meet the FedRAMP Moderate baseline or an equivalent standard and must support the incident reporting duties. Consumer file sharing, free online tools and public AI assistants do not qualify.",
+    "text": "On a defense contract, a cloud service that stores, processes or sends it must meet security requirements equivalent to the Federal Risk and Authorization Management Program (FedRAMP) Moderate baseline and must support the incident reporting duties in the contract clause. Consumer file sharing, free online tools and public AI assistants will not pass that test.",
     "cite": "c-dfars-252-204-7012"
    },
    "h-cui-sending": {
@@ -3891,7 +4122,22 @@
       "cui-unsure"
      ]
     },
-    "text": "Encrypt it in transit with FIPS-validated cryptography. Paper may go by post or courier in a sealed opaque envelope with no CUI marking on the outside.",
+    "text": "On a defense contract, send it electronically over approved secure systems, or over systems with protections such as transport layer security. Ask the information security team which channels the company has approved.",
+    "cite": "c-dodi-5200-48"
+   },
+   "h-cui-mail": {
+    "dimension": "sending",
+    "layer": "cui",
+    "rank": 60,
+    "when": {
+     "stage": "government",
+     "in": [
+      "cui",
+      "cui-legacy",
+      "cui-unsure"
+     ]
+    },
+    "text": "Paper may go by the Postal Service or a commercial delivery service. Address the package to a specific recipient, put no CUI marking on the outside, and use tracking where you can.",
     "cite": "c-32cfr-2002-14"
    },
    "h-cui-destroy": {
@@ -3906,8 +4152,23 @@
       "cui-unsure"
      ]
     },
-    "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Use a cross-cut shredder approved for CUI for paper and the media sanitization methods in NIST Special Publication 800-88 for drives.",
+    "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Where the law behind the category names no method, the rule points to the guidance in NIST Special Publications 800-53 and 800-88, or to a method approved for classified information.",
     "cite": "c-32cfr-2002-14"
+   },
+   "h-cui-destroy-media": {
+    "dimension": "destroying",
+    "layer": "cui",
+    "rank": 70,
+    "when": {
+     "stage": "government",
+     "in": [
+      "cui",
+      "cui-legacy",
+      "cui-unsure"
+     ]
+    },
+    "text": "For drives and other electronic media, follow NIST Special Publication 800-88, the guide to media sanitization. Sanitizing means making the data infeasible to recover.",
+    "cite": "c-nist-800-88"
    },
    "h-cui-records": {
     "dimension": "records",
@@ -3917,7 +4178,7 @@
      "stage": "government",
      "is": "cui"
     },
-    "text": "Keep the markings on every copy and on anything you build from it. Only the designating agency can decontrol CUI. Finishing the contract does not do it.",
+    "text": "Keep the markings on every copy and on anything you build from it. CUI stays controlled until the designating agency decontrols it, or until a decontrol date or event marked on the document arrives. Finishing the contract does not decontrol it, and decontrol by itself does not authorize public release.",
     "cite": "c-32cfr-2002-18"
    },
    "h-cui-incident": {
@@ -3932,8 +4193,23 @@
       "cui-unsure"
      ]
     },
-    "text": "On a defense contract, report a cyber incident that affects it to the Department of Defense within 72 hours of discovery, and preserve images of the affected systems for at least 90 days. Tell your security team at once so they can meet that clock.",
+    "text": "On a defense contract, report a cyber incident that affects it to the Department of Defense within 72 hours of discovery. Preserve images of the affected systems and the monitoring data for at least 90 days from the report. Tell your security team at once so they can meet that clock.",
     "cite": "c-dfars-252-204-7012"
+   },
+   "h-cui-misuse-report": {
+    "dimension": "incident",
+    "layer": "cui",
+    "rank": 70,
+    "when": {
+     "stage": "government",
+     "in": [
+      "cui",
+      "cui-legacy",
+      "cui-unsure"
+     ]
+    },
+    "text": "An agreement that shares CUI has the holder report any failure to follow the handling rules to the agency that provided it.",
+    "cite": "c-32cfr-2002-16"
    },
    "h-cui-penalties": {
     "dimension": "penalties",
@@ -3947,7 +4223,7 @@
       "cui-unsure"
      ]
     },
-    "text": "Mishandling CUI is a breach of contract that can cost the award and future work. A false statement about your security posture can bring False Claims Act liability, and the law behind a Specified category may carry penalties of its own.",
+    "text": "The CUI rule sets no penalty of its own. Misuse is subject to the penalties in the laws behind the category, and unauthorized disclosure of some CUI, such as export-controlled technical data, can bring civil and criminal sanctions. Mishandling it can also put the company in breach of the contract clause that requires the safeguards.",
     "cite": "c-32cfr-2002-56"
    },
    "h-fci-access": {
@@ -3958,7 +4234,7 @@
      "stage": "government",
      "is": "fci"
     },
-    "text": "Federal Contract Information is not for public release. Keep it to people working on the contract and off public websites.",
+    "text": "Federal Contract Information is not intended for public release, and the contract clause has you control what is posted on publicly accessible systems. Good practice is to keep it to people working on the contract.",
     "cite": "c-far-52-204-21"
    },
    "h-fci-storage": {
@@ -3969,7 +4245,18 @@
      "stage": "government",
      "is": "fci"
     },
-    "text": "Keep it on systems that meet the fifteen basic safeguarding requirements in the contract clause, such as limiting access to authorized users, controlling connections to outside systems and keeping malware protection current. Defense contracts also ask for a CMMC Level 1 self-assessment.",
+    "text": "Keep it on systems that meet the fifteen basic safeguarding requirements in the contract clause, such as limiting access to authorized users, controlling connections to outside systems and keeping malware protection current. A defense contract can also require a CMMC Level 1 self-assessment for those systems.",
+    "cite": "c-far-52-204-21"
+   },
+   "h-fci-destroy": {
+    "dimension": "destroying",
+    "layer": "cui",
+    "rank": 40,
+    "when": {
+     "stage": "government",
+     "is": "fci"
+    },
+    "text": "Sanitize or destroy media that hold Federal Contract Information before you dispose of them or reuse them.",
     "cite": "c-far-52-204-21"
    },
    "h-prop-access": {
@@ -4013,7 +4300,7 @@
       }
      ]
     },
-    "text": "Limit it to employees who need it for their work. Limiting access is one of the reasonable steps the law looks for.",
+    "text": "Limit it to employees who need it for their work. Trade secret law asks the owner to take reasonable measures to keep the information secret, and limiting access is a common one.",
     "cite": "c-18usc-1839"
    },
    "h-third-access": {
@@ -4188,7 +4475,7 @@
       }
      ]
     },
-    "text": "Put a signed nondisclosure agreement in place before it leaves the company, mark it, and send only what the recipient needs.",
+    "text": "Before it leaves the company, put a signed nondisclosure agreement in place, mark it, and send only what the recipient needs. These are common ways to show reasonable measures.",
     "cite": "c-18usc-1839"
    },
    "h-third-sending": {
@@ -4232,7 +4519,7 @@
       }
      ]
     },
-    "text": "It leaves the company only with the owner's written consent, unless the agreement already allows the transfer.",
+    "text": "Read the agreement before it leaves the company. The usual term is that it goes nowhere without the owner's written consent, unless the agreement already allows the transfer.",
     "cite": "c-18usc-1839"
    },
    "h-deliver-marking": {
@@ -4248,8 +4535,8 @@
       "dfars-sbir-rights"
      ]
     },
-    "text": "Check the legend before every delivery. Technical data delivered without a legend is presumed to come with unlimited rights, and the window to ask to add a missing legend is six months, at your own expense.",
-    "cite": "c-dfars-227-7103-10"
+    "text": "Check the legend before every delivery. Technical data or software delivered without a legend is presumed to come with unlimited rights. The contractor has six months to ask to add a missing legend, at its own expense.",
+    "cite": "c-dfars-252-227-7013"
    },
    "h-third-destroy": {
     "dimension": "destroying",
@@ -4337,7 +4624,7 @@
       "dfars-sbir-rights"
      ]
     },
-    "text": "Keep the accounting and engineering records that show who paid for the development. The government can challenge a restrictive legend for years after delivery, and the contractor has to justify it.",
+    "text": "Keep the accounting and engineering records that show who paid for the development. The government may challenge a restriction for six years after final payment or delivery, whichever is later, and at any time in a few cases such as fraud. The contractor has to justify the restriction.",
     "cite": "c-dfars-252-227-7037"
    },
    "h-prop-incident": {
@@ -4452,7 +4739,7 @@
      ]
     },
     "light": "ok",
-    "text": "A U.S. person colleague in the United States may have it. No license is needed, because that is not an export.",
+    "text": "A U.S. person colleague in the United States may have it. No license is needed, because a transfer to a U.S. person in the United States is not an export.",
     "cite": "c-22cfr-120-54"
    },
    {
@@ -4468,7 +4755,7 @@
      ]
     },
     "light": "stop",
-    "text": "Access by a foreign person colleague is an export. Working for a U.S. company does not change that. Wait for a State Department license or another authorization that covers every one of the person's nationalities.",
+    "text": "Access by a foreign person colleague is an export, even inside the United States. Working for a U.S. company does not change that. Wait for a State Department license or another authorization that covers every country where the person holds or has held citizenship or holds permanent residency.",
     "cite": "c-22cfr-120-50"
    },
    {
@@ -4484,7 +4771,7 @@
      ]
     },
     "light": "conditions",
-    "text": "A transfer to a U.S. company in the United States is not an export. Tell the supplier in writing that it is ITAR technical data, because the supplier's own foreign person staff must be kept away from it.",
+    "text": "A transfer to a U.S. company in the United States is not an export. Tell the supplier in writing that it is ITAR technical data, so that the supplier keeps its own foreign person staff away from it.",
     "cite": "c-22cfr-120-54"
    },
    {
@@ -4500,8 +4787,24 @@
      ]
     },
     "light": "stop",
-    "text": "This needs a State Department license, an approved technical assistance or manufacturing license agreement, or an exemption before anything is sent, shown or said. The recipient may not pass it on without further written approval.",
+    "text": "This needs a State Department license, an approved technical assistance or manufacturing license agreement, or an exemption before anything is sent, shown or said.",
     "cite": "c-22cfr-125-2"
+   },
+   {
+    "recipient": "foreign-company",
+    "layer": "itar",
+    "when": {
+     "stage": "export",
+     "in": [
+      "itar-technical-data",
+      "itar-unconfirmed",
+      "export-open",
+      "export-online"
+     ]
+    },
+    "light": "conditions",
+    "text": "Once it is authorized, the recipient may not pass it on, or disclose it to a national of another country, without the State Department's prior written approval. An exemption in 22 CFR 126.18 lets an authorized recipient share unclassified technical data with its own regular employees who are dual nationals or third-country nationals, on the conditions that section sets.",
+    "cite": "c-22cfr-125-1"
    },
    {
     "recipient": "government",
@@ -4516,7 +4819,7 @@
      ]
     },
     "light": "ok",
-    "text": "Giving it to a U.S. government agency in the United States is not an export.",
+    "text": "Giving it to a U.S. government agency in the United States is not an export, because a government body is a U.S. person.",
     "cite": "c-22cfr-120-54"
    },
    {
@@ -4532,7 +4835,7 @@
      ]
     },
     "light": "conditions",
-    "text": "Use a service only if it keeps the data in the United States with U.S. person administrators, or if the end to end encryption conditions are met. Free tools that process the text on unknown servers fail this test, and that includes online translators and public AI assistants.",
+    "text": "Using a service is not an export when the data stays in the United States and only U.S. persons can open it, or when the end-to-end encryption conditions are met. End-to-end means the data stays encrypted between sender and recipient, and the means of decryption are not given to any third party, the provider included. A tool that processes the text on servers you cannot account for does not pass this test, and that includes many online translators and public AI assistants.",
     "cite": "c-22cfr-120-54"
    },
    {
@@ -4548,7 +4851,7 @@
      ]
     },
     "light": "stop",
-    "text": "Publishing technical data without approval is itself an export violation. Public release needs approval from the responsible U.S. government office first.",
+    "text": "Posting or publishing technical data puts it within reach of foreign persons, and releasing technical data to a foreign person is an export. Get approval for public release from the responsible U.S. government department or agency first. The State Department's guidelines treat moving controlled data into the public domain as a step that needs authorization.",
     "cite": "c-22cfr-120-34"
    },
    {
@@ -4586,8 +4889,8 @@
      ]
     },
     "light": "ok",
-    "text": "A U.S. person colleague in the United States may have it. That is not an export.",
-    "cite": "c-15cfr-734-13"
+    "text": "This colleague is not a foreign person under the Export Administration Regulations (EAR), so sharing inside the United States is not an export.",
+    "cite": "c-15cfr-734-18"
    },
    {
     "recipient": "foreign-employee",
@@ -4597,7 +4900,7 @@
      "is": "ear-listed"
     },
     "light": "conditions",
-    "text": "This is a deemed export to the person's most recent country of citizenship or permanent residency. Check the classification number against that country on the Commerce Country Chart. If a license is needed and no exception applies, wait for the license.",
+    "text": "This is a deemed export to the person's most recent country of citizenship or permanent residency. Check the reasons for control on the Export Control Classification Number (ECCN) against that country on the Commerce Country Chart. If a license is needed and no license exception applies, wait for the license.",
     "cite": "c-15cfr-738-supp1"
    },
    {
@@ -4608,8 +4911,8 @@
      "is": "ear-600-series"
     },
     "light": "stop",
-    "text": "A 600 series or 9x515 release needs a license for nationals of every country except Canada, unless a license exception applies. Hold access until the export compliance office confirms one.",
-    "cite": "c-15cfr-742-6"
+    "text": "Expect a license requirement unless the person's most recent country of citizenship or permanent residency is Australia, Canada or the United Kingdom. Only a short list of license exceptions is open for 600 series items, and almost none reaches a country under a U.S. arms embargo or Hong Kong for 600 series or 9x515 items. Hold access until the export compliance office confirms a license or an exception.",
+    "cite": "c-15cfr-740-2"
    },
    {
     "recipient": "foreign-employee",
@@ -4630,7 +4933,7 @@
      "is": "ear99"
     },
     "light": "conditions",
-    "text": "No license is needed for most nationalities. Check for embargoed countries and screen the person against the restricted party lists first.",
+    "text": "EAR99 has no reason for control to check against the Commerce Country Chart. Check the embargo and sanctions rules for the person's country, and screen the person against the restricted party lists first.",
     "cite": "c-15cfr-744"
    },
    {
@@ -4645,8 +4948,8 @@
      ]
     },
     "light": "conditions",
-    "text": "A transfer to a U.S. company in the United States is not an export. Pass the classification number along so the supplier can control its own releases to foreign persons.",
-    "cite": "c-15cfr-734-13"
+    "text": "A transfer to a U.S. company in the United States is not an export. Pass the Export Control Classification Number (ECCN) along so the supplier can control its own releases to foreign persons, including its foreign person employees.",
+    "cite": "c-15cfr-734-18"
    },
    {
     "recipient": "us-supplier",
@@ -4657,7 +4960,7 @@
     },
     "light": "ok",
     "text": "A transfer to a U.S. company in the United States is not an export.",
-    "cite": "c-15cfr-734-13"
+    "cite": "c-15cfr-734-18"
    },
    {
     "recipient": "foreign-company",
@@ -4667,7 +4970,7 @@
      "is": "ear-listed"
     },
     "light": "conditions",
-    "text": "Check the classification number's reasons for control against the destination on the Commerce Country Chart, look for a license exception, and screen the company and the end use. Send nothing until that is done.",
+    "text": "Check the reasons for control on the Export Control Classification Number (ECCN) against the destination on the Commerce Country Chart, look for a license exception, and screen the company and the end use. Send nothing until that is done.",
     "cite": "c-15cfr-738-supp1"
    },
    {
@@ -4678,7 +4981,7 @@
      "is": "ear-600-series"
     },
     "light": "stop",
-    "text": "A 600 series or 9x515 export needs a license to every country except Canada, unless a license exception applies. Wait for the export compliance office.",
+    "text": "Expect a license requirement for every destination except Australia, Canada and the United Kingdom, with few license exceptions. Applications for countries under a U.S. arms embargo are reviewed under the arms embargo policies in 22 CFR 126.1. Wait for the export compliance office.",
     "cite": "c-15cfr-742-6"
    },
    {
@@ -4700,7 +5003,7 @@
      "is": "ear99"
     },
     "light": "conditions",
-    "text": "Most destinations need no license for EAR99. Check the embargo rules for the country, screen the company against the restricted party lists, and ask what the item will be used for.",
+    "text": "EAR99 has no reason for control to check against the Commerce Country Chart. Check the embargo and sanctions rules for the country, screen the company against the restricted party lists, and ask what the item will be used for.",
     "cite": "c-15cfr-746"
    },
    {
@@ -4716,8 +5019,8 @@
      ]
     },
     "light": "ok",
-    "text": "Giving it to a U.S. government agency in the United States is not an export.",
-    "cite": "c-15cfr-734-13"
+    "text": "A U.S. government agency is not a foreign person, so giving it to the agency in the United States is not an export.",
+    "cite": "c-15cfr-734-18"
    },
    {
     "recipient": "cloud",
@@ -4731,7 +5034,7 @@
      ]
     },
     "light": "conditions",
-    "text": "Use a service that keeps the data in the United States away from foreign person administrators, or one that meets the end to end encryption conditions. Online translators and public AI assistants that process text on unknown servers fail this test.",
+    "text": "Use a service that keeps the data in the United States and out of reach of foreign persons, including the provider's administrators, or one that meets the end-to-end encryption conditions in 15 CFR 734.18. Online translators and public AI assistants that send text to servers you cannot locate give you no way to confirm either condition.",
     "cite": "c-15cfr-734-18"
    },
    {
@@ -4746,7 +5049,7 @@
      ]
     },
     "light": "conditions",
-    "text": "The EAR lets an owner publish its own technology, and published technology stops being subject to the EAR. There is no way back from publishing, so get the owner's approval and the customer's where a contract is involved. Encryption source code needs a notice to the government first.",
+    "text": "Unclassified technology or software that has been made available to the public without restrictions on further dissemination is published, and published material is no longer subject to the Export Administration Regulations (EAR). Publishing cannot be undone, so get the owner's approval and the customer's where a contract is involved. Two kinds of material stay controlled after publication. One is encryption software under Export Control Classification Number (ECCN) 5D002, unless the conditions in 15 CFR 742.15(b) are met. The other is certain firearm production files posted online.",
     "cite": "c-15cfr-734-7"
    },
    {
@@ -4761,8 +5064,44 @@
      ]
     },
     "light": "ok",
-    "text": "A colleague who needs it for the contract may have it. No clearance is needed.",
+    "text": "A colleague who needs it for the contract may have it. The CUI rule sets no clearance requirement.",
     "cite": "c-32cfr-2002-16"
+   },
+   {
+    "recipient": "us-employee",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "has": "noforn"
+    },
+    "light": "conditions",
+    "text": "NOFORN reaches anyone who is not a U.S. citizen, so a colleague who is a lawful permanent resident may not have it. A colleague who is a U.S. citizen and needs it may.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "us-employee",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "fedonly",
+      "nocon"
+     ]
+    },
+    "light": "stop",
+    "text": "This dissemination control keeps the document away from contractors. If the company holds it, ask the contracting officer how that came about before anyone else sees it.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "us-employee",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "has": "dlonly"
+    },
+    "light": "conditions",
+    "text": "Only the people and organizations on the dissemination list that comes with the document may have it.",
+    "cite": "c-cui-registry"
    },
    {
     "recipient": "foreign-employee",
@@ -4776,7 +5115,7 @@
      ]
     },
     "light": "conditions",
-    "text": "CUI has no blanket bar on foreign persons, and the contract may have one. Check for a NOFORN control and ask the contracting officer first.",
+    "text": "The government-wide rule has no blanket bar on foreign persons, and the contract may have one. Check for a NOFORN control and ask the contracting officer first.",
     "cite": "c-32cfr-2002-16"
    },
    {
@@ -4787,7 +5126,21 @@
      "has": "noforn"
     },
     "light": "stop",
-    "text": "NOFORN bars every foreign national from this document.",
+    "text": "NOFORN bars every foreign national and everyone else who is not a U.S. citizen.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "foreign-employee",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "relto",
+      "display"
+     ]
+    },
+    "light": "conditions",
+    "text": "REL TO and DISPLAY ONLY name the countries and international organizations that may receive it. Anyone outside that list is barred.",
     "cite": "c-cui-registry"
    },
    {
@@ -4820,6 +5173,25 @@
     "cite": "c-cui-registry"
    },
    {
+    "recipient": "us-supplier",
+    "layer": "cui",
+    "when": {
+     "all": [
+      {
+       "stage": "government",
+       "is": "cui"
+      },
+      {
+       "q": "cuiMarked",
+       "is": "dist"
+      }
+     ]
+    },
+    "light": "conditions",
+    "text": "A contractor may not pass on a document that carries a distribution statement unless the controlling Department of Defense office authorizes it. Export-controlled technical information under statement C or D also needs a check that the recipient holds a current DD Form 2345, the Militarily Critical Technical Data Agreement.",
+    "cite": "c-dodi-5230-24"
+   },
+   {
     "recipient": "foreign-company",
     "layer": "cui",
     "when": {
@@ -4831,8 +5203,27 @@
      ]
     },
     "light": "conditions",
-    "text": "Sharing CUI with a foreign company needs the contracting officer's written agreement, on top of any export authorization.",
-    "cite": "c-32cfr-2002-16"
+    "text": "For Department of Defense CUI, a disclosure authority must approve release to a foreign recipient, and the document must be marked as releasable to that recipient. Any export authorization comes on top.",
+    "cite": "c-dodi-5200-48"
+   },
+   {
+    "recipient": "foreign-company",
+    "layer": "cui",
+    "when": {
+     "all": [
+      {
+       "stage": "government",
+       "is": "cui"
+      },
+      {
+       "q": "cuiMarked",
+       "is": "dist"
+      }
+     ]
+    },
+    "light": "conditions",
+    "text": "A distribution statement never covers a foreign recipient. Release to one goes through the Department of Defense foreign disclosure process.",
+    "cite": "c-dodi-5230-24"
    },
    {
     "recipient": "foreign-company",
@@ -4843,6 +5234,20 @@
     },
     "light": "stop",
     "text": "NOFORN bars every foreign recipient.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "foreign-company",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "relto",
+      "display"
+     ]
+    },
+    "light": "conditions",
+    "text": "REL TO and DISPLAY ONLY name the countries and international organizations that may receive it. Anyone outside that list is barred, and DISPLAY ONLY lets the recipient see it without keeping a copy.",
     "cite": "c-cui-registry"
    },
    {
@@ -4857,7 +5262,7 @@
      ]
     },
     "light": "ok",
-    "text": "The agency customer may have it. Send it by an approved encrypted channel.",
+    "text": "The agency customer may have it. Send it by a channel the company has approved for CUI.",
     "cite": "c-32cfr-2002-16"
    },
    {
@@ -4872,7 +5277,7 @@
      ]
     },
     "light": "conditions",
-    "text": "Use only services inside your company's approved CUI boundary. On a defense contract a cloud provider must meet the FedRAMP Moderate baseline or an equivalent standard.",
+    "text": "Use only services inside your company's approved CUI boundary. On a defense contract a cloud provider must meet security requirements equivalent to the FedRAMP Moderate baseline.",
     "cite": "c-dfars-252-204-7012"
    },
    {
@@ -4887,7 +5292,7 @@
      ]
     },
     "light": "stop",
-    "text": "Only the designating agency can decontrol CUI or approve it for public release. On a defense contract, ask the contracting officer in writing before releasing anything about the work.",
+    "text": "CUI stays controlled until the designating agency decontrols it, and decontrol by itself does not authorize public release. On a defense contract, ask the contracting officer in writing before releasing anything about the work.",
     "cite": "c-dfars-252-204-7000"
    },
    {
@@ -4898,7 +5303,7 @@
      "is": "fci"
     },
     "light": "conditions",
-    "text": "Flow the basic safeguarding clause down to a supplier whose systems will hold Federal Contract Information.",
+    "text": "Flow the substance of the basic safeguarding clause down to a supplier whose systems may hold Federal Contract Information. Suppliers of commercially available off-the-shelf items are the exception.",
     "cite": "c-far-52-204-21"
    },
    {
@@ -5184,7 +5589,7 @@
      ]
     },
     "light": "stop",
-    "text": "Passing someone else's information to another company needs the owner's written consent, unless the agreement already allows it.",
+    "text": "Passing someone else's information to another company normally needs the owner's written consent, unless the agreement already allows it.",
     "cite": "c-18usc-1839"
    },
    {
@@ -5272,7 +5677,7 @@
      ]
     },
     "light": "stop",
-    "text": "Passing someone else's information to another company needs the owner's written consent, unless the agreement already allows it.",
+    "text": "Passing someone else's information to another company normally needs the owner's written consent, unless the agreement already allows it.",
     "cite": "c-18usc-1839"
    },
    {
@@ -5461,15 +5866,15 @@
     "stage": "export",
     "is": "itar-unconfirmed"
    },
-   "text": "Ask the Empowered Official to confirm in writing whether this is technical data or only a general description. Treat it as technical data until you have the answer.",
-   "cite": "c-22cfr-120-67"
+   "text": "Ask the export compliance office to confirm in writing whether this is technical data or only basic marketing information or a general system description. Treat it as technical data until you have the answer.",
+   "cite": "c-22cfr-120-33"
   },
   "a-export-classify": {
    "when": {
     "stage": "export",
     "is": "export-open"
    },
-   "text": "Ask the export compliance office to classify the item. If the answer between the two lists stays in doubt, the company can ask the State Department for a commodity jurisdiction determination on Form DS-4076.",
+   "text": "Ask the export compliance office to classify the item. If doubt remains after the company's own review, the company can ask the State Department for a commodity jurisdiction determination on Form DS-4076.",
    "cite": "c-22cfr-120-12"
   },
   "a-export-online": {
@@ -5485,8 +5890,19 @@
     "stage": "export",
     "is": "export-research"
    },
-   "text": "If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm that no publication or access restriction was accepted.",
+   "text": "If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm that the university and its researchers accepted no restriction on publication and that no government access or dissemination controls apply.",
    "cite": "c-22cfr-120-34"
+  },
+  "a-itar-defense-service": {
+   "when": {
+    "stage": "export",
+    "in": [
+     "export-published",
+     "export-released"
+    ]
+   },
+   "text": "If you plan to use this public information to help a foreign person design, build, repair or operate an item on the U.S. Munitions List, ask the export compliance office first. That help can be a defense service, which needs State Department approval even when every document used is public.",
+   "cite": "c-22cfr-124-1"
   },
   "a-ear-chart": {
    "when": {
@@ -5496,7 +5912,7 @@
      "ear-listed"
     ]
    },
-   "text": "Look up the reasons for control for ECCN {eccn} and check them against the Commerce Country Chart for each destination and each foreign person's country before sharing.",
+   "text": "Read the License Requirements section of Export Control Classification Number (ECCN) {eccn} for its reasons for control. Check them against the Commerce Country Chart for each destination and each foreign person's country before sharing. Some entries state license requirements outside the chart, so read the whole entry.",
    "cite": "c-15cfr-738-supp1"
   },
   "a-ear-confirm": {
@@ -5504,7 +5920,7 @@
     "stage": "export",
     "is": "ear-unconfirmed"
    },
-   "text": "Ask the export compliance office to confirm whether this is required technology for the item or falls to EAR99. Treat it as controlled until you have the answer.",
+   "text": "Ask the export compliance office to confirm whether this is required technology for the item, falls under another entry, or is EAR99. Treat it as controlled until you have the answer.",
    "cite": "c-15cfr-772-1"
   },
   "a-ear-screen": {
@@ -5517,7 +5933,7 @@
      "ear99"
     ]
    },
-   "text": "Before it goes to anyone outside the United States or to a foreign person, screen the recipient against the government's restricted party lists and ask what it will be used for.",
+   "text": "Before it goes to anyone outside the United States or to a foreign person, screen the recipient against the government's restricted party lists, such as the Entity List, the Unverified List, the military end-user list and the denied parties, and ask what it will be used for. Tell the export compliance office when a recipient is owned by a listed party. The rule that would apply Entity List requirements to foreign companies owned 50 percent or more by listed entities is stayed until January 10, 2027.",
    "cite": "c-15cfr-744"
   },
   "a-cui-ask": {
@@ -5546,6 +5962,44 @@
    },
    "text": "Mark your copies as the contract or the classification guide instructs. If the instructions are unclear, ask the contracting officer. Do not invent a category.",
    "cite": "c-dodi-5200-48"
+  },
+  "a-cui-challenge": {
+   "when": {
+    "all": [
+     {
+      "stage": "government",
+      "is": "cui"
+     },
+     {
+      "q": "cuiMarked",
+      "is": "guide"
+     }
+    ]
+   },
+   "text": "If you believe you received CUI without a marking, or that a marking is wrong, tell the agency that sent it. Keep protecting the information while you wait for the answer.",
+   "cite": "c-32cfr-2002-50"
+  },
+  "a-cui-specified-check": {
+   "when": {
+    "all": [
+     {
+      "stage": "government",
+      "is": "cui"
+     },
+     {
+      "q": "cuiCategories",
+      "hasAny": [
+       "expt",
+       "nnpi",
+       "prvcy",
+       "propin",
+       "ssel"
+      ]
+     }
+    ]
+   },
+   "text": "Check the banner against the source document or the contract. Some categories you ticked are Specified under one law and Basic under another, and this page shows the more common form.",
+   "cite": "c-cui-registry"
   },
   "a-cui-boundary": {
    "when": {
@@ -5620,7 +6074,7 @@
      }
     ]
    },
-   "text": "This belongs to someone else, so get the owner's written permission before it goes to the government, and use the owner's name on the legend. On a defense contract a subcontractor may deliver restricted data straight to the government.",
+   "text": "This belongs to someone else, so get the owner's written permission before it goes to the government, and ask the owner and the contracts office whose name goes on the legend. On a defense contract a subcontractor may deliver restricted data straight to the government.",
    "cite": "c-dfars-252-227-7013"
   },
   "a-assert": {
@@ -5678,7 +6132,19 @@
      "far-restricted-rights"
     ]
    },
-   "text": "Read the contract for Alternate II or Alternate III of the Rights in Data clause before you deliver. Without the alternate, the clause has you withhold the data and deliver form, fit and function data.",
+   "text": "Read the contract for Alternate II or Alternate III of the Rights in Data clause before you deliver. Without the alternate, the clause lets you withhold the data, as long as you identify what you withheld and deliver form, fit and function data in its place.",
+   "cite": "c-far-52-227-14"
+  },
+  "a-far-copy-notice": {
+   "when": {
+    "stage": "ownership",
+    "in": [
+     "far-limited-rights",
+     "far-restricted-rights",
+     "far-sbir-rights"
+    ]
+   },
+   "text": "Copy the notice from the clause in your own contract. This page shows the text in the Code of Federal Regulations, and an agency can use a version of its own.",
    "cite": "c-far-52-227-14"
   },
   "a-proposal-sheets": {
@@ -5709,12 +6175,24 @@
  "decoder": {
   "patterns": [
    {
+    "id": "d-classified",
+    "re": "\\bTOP\\s+SECRET\\b|\\bSECRET\\s*//|^\\s*(?:SECRET|CONFIDENTIAL)\\s*$",
+    "flags": "im",
+    "layer": "cui",
+    "label": "Possible classification marking",
+    "meaning": "This looks like a national security classification marking. Stop and take the document to your Facility Security Officer.",
+    "cite": "c-32cfr-117",
+    "implies": {
+     "classified": "unsure"
+    }
+   },
+   {
     "id": "d-itar-named",
     "re": "International\\s+Traffic\\s+in\\s+Arms\\s+Regulations|\\bITAR\\b|22\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:parts?\\s*)?12[0-9]",
     "flags": "i",
     "layer": "itar",
     "label": "ITAR legend",
-    "meaning": "Someone marked this as technical data under the ITAR. Foreign persons need State Department authorization before they see it. The legend is company practice, so confirm the classification behind it.",
+    "meaning": "Someone marked this as technical data under the ITAR. Foreign persons need State Department authorization before they see it. A legend like this is usually company practice, so confirm the classification behind it.",
     "cite": "c-22cfr-120-33",
     "implies": {
      "classified": "no",
@@ -5746,7 +6224,7 @@
     "flags": "i",
     "layer": "itar",
     "label": "Department of Defense export-control warning",
-    "meaning": "This is the warning the Department of Defense puts on technical documents that hold export-controlled data. It names both export laws, so it does not say whether the ITAR or the EAR applies. Ask for the classification.",
+    "meaning": "This is the warning the Department of Defense puts on technical information that holds export-controlled data. It names both export laws, so it does not say whether the ITAR or the EAR applies. Ask for the classification.",
     "cite": "c-dodi-5230-24",
     "implies": {
      "classified": "no",
@@ -5756,44 +6234,12 @@
     }
    },
    {
-    "id": "d-ear-named",
-    "re": "Export\\s+Administration\\s+Regulations|\\bEAR\\b(?!\\s?99)|15\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:parts?\\s*)?7[3-7][0-9]",
-    "flags": "i",
-    "layer": "ear",
-    "label": "EAR notice",
-    "meaning": "Someone marked this as subject to the Commerce Department's export rules. Whether a license is needed depends on the classification number, the destination and the recipient.",
-    "cite": "c-15cfr-734-3",
-    "implies": {
-     "classified": "no",
-     "kind": "technical",
-     "public": "none",
-     "jurisdiction": "eccn",
-     "required": "yes"
-    }
-   },
-   {
-    "id": "d-eccn",
-    "re": "\\bECCN\\s*:?\\s*[0-9][A-E][0-9]{3}(?:\\.[a-z0-9.]+)?",
-    "flags": "i",
-    "layer": "ear",
-    "label": "Export Control Classification Number",
-    "meaning": "The marking gives the item's entry on the Commerce Control List. The digits and letter tell you the category, the product group and the reasons for control.",
-    "cite": "c-15cfr-774-supp1",
-    "implies": {
-     "classified": "no",
-     "kind": "technical",
-     "public": "none",
-     "jurisdiction": "eccn",
-     "required": "yes"
-    }
-   },
-   {
     "id": "d-ear-600",
     "re": "\\b[0-9][A-E]6[0-9]{2}\\b|\\b9[A-E]515\\b",
     "flags": "i",
     "layer": "ear",
     "label": "600 series or 9x515 number",
-    "meaning": "This classification number belongs to the military and space items on the Commerce Control List. A license is needed for almost every country.",
+    "meaning": "This classification number is a 600 series or 9x515 entry, the military and spacecraft items on the Commerce Control List. Expect a license requirement for most destinations and few license exceptions.",
     "cite": "c-15cfr-742-6",
     "implies": {
      "classified": "no",
@@ -5809,7 +6255,7 @@
     "flags": "i",
     "layer": "ear",
     "label": "EAR99",
-    "meaning": "The item is subject to the EAR and has no entry on the Commerce Control List. Most destinations need no license.",
+    "meaning": "The item is subject to the Export Administration Regulations (EAR) and is not listed on the Commerce Control List. It has no reason for control to check against the Commerce Country Chart. The embargo, end-user and end-use rules still apply.",
     "cite": "c-15cfr-734-3",
     "implies": {
      "classified": "no",
@@ -5819,15 +6265,46 @@
     }
    },
    {
+    "id": "d-eccn",
+    "re": "\\bECCN\\s*:?\\s*[0-9][A-E][0-9]{3}(?:\\.[a-z0-9.]+)?",
+    "flags": "i",
+    "layer": "ear",
+    "label": "Export Control Classification Number",
+    "meaning": "The marking gives the item's entry on the Commerce Control List. The first digit is the category, the letter is the product group, and the digits that follow show the type of control.",
+    "cite": "c-15cfr-738-2",
+    "implies": {
+     "classified": "no",
+     "kind": "technical",
+     "public": "none",
+     "jurisdiction": "eccn",
+     "required": "yes"
+    }
+   },
+   {
+    "id": "d-ear-named",
+    "re": "Export\\s+Administration\\s+Regulations|\\bEAR\\b(?!\\s?99)|15\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:parts?\\s*)?7[3-7][0-9]",
+    "flags": "i",
+    "layer": "ear",
+    "label": "EAR notice",
+    "meaning": "Someone marked this as subject to the Commerce Department's Export Administration Regulations (EAR). Whether a license is needed depends on the classification number, the destination, the recipient and the end use. With no classification number in the marking, the tool treats it as a listed item until someone confirms.",
+    "cite": "c-15cfr-734-3",
+    "implies": {
+     "classified": "no",
+     "kind": "technical",
+     "public": "none",
+     "jurisdiction": "eccn",
+     "required": "yes"
+    }
+   },
+   {
     "id": "d-dist-b-f",
     "re": "DISTRIBUTION\\s+STATEMENT\\s+[B-F]\\b",
     "flags": "i",
     "layer": "cui",
     "label": "Distribution statement B to F",
-    "meaning": "A Department of Defense office has limited who may receive this technical document. The letter names the audience, and the document is controlled technical information.",
+    "meaning": "A Department of Defense office has limited who may receive this technical document, and the letter names the audience. An unclassified document with one of these statements is handled as CUI. The statement can also sit on a classified document, so check for classification markings as well.",
     "cite": "c-dodi-5230-24",
     "implies": {
-     "classified": "no",
      "kind": "technical",
      "public": "none",
      "origin": "gov",
@@ -5852,14 +6329,13 @@
    },
    {
     "id": "d-cui-block",
-    "re": "Controlled\\s+by\\s*:|CUI\\s+Category\\s*:|Limited\\s+Dissemination\\s+Control\\s*:",
+    "re": "Controlled\\s+by\\s*:|CUI\\s+Category\\s*:|Distribution/Dissemination\\s+Control\\s*:|Limited\\s+Dissemination\\s+Control\\s*:",
     "flags": "i",
     "layer": "cui",
     "label": "CUI designation indicator",
-    "meaning": "This block names the office that designated the information, the CUI categories and any limit on who may receive it.",
+    "meaning": "This block names the office that designated the information, the CUI categories and any limit on who may receive it. The same block can appear on a classified document that also holds CUI.",
     "cite": "c-dodi-5200-48",
     "implies": {
-     "classified": "no",
      "origin": "gov",
      "cuiMarked": "marked"
     }
@@ -5870,24 +6346,12 @@
     "flags": "i",
     "layer": "cui",
     "label": "Older government marking",
-    "meaning": "This marking comes from before the CUI program. The information may or may not be CUI today, so protect it and ask before reusing it.",
+    "meaning": "This marking comes from before the CUI program and no longer shows that the information is protected. The information may still qualify as CUI, so ask before you reuse it.",
     "cite": "c-32cfr-2002-36",
     "implies": {
      "classified": "no",
      "origin": "gov",
      "cuiMarked": "legacy"
-    }
-   },
-   {
-    "id": "d-classified",
-    "re": "\\bTOP\\s+SECRET\\b|\\bSECRET\\s*//|^\\s*(?:SECRET|CONFIDENTIAL)\\s*$",
-    "flags": "im",
-    "layer": "cui",
-    "label": "Possible classification marking",
-    "meaning": "This looks like a national security classification marking. Stop and take the document to your Facility Security Officer.",
-    "cite": "c-32cfr-117",
-    "implies": {
-     "classified": "unsure"
     }
    },
    {
@@ -5995,15 +6459,15 @@
     "id": "protects",
     "title": "What it protects",
     "itar": {
-     "text": "Defense articles on the U.S. Munitions List, the technical data behind them, and defense services.",
+     "text": "Defense articles on the U.S. Munitions List, the technical data directly related to them, and defense services.",
      "cite": "c-22cfr-121-1"
     },
     "ear": {
-     "text": "Commercial and dual-use items, 600 series military items and spacecraft items, and the technology and software for them.",
+     "text": "Commercial and dual-use items, 600 series military items, 9x515 spacecraft items, and the technology and software for them.",
      "cite": "c-15cfr-734-3"
     },
     "cui": {
-     "text": "Unclassified information that a law, regulation or government-wide policy says to safeguard, when the government holds it or a contractor holds it for the government.",
+     "text": "Unclassified information that a law, regulation or government-wide policy requires or permits an agency to handle with safeguarding or dissemination controls, whether the government holds it or a contractor holds it for the government.",
      "cite": "c-32cfr-2002-4"
     },
     "proprietary": {
@@ -6015,19 +6479,19 @@
     "id": "authority",
     "title": "Where the rule comes from",
     "itar": {
-     "text": "The Arms Export Control Act and 22 CFR parts 120 to 130, run by the State Department.",
+     "text": "The Arms Export Control Act and 22 CFR parts 120 to 130, run by the State Department's Directorate of Defense Trade Controls.",
      "cite": "c-22usc-2778"
     },
     "ear": {
-     "text": "The Export Control Reform Act of 2018 and 15 CFR parts 730 to 774, run by the Commerce Department.",
+     "text": "The Export Control Reform Act of 2018, 50 U.S.C. 4801 to 4852, and the Export Administration Regulations, 15 CFR parts 730 to 774, administered by the Commerce Department's Bureau of Industry and Security.",
      "cite": "c-50usc-4819"
     },
     "cui": {
-     "text": "Executive Order 13556 and 32 CFR part 2002, applied to defense contractors through the safeguarding clause in the contract.",
+     "text": "Executive Order 13556 and 32 CFR part 2002, which reach a contractor through the contract. Defense contracts carry a safeguarding clause. A government-wide contract clause had been proposed, and no final version turned up when this page was checked.",
      "cite": "c-eo-13556"
     },
     "proprietary": {
-     "text": "Federal and state trade secret law, nondisclosure agreements, and the data rights clauses in government contracts.",
+     "text": "Trade secret law, nondisclosure agreements, and the data rights clauses in government contracts.",
      "cite": "c-18usc-1836"
     }
    },
@@ -6035,11 +6499,11 @@
     "id": "decides",
     "title": "Who decides it applies",
     "itar": {
-     "text": "The company classifies its own items. The State Department settles doubtful cases through a commodity jurisdiction determination.",
+     "text": "The company classifies its own items by following the order of review. The State Department settles doubtful cases through a commodity jurisdiction determination.",
      "cite": "c-22cfr-120-12"
     },
     "ear": {
-     "text": "The company classifies its own items. The Commerce Department gives a formal classification on request.",
+     "text": "The exporter classifies its own item and may ask the Commerce Department for a formal classification. That classification does not settle whether the item is subject to the Export Administration Regulations (EAR) or to another agency's rules.",
      "cite": "c-15cfr-748-3"
     },
     "cui": {
@@ -6055,19 +6519,19 @@
     "id": "marking",
     "title": "Marking",
     "itar": {
-     "text": "No general marking rule. A warning legend is company practice. Specific statements are required on some exports.",
+     "text": "No general marking rule. A warning legend is company practice. An exemption certification and a destination control statement are required on certain exports.",
      "cite": "c-22cfr-123-9"
     },
     "ear": {
-     "text": "No general marking rule. A notice is company practice. Tangible exports of listed items need the destination control statement on the invoice.",
+     "text": "The marking rule is the destination control statement, which goes on the commercial invoice for a tangible export of a listed item. A notice on the document itself is company practice.",
      "cite": "c-15cfr-758-6"
     },
     "cui": {
-     "text": "Required. A banner on every page and a designation indicator on the first page.",
+     "text": "Required. A banner on every page that holds CUI and a designation indicator on the first page or cover.",
      "cite": "c-32cfr-2002-20"
     },
     "proprietary": {
-     "text": "Company legends are practice. Proposal legends and data rights legends are prescribed word for word, and a missing legend can mean unlimited rights.",
+     "text": "Company legends are practice. Proposal legends and data rights legends are prescribed word for word, and a deliverable without one can be presumed to come with unlimited rights.",
      "cite": "c-dfars-227-7103-10"
     }
    },
@@ -6075,7 +6539,7 @@
     "id": "foreign",
     "title": "Foreign persons",
     "itar": {
-     "text": "Any release to a foreign person is an export, including inside the United States, and it counts for every nationality the person holds or has held.",
+     "text": "Any release to a foreign person is an export, including inside the United States. It counts as an export to every country where the person holds or has held citizenship or holds permanent residency.",
      "cite": "c-22cfr-120-50"
     },
     "ear": {
@@ -6095,15 +6559,15 @@
     "id": "systems",
     "title": "Systems and storage",
     "itar": {
-     "text": "No named security standard. End to end encryption that meets five conditions keeps cloud storage from being an export.",
+     "text": "No required security standard. Storing or sending data with end-to-end encryption that meets five conditions is not an export.",
      "cite": "c-22cfr-120-54"
     },
     "ear": {
-     "text": "No named security standard. End to end encryption that meets the listed conditions keeps cloud storage from being an export.",
+     "text": "The rules turn on who can reach the data in unencrypted form. Sending or storing it with end-to-end encryption that meets the conditions in 15 CFR 734.18 is not an export.",
      "cite": "c-15cfr-734-18"
     },
     "cui": {
-     "text": "Contractor systems must meet NIST Special Publication 800-171, and cloud services must meet the FedRAMP Moderate baseline or an equivalent.",
+     "text": "Contractor systems must meet NIST Special Publication 800-171, and on a defense contract cloud services must meet requirements equivalent to the FedRAMP Moderate baseline.",
      "cite": "c-dfars-252-204-7012"
     },
     "proprietary": {
@@ -6115,15 +6579,15 @@
     "id": "ends",
     "title": "How control ends",
     "itar": {
-     "text": "When the item leaves the U.S. Munitions List, or the information enters the public domain by a listed route or with government approval.",
+     "text": "When the item leaves the U.S. Munitions List, or the information enters the public domain by a listed route such as approved public release.",
      "cite": "c-22cfr-120-34"
     },
     "ear": {
-     "text": "When the technology is published or results from fundamental research. Reclassification can loosen or tighten the control.",
-     "cite": "c-15cfr-734-7"
+     "text": "Control ends when the technology is published, appears in a patent or published patent application, or arises from fundamental research and is intended to be published. A change in the item's classification changes the control as well.",
+     "cite": "c-15cfr-734-3"
     },
     "cui": {
-     "text": "Only when the designating agency decontrols it.",
+     "text": "When the designating agency decontrols it, or a decontrol date or event marked on the document arrives. An unauthorized disclosure does not end it.",
      "cite": "c-32cfr-2002-18"
     },
     "proprietary": {
@@ -6135,15 +6599,15 @@
     "id": "penalty",
     "title": "If it goes wrong",
     "itar": {
-     "text": "Up to $1,000,000 and 20 years in prison for a willful violation, civil penalties above $1.2 million per violation, and debarment.",
+     "text": "Up to $1,000,000 and 20 years in prison for each willful violation, a civil penalty of up to the greater of $1,271,078 or twice the transaction value for each violation, and debarment.",
      "cite": "c-22cfr-127-10"
     },
     "ear": {
-     "text": "Up to $1,000,000 and 20 years in prison for a willful violation, large civil penalties, and loss of export privileges.",
+     "text": "A willful violation can bring a fine of up to $1,000,000 and, for an individual, up to 20 years in prison. Civil penalties can reach the greater of $374,474 or twice the value of the transaction for each violation, and export privileges can be denied.",
      "cite": "c-15cfr-764-3"
     },
     "cui": {
-     "text": "Contract remedies, loss of future awards, False Claims Act exposure, and any penalty in the law behind the category.",
+     "text": "Sanctions in the law behind the category, contract remedies, and for some CUI civil and criminal penalties.",
      "cite": "c-32cfr-2002-56"
     },
     "proprietary": {
@@ -6156,92 +6620,127 @@
  "glossary": [
   {
    "term": "Defense article",
-   "plain": "An item or technical data described on the U.S. Munitions List.",
-   "cite": "c-22cfr-121-1"
+   "plain": "Any item or technical data designated on the U.S. Munitions List. Basic marketing information and general system descriptions are left out.",
+   "cite": "c-22cfr-120-31"
   },
   {
    "term": "Technical data (ITAR)",
-   "plain": "Information needed to design, develop, produce, manufacture, assemble, operate, repair, test, maintain or modify a defense article. Software directly related to a defense article counts too.",
+   "plain": "Information required for the design, development, production, manufacture, assembly, operation, repair, testing, maintenance or modification of a defense article. Software directly related to a defense article counts too.",
    "cite": "c-22cfr-120-33"
   },
   {
+   "term": "Defense service",
+   "plain": "Help given to a foreign person, in the United States or abroad, with the design, manufacture, repair, operation or use of a defense article, training included. Giving a foreign person controlled technical data is also a defense service.",
+   "cite": "c-22cfr-120-32"
+  },
+  {
    "term": "U.S. person",
-   "plain": "A U.S. citizen or national, a lawful permanent resident, a person granted refugee or asylum status, or a company or agency organized in the United States.",
+   "plain": "A lawful permanent resident or a protected individual under the immigration laws, a group that takes in U.S. citizens and nationals, refugees and people granted asylum. Also any company or other entity incorporated to do business in the United States, and any federal, state or local government body.",
    "cite": "c-22cfr-120-62"
   },
   {
    "term": "Foreign person",
-   "plain": "Anyone who is not a U.S. person, including a foreign company and a person in the United States on a work or student visa.",
+   "plain": "Any natural person who is not a U.S. person, which usually includes someone in the United States on a work or student visa. Also a foreign company or other entity that is not incorporated or organized to do business in the United States, an international organization and a foreign government.",
    "cite": "c-22cfr-120-63"
   },
   {
+   "term": "Release (ITAR)",
+   "plain": "Technical data is released when a foreign person inspects a defense article in a way that reveals it, when it is exchanged with a foreign person orally or in writing, or when a key or password is used to let a foreign person see it unencrypted.",
+   "cite": "c-22cfr-120-56"
+  },
+  {
    "term": "Empowered Official",
-   "plain": "The person a company authorizes to sign export license applications and to stop an export. The role is defined in the ITAR.",
+   "plain": "The U.S. person a company empowers in writing to sign license applications and other requests for approval. The official has independent authority to look into a proposed export and to refuse to sign. The role is defined in the ITAR.",
    "cite": "c-22cfr-120-67"
   },
   {
    "term": "Commodity jurisdiction",
-   "plain": "A State Department ruling on whether an item belongs on the U.S. Munitions List or under the Commerce Department.",
+   "plain": "A State Department determination of whether an item or service is covered by the U.S. Munitions List. A company asks for one on Form DS-4076 when doubt exists.",
    "cite": "c-22cfr-120-12"
   },
   {
    "term": "Technical assistance agreement",
-   "plain": "A State Department approved agreement that lets a U.S. company share technical data and services with named foreign parties.",
-   "cite": "c-22cfr-124-1"
+   "plain": "An agreement approved by the State Department for performing a defense service or disclosing technical data. It does not grant a right to manufacture, which takes a manufacturing license agreement.",
+   "cite": "c-22cfr-120-57"
   },
   {
    "term": "Public domain (ITAR)",
-   "plain": "Information published and available to the public through one of the routes the ITAR lists. The list does not name the internet.",
+   "plain": "Information that is published and generally accessible or available to the public through one of the eight routes the ITAR lists. The list does not name the internet.",
    "cite": "c-22cfr-120-34"
   },
   {
+   "term": "Dual national or third-country national",
+   "plain": "A regular employee of an authorized foreign recipient who holds another nationality. The recipient may share unclassified technical data with such employees with no separate approval when the conditions of 22 CFR 126.18 are met. One route asks for a host-government security clearance, or for screening by the recipient and a signed non-disclosure agreement. Another covers people who are nationals only of North Atlantic Treaty Organization or European Union members, Australia, Japan, New Zealand or Switzerland.",
+   "cite": "c-22cfr-126-18"
+  },
+  {
+   "term": "Debarment",
+   "plain": "A State Department order that prohibits a person or company from taking part in any activity the ITAR regulates. Administrative debarment generally lasts three years, and reinstatement has to be requested.",
+   "cite": "c-22cfr-127-7"
+  },
+  {
    "term": "Deemed export",
-   "plain": "A release of controlled technology or source code to a foreign person inside the United States. The law treats it as an export to that person's country.",
+   "plain": "A release of technology or source code to a foreign person inside the United States. The Export Administration Regulations (EAR) treat it as an export to that person's most recent country of citizenship or permanent residency. Object code is outside the rule.",
    "cite": "c-15cfr-734-13"
   },
   {
    "term": "Commerce Control List",
-   "plain": "The Commerce Department's list of controlled items. Each entry has a five-character number and its reasons for control.",
+   "plain": "The Commerce Department's list of controlled items, found in Supplement No. 1 to 15 CFR part 774. Each entry has a five-character number and a License Requirements section that names its reasons for control.",
    "cite": "c-15cfr-774-supp1"
   },
   {
    "term": "ECCN",
-   "plain": "Export Control Classification Number. The five-character code for an entry on the Commerce Control List, such as 3A001.",
-   "cite": "c-15cfr-774-supp1"
+   "plain": "Export Control Classification Number. The five-character code for an entry on the Commerce Control List, such as 3A001. The first digit is the category, the letter is the product group, and the digits that follow show the type of control.",
+   "cite": "c-15cfr-738-2"
   },
   {
    "term": "EAR99",
-   "plain": "The label for items that are subject to the EAR and have no entry on the Commerce Control List.",
+   "plain": "The designation for items that are subject to the Export Administration Regulations (EAR) and are not listed on the Commerce Control List.",
    "cite": "c-15cfr-734-3"
   },
   {
    "term": "600 series",
-   "plain": "Military items the Commerce Department controls. The third character of the classification number is a 6. The 9x515 entries do the same job for spacecraft.",
-   "cite": "c-15cfr-742-6"
-  },
-  {
-   "term": "Technology (EAR)",
-   "plain": "Information needed to develop, produce or use an item. Drawings, specifications, manuals and know-how passed on in conversation all count.",
+   "plain": "Entries on the Commerce Control List whose third character is a 6, such as 9E610. They cover items that were once on the U.S. Munitions List or that appear on the Wassenaar Arrangement Munitions List. The 9x515 entries for spacecraft items share many of the same rules.",
    "cite": "c-15cfr-772-1"
   },
   {
+   "term": "Technology (EAR)",
+   "plain": "Information necessary for the development, production, use, operation, installation, maintenance, repair, overhaul or refurbishing of an item. It can take any form, including drawings, specifications, manuals, models, conversation and what a person learns by looking at the item.",
+   "cite": "c-15cfr-772-1"
+  },
+  {
+   "term": "Foreign person (EAR)",
+   "plain": "Any person who is not a U.S. citizen, a lawful permanent resident or a protected individual under 8 U.S.C. 1324b(a)(3). The term also covers a company or other entity that is not incorporated or organized to do business in the United States, and any foreign government.",
+   "cite": "c-15cfr-772-1"
+  },
+  {
+   "term": "Published (EAR)",
+   "plain": "Unclassified technology or software that has been made available to the public without restrictions on further dissemination, for example through libraries, open conferences or public websites. Published material is not subject to the Export Administration Regulations (EAR), with exceptions for certain encryption software and firearm production files.",
+   "cite": "c-15cfr-734-7"
+  },
+  {
+   "term": "Fundamental research (EAR)",
+   "plain": "Research in science, engineering or mathematics whose results are ordinarily published and shared broadly within the research community, where the researchers have accepted no restrictions for proprietary or national security reasons. The definition does not depend on where the research is done.",
+   "cite": "c-15cfr-734-8"
+  },
+  {
    "term": "Commerce Country Chart",
-   "plain": "A table that shows, for each country, which reasons for control trigger a license requirement.",
+   "plain": "A table in Supplement No. 1 to 15 CFR part 738 that shows, for each country, which reasons for control trigger a license requirement.",
    "cite": "c-15cfr-738-supp1"
   },
   {
    "term": "License exception",
-   "plain": "A standing permission in the EAR that lets an export go ahead without an individual license when its conditions are met.",
+   "plain": "An authorization in 15 CFR part 740 that lets an export or reexport go ahead without a license when its stated conditions are met.",
    "cite": "c-15cfr-740"
   },
   {
    "term": "Dual-use",
-   "plain": "An item with both civil and military uses. Most of the Commerce Control List is dual-use.",
-   "cite": "c-15cfr-734-3"
+   "plain": "Items that have both commercial and military or proliferation applications. People use the term loosely for everything under the Export Administration Regulations (EAR), which also cover purely commercial items and some munitions items.",
+   "cite": "c-15cfr-772-1"
   },
   {
    "term": "CUI",
-   "plain": "Controlled Unclassified Information. Unclassified information the government must or may protect under a law, a regulation or a government-wide policy.",
+   "plain": "Controlled Unclassified Information. Unclassified information that a law, a regulation or a government-wide policy requires or permits an agency to handle with safeguarding or dissemination controls.",
    "cite": "c-32cfr-2002-4"
   },
   {
@@ -6255,24 +6754,34 @@
    "cite": "c-32cfr-2002-4"
   },
   {
+   "term": "Designating agency",
+   "plain": "The executive branch agency that designates a specific item of information as CUI, or approves that designation.",
+   "cite": "c-32cfr-2002-4"
+  },
+  {
    "term": "Federal Contract Information",
-   "plain": "Information the government provides or a contractor generates under a contract that is not meant for public release. It sits one tier below CUI.",
+   "plain": "Information the government provides or a contractor generates under a contract that is not intended for public release. It sits one tier below CUI.",
    "cite": "c-far-52-204-21"
   },
   {
+   "term": "Covered defense information",
+   "plain": "The defense contract term for unclassified controlled technical information and other CUI Registry information that the contract marks or identifies, or that the contractor handles in support of the contract.",
+   "cite": "c-dfars-252-204-7012"
+  },
+  {
    "term": "Limited dissemination control",
-   "plain": "An extra limit an agency adds to CUI, such as NOFORN or FEDCON. It appears last in the banner.",
+   "plain": "An extra limit the designating agency puts on CUI, such as NOFORN or FEDCON. It appears last in the banner.",
    "cite": "c-cui-registry"
   },
   {
    "term": "Designation indicator",
-   "plain": "The block on the first page of a CUI document that names the office that designated it.",
+   "plain": "The line or block on the first page or cover of a CUI document that shows who designated it.",
    "cite": "c-32cfr-2002-20"
   },
   {
    "term": "Controlled technical information",
-   "plain": "Technical information with military or space application that carries a distribution statement B to F. It is a CUI category.",
-   "cite": "c-dfars-252-204-7012"
+   "plain": "Technical information with military or space application that is subject to controls on access, use, reproduction, modification, performance, display, release, disclosure or distribution. It is a CUI category and is to be marked with a distribution statement B to F.",
+   "cite": "c-dodi-5230-24"
   },
   {
    "term": "Distribution statement",
@@ -6281,22 +6790,37 @@
   },
   {
    "term": "Lawful government purpose",
-   "plain": "Any activity, mission or function the government authorizes. It is the test for sharing CUI.",
+   "plain": "Any activity, mission, function or operation that the government authorizes or recognizes as within its legal authorities. It is part of the test for sharing CUI.",
+   "cite": "c-32cfr-2002-4"
+  },
+  {
+   "term": "Controlled environment",
+   "plain": "An area with enough physical or procedural controls to protect CUI from unauthorized access or disclosure.",
+   "cite": "c-32cfr-2002-4"
+  },
+  {
+   "term": "Legacy material",
+   "plain": "Unclassified information that an agency marked or controlled before the CUI program, for example as For Official Use Only.",
+   "cite": "c-32cfr-2002-4"
+  },
+  {
+   "term": "Decontrol",
+   "plain": "Removing the safeguarding or dissemination controls from CUI that no longer needs them. It can happen automatically or through agency action.",
    "cite": "c-32cfr-2002-4"
   },
   {
    "term": "NIST SP 800-171",
-   "plain": "The catalog of security requirements a contractor's systems must meet before they hold CUI.",
+   "plain": "The catalog of security requirements for protecting CUI on a contractor's systems.",
    "cite": "c-nist-800-171"
   },
   {
    "term": "CMMC",
-   "plain": "Cybersecurity Maturity Model Certification. The Department of Defense program that checks a contractor's security before award. Level 1 covers Federal Contract Information and Level 2 covers CUI.",
+   "plain": "Cybersecurity Maturity Model Certification. The Department of Defense program for checking a contractor's security. Level 1 uses the fifteen basic safeguarding requirements, Level 2 matches NIST Special Publication 800-171 Revision 2, and Level 3 adds selected requirements from NIST Special Publication 800-172. The contract names the level.",
    "cite": "c-32cfr-170"
   },
   {
    "term": "Contracting officer",
-   "plain": "The government official with authority to make and change the contract. Questions about what the contract treats as CUI go to this person.",
+   "plain": "The government official who acts for the agency on the contract. Questions about what the contract treats as CUI go to this person.",
    "cite": "c-dodi-5200-48"
   },
   {
@@ -6341,13 +6865,23 @@
   },
   {
    "term": "Private expense",
-   "plain": "Development paid for with company money, including independent research and development, and not charged directly to a government contract.",
+   "plain": "Development paid for entirely with costs charged to indirect cost pools, costs not allocated to a government contract, or a mix of the two.",
    "cite": "c-dfars-252-227-7013"
   },
   {
    "term": "Assertion list",
    "plain": "The table in a defense contract where the contractor names the data it will deliver with less than unlimited rights, and why.",
    "cite": "c-dfars-252-227-7017"
+  },
+  {
+   "term": "Unjustified marking",
+   "plain": "A legend in an authorized format that claims a restriction the funding or the contract does not support. The contracting officer can challenge it.",
+   "cite": "c-dfars-227-7103-12"
+  },
+  {
+   "term": "Nonconforming marking",
+   "plain": "A marking on a defense deliverable that is not in the format the contract clause authorizes. The contractor must remove or correct it at its own expense.",
+   "cite": "c-dfars-227-7103-12"
   }
  ],
  "examples": [

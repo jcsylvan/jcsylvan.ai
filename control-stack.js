@@ -354,13 +354,17 @@
   }
 
   // The banner line: CUI, then // and the categories (SP- marks Specified), then // and the
-  // dissemination controls in data order. Unknown ids are left out.
+  // dissemination controls in data order, which the data keeps alphabetical. A control that takes a
+  // list of countries shows its `list` placeholder after the name. Unknown ids are left out.
   function bannerLine(model, categoryIds, dissemIds) {
     var cats = bannerCategories(model, categoryIds).map(function (id) {
       return (model.categories[id].specified === true ? "SP-" : "") + id;
     });
     var controls = idsOf(model.data.cui.dissemination).filter(function (id) {
       return listOf(dissemIds).indexOf(id) !== -1;
+    }).map(function (id) {
+      var list = model.controls[id].list;
+      return isStr(list) && list !== "" ? id + " " + list : id;
     });
     return ["CUI"].concat(cats.length ? [cats.join("/")] : [], controls.length ? [controls.join("/")] : []).join("//");
   }

@@ -61,7 +61,7 @@ function fixture() {
       { id: "cats", pass: "p", type: "multi", text: "Which fit?", optional: true, showIf: { q: "gov", is: "yes" },
         options: [{ id: "tech", label: "Technical" }, { id: "biz", label: "Business" }, { id: "priv", label: "Privacy" }] },
       { id: "lim", pass: "p", type: "multi", text: "Limits?", optional: true, showIf: { q: "gov", is: "yes" },
-        options: [{ id: "nf", label: "No foreign" }, { id: "fc", label: "Fed and contractors" }] },
+        options: [{ id: "nf", label: "No foreign" }, { id: "fc", label: "Fed and contractors" }, { id: "rel", label: "Release to" }] },
       { id: "ours", pass: "p", type: "single", text: "Ours?", options: [
         { id: "yes", label: "Yes" }, { id: "no", label: "No" }] }
     ],
@@ -95,7 +95,8 @@ function fixture() {
         { id: "EXPT", name: "Export", specified: true, option: "none-auto", autoWhen: { stage: "export", in: ["x-itar", "x-ear"] } }],
       dissemination: [
         { id: "NOFORN", option: "nf", label: "No foreign", meaning: "US only." },
-        { id: "FEDCON", option: "fc", label: "Fed and contractors", meaning: "Them only." }]
+        { id: "FEDCON", option: "fc", label: "Fed and contractors", meaning: "Them only." },
+        { id: "REL TO", option: "rel", label: "Release to", meaning: "Listed countries.", list: "[USA, LIST]" }]
     },
     markings: {
       "m-footer": { layer: "cui", name: "Footer", status: "required", slot: "footer", text: "{banner}", when: { stage: "government", is: "g-cui" } },
@@ -203,6 +204,8 @@ function engineTests() {
   check(e.banner([], []) === "CUI" && e.banner(["PRVCY"], []) === "CUI//PRVCY" && e.banner([], ["FEDCON"]) === "CUI//FEDCON", "banner: bare, Basic only, controls only");
   check(e.banner(["PROPIN", "EXPT", "CTI", "CTI", "ZZZ"], ["FEDCON", "NOFORN"]) === "CUI//SP-CTI/SP-EXPT/PROPIN//NOFORN/FEDCON", "banner: order, repeats and unknown ids");
 
+  check(e.banner(["CTI"], ["REL TO", "NOFORN"]) === "CUI//SP-CTI//NOFORN/REL TO [USA, LIST]", "banner: a control that takes a list shows its placeholder");
+
   // decode
   let d = e.decode("cui//sp-cti/widget//noforn\nRestricted by the Arms Export Control Act.\nCUI//SP-CTI/WIDGET//NOFORN");
   same(d.hits.map((h) => h.id), ["cui-banner", "d-itar"], "decode: hits in text order, a repeated banner counted once");
@@ -212,6 +215,9 @@ function engineTests() {
   d = e.decode("Export Administration Regulations and the Arms Export Control Act");
   check(d.answers.item === "usml", "decode: for a single answer the earlier pattern in the data wins");
   check(e.decode("CUI").hits.length === 1 && e.decode("CUISINE//FOO").hits.length === 0, "decode: a bare CUI line is a banner, a lookalike is not");
+  d = e.decode("CUI//SP-CTI//REL TO USA, GBR");
+  same(d.answers.lim, ["rel"], "decode: a control followed by its country list is recognized");
+  check(d.hits[0].banner === "CUI//SP-CTI//REL TO [USA, LIST]" && d.unknown.length === 0, "decode: the banner is rebuilt with the list placeholder", d.hits[0].banner);
 
   // hostile input never throws
   const hostile = [null, undefined, 42, "x", [], [1, 2], { secret: null }, { secret: { toString: null } }, { secret: ["no"] },
@@ -339,6 +345,8 @@ function dataTests(data, engine) {
     check(typeof c.specified === "boolean" && /^https:\/\//.test(c.url || "") && typeof c.name === "string" && typeof c.plain === "string", "CUI category " + c.id + " is fully described");
   });
   data.cui.dissemination.forEach((c) => check(disOpts.includes(c.option) && c.label && c.meaning, "dissemination control " + c.id + " is fully described", "option " + c.option));
+  const controlIds = data.cui.dissemination.map((c) => c.id);
+  same(controlIds, controlIds.slice().sort(), "dissemination controls are listed in alphabetical order, the order a banner uses");
   catOpts.forEach((o) => check(data.cui.categories.some((c) => c.option === o) || /^(none|other|unsure)/.test(o), "category option " + o + " maps to a category (or is a none, other or unsure choice)"));
 
   // sharing, matrix, glossary, decoder
@@ -404,7 +412,7 @@ const SCENARIOS = [
       banner: "CUI//SP-CTI/SP-EXPT//NOFORN",
       markings: ["m-cui-banner", "m-cui-block", "m-itar-notice", "m-dfars-limited"],
       notMarkings: ["m-ear-notice", "m-prop-legend"],
-      lights: { "us-employee": "ok", "foreign-employee": "stop", "foreign-company": "stop", public: "stop" }
+      lights: { "us-employee": "conditions", "foreign-employee": "stop", "foreign-company": "stop", public: "stop" }
     }
   },
   {
@@ -448,9 +456,28 @@ const SCENARIOS = [
     expect: {
       stages: { government: "cui", ownership: "prop-government" },
       layers: { itar: "applies", cui: "applies", proprietary: "clear" },
-      banner: "CUI//SP-CTI/SP-EXPT", markings: ["m-dist-statement", "m-cui-banner"],
+      banner: "CUI//SP-CTI/SP-EXPT", markings: ["m-dist-statement", "m-cui-banner", "m-cui-block-dist"],
+      notMarkings: ["m-cui-block"],
       lights: { "foreign-employee": "stop", public: "stop" }
     }
+  },
+  {
+    name: "a marked document that only listed countries may receive",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "gov", cuiMarked: "marked", cuiCategories: ["cti"], cuiDissem: ["fedcon", "relto"], owner: "government" }),
+    expect: {
+      stages: { government: "cui" }, banner: "CUI//SP-CTI//FEDCON/REL TO [USA, LIST]",
+      markings: ["m-cui-banner", "m-cui-block"], notMarkings: ["m-cui-block-dist", "m-dist-statement"]
+    }
+  },
+  {
+    name: "a document the agency keeps away from contractors",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "gov", cuiMarked: "marked", cuiCategories: ["prvcy"], cuiDissem: ["nocon"], owner: "government" }),
+    expect: { stages: { government: "cui" }, banner: "CUI//PRVCY//NOCON", lights: { "us-employee": "stop", "us-supplier": "stop" } }
+  },
+  {
+    name: "commercial software for a civilian agency",
+    answers: Object.assign({}, BASE, { kind: "software", jurisdiction: "ear99", origin: "contract", cuiMarked: "none", owner: "ours", destination: "civilian", dataType: "sw-com" }),
+    expect: { stages: { ownership: "far-commercial" }, markings: ["m-far-commercial-software"], notMarkings: ["m-far-limited", "m-dfars-restricted"] }
   },
   {
     name: "small business research data for a defense customer",
