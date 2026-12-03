@@ -698,14 +698,14 @@
      "id": "eccn",
      "label": "The Commerce Control List, under another number",
      "hint": "A five-character Export Control Classification Number such as 3A001 or 5D002.",
-     "note": "A listed dual-use item is under the EAR. The reasons for control attached to its number decide where a licence is needed.",
+     "note": "A listed dual-use item is under the EAR. The reasons for control attached to its number decide where a license is needed.",
      "cite": "c-15cfr-774-supp1"
     },
     {
      "id": "ear99",
      "label": "Neither list, so it is EAR99",
      "hint": "Someone classified it and found no entry on either list.",
-     "note": "EAR99 means subject to the EAR with no list entry. Most destinations need no licence. The embargo, end-user and end-use rules still apply.",
+     "note": "EAR99 means subject to the EAR with no list entry. Most destinations need no license. The embargo, end-user and end-use rules still apply.",
      "cite": "c-15cfr-734-3"
     },
     {
@@ -1135,7 +1135,7 @@
     {
      "id": "third",
      "label": "Another company's or another person's",
-     "hint": "Received under a nondisclosure agreement, a licence, a teaming agreement or a subcontract.",
+     "hint": "Received under a nondisclosure agreement, a license, a teaming agreement or a subcontract.",
      "note": "When information belongs to someone else, the owner's agreement sets the rules."
     },
     {
@@ -1280,7 +1280,7 @@
      "id": "sw-com",
      "label": "Commercial software",
      "hint": "Software licensed to the public.",
-     "note": "Commercial software comes to the government under the licence the public gets, so far as federal law allows."
+     "note": "Commercial software comes to the government under the license the public gets, so far as federal law allows."
     }
    ]
   },
@@ -1645,13 +1645,13 @@
       ]
      },
      "title": "ITAR technical data",
-     "summary": "The item is on the U.S. Munitions List and this information holds its know-how. Showing it to a foreign person anywhere, or sending it out of the United States, is an export that needs a licence, an approved agreement or an exemption first.",
+     "summary": "The item is on the U.S. Munitions List and this information holds its know-how. Showing it to a foreign person anywhere, or sending it out of the United States, is an export that needs a license, an approved agreement or an exemption first.",
      "sets": [
       {
        "layer": "itar",
        "status": "applies",
        "title": "ITAR technical data",
-       "summary": "This is technical data. Every release to a foreign person, including a colleague in the next office, is an export that needs State Department authorisation or an exemption before it happens."
+       "summary": "This is technical data. Every release to a foreign person, including a colleague in the next office, is an export that needs State Department authorization or an exemption before it happens."
       },
       {
        "layer": "ear",
@@ -1702,7 +1702,7 @@
        "layer": "itar",
        "status": "check",
        "title": "Confirm it is only a general description",
-       "summary": "Basic marketing information and general system descriptions are not technical data. The line is easy to misjudge, so treat this as technical data until the Empowered Official, the person your company authorises to sign export decisions, confirms it."
+       "summary": "Basic marketing information and general system descriptions are not technical data. The line is easy to misjudge, so treat this as technical data until the Empowered Official, the person your company authorizes to sign export decisions, confirms it."
       },
       {
        "layer": "ear",
@@ -1739,7 +1739,7 @@
       ]
      },
      "title": "EAR technology for a military or space item",
-     "summary": "The item is a 600 series or 9x515 item on the Commerce Control List and this information holds its know-how. A licence is needed for almost every country, and arms-embargoed destinations are closed.",
+     "summary": "The item is a 600 series or 9x515 item on the Commerce Control List and this information holds its know-how. A license is needed for almost every country, and arms-embargoed destinations are closed.",
      "sets": [
       {
        "layer": "itar",
@@ -1751,7 +1751,7 @@
        "layer": "ear",
        "status": "applies",
        "title": "600 series or 9x515 technology",
-       "summary": "This is controlled technology under the EAR. Showing it to a foreign person inside the United States is a deemed export to that person's most recent country of citizenship or permanent residency. Expect a licence requirement for almost every destination."
+       "summary": "This is controlled technology under the EAR. Showing it to a foreign person inside the United States is a deemed export to that person's most recent country of citizenship or permanent residency. Expect a license requirement for almost every destination."
       }
      ],
      "basis": [
@@ -1762,7 +1762,7 @@
       },
       {
        "layer": "ear",
-       "text": "The Commerce Control List gives each entry its reasons for control, and those reasons decide which destinations need a licence.",
+       "text": "The Commerce Control List gives each entry its reasons for control, and those reasons decide which destinations need a license.",
        "cite": "c-15cfr-774-supp1"
       },
       {
@@ -1787,7 +1787,7 @@
       ]
      },
      "title": "EAR controlled technology",
-     "summary": "The item is on the Commerce Control List and this information holds its know-how. Whether a licence is needed depends on the classification number, the destination, the end user and the end use.",
+     "summary": "The item is on the Commerce Control List and this information holds its know-how. Whether a license is needed depends on the classification number, the destination, the end user and the end use.",
      "sets": [
       {
        "layer": "itar",
@@ -1810,7 +1810,7 @@
       },
       {
        "layer": "ear",
-       "text": "The Commerce Control List gives each entry its reasons for control, and those reasons decide which destinations need a licence.",
+       "text": "The Commerce Control List gives each entry its reasons for control, and those reasons decide which destinations need a license.",
        "cite": "c-15cfr-774-supp1"
       },
       {
@@ -1876,7 +1876,7 @@
       "is": "ear99"
      },
      "title": "EAR99",
-     "summary": "The item is subject to the EAR and has no entry on the Commerce Control List. Most destinations need no licence. Embargoed countries, restricted parties and prohibited end uses still do.",
+     "summary": "The item is subject to the EAR and has no entry on the Commerce Control List. Most destinations need no license. Embargoed countries, restricted parties and prohibited end uses still do.",
      "sets": [
       {
        "layer": "itar",
@@ -2286,18 +2286,18 @@
       ]
      },
      "title": "Commercial software",
-     "summary": "The Department of Defense takes commercial software under the licence the public gets, so far as that licence is consistent with federal procurement law.",
+     "summary": "The Department of Defense takes commercial software under the license the public gets, so far as that license is consistent with federal procurement law.",
      "sets": [
       {
        "layer": "proprietary",
        "status": "applies",
-       "title": "Commercial software licence",
-       "summary": "Deliver it with your standard commercial licence and your usual proprietary notices. Terms that conflict with federal law do not bind the government, so have the contracts office review the licence before delivery."
+       "title": "Commercial software license",
+       "summary": "Deliver it with your standard commercial license and your usual proprietary notices. Terms that conflict with federal law do not bind the government, so have the contracts office review the license before delivery."
       }
      ],
      "basis": [
       {
-       "text": "The government has only the rights specified in the licence under which the commercial computer software or documentation was obtained.",
+       "text": "The government has only the rights specified in the license under which the commercial computer software or documentation was obtained.",
        "cite": "c-dfars-227-7202-3"
       }
      ]
@@ -2332,7 +2332,7 @@
        "cite": "c-dfars-252-227-7013"
       },
       {
-       "text": "A marking the clause does not authorise is nonconforming, and the contractor must remove or correct it at its own expense when told to.",
+       "text": "A marking the clause does not authorize is nonconforming, and the contractor must remove or correct it at its own expense when told to.",
        "cite": "c-dfars-252-227-7013"
       }
      ]
@@ -2530,13 +2530,13 @@
       ]
      },
      "title": "Commercial data or software for a civilian agency",
-     "summary": "A civilian agency buying a commercial product normally takes only the technical data and the software licence that a commercial customer would get.",
+     "summary": "A civilian agency buying a commercial product normally takes only the technical data and the software license that a commercial customer would get.",
      "sets": [
       {
        "layer": "proprietary",
        "status": "applies",
        "title": "Commercial terms",
-       "summary": "Deliver with your standard commercial licence and proprietary notices. Have the contracts office check which clause the contract uses for commercial software, because the notice it wants can differ."
+       "summary": "Deliver with your standard commercial license and proprietary notices. Have the contracts office check which clause the contract uses for commercial software, because the notice it wants can differ."
       }
      ],
      "basis": [
@@ -2545,7 +2545,7 @@
        "cite": "c-far-12-211"
       },
       {
-       "text": "Commercial computer software is acquired under licences customarily provided to the public, to the extent they are consistent with federal law.",
+       "text": "Commercial computer software is acquired under licenses customarily provided to the public, to the extent they are consistent with federal law.",
        "cite": "c-far-12-212"
       }
      ]
@@ -2571,7 +2571,7 @@
        "layer": "proprietary",
        "status": "check",
        "title": "Confirm before you mark",
-       "summary": "With unlimited rights the government may use the data and share it with anyone. Ask the contracts office to confirm, and deliver without a restrictive notice if they agree. An unauthorised notice can be cancelled or ignored."
+       "summary": "With unlimited rights the government may use the data and share it with anyone. Ask the contracts office to confirm, and deliver without a restrictive notice if they agree. An unauthorized notice can be canceled or ignored."
       }
      ],
      "basis": [
@@ -2956,7 +2956,7 @@
     "id": "NOFORN",
     "option": "noforn",
     "label": "No foreign dissemination",
-    "meaning": "No foreign government, foreign national or international organisation may receive it.",
+    "meaning": "No foreign government, foreign national or international organization may receive it.",
     "cite": "c-cui-registry"
    },
    {
@@ -2984,7 +2984,7 @@
     "id": "DL ONLY",
     "option": "dlonly",
     "label": "Dissemination list controlled",
-    "meaning": "Only the people or organisations on the attached list may receive it.",
+    "meaning": "Only the people or organizations on the attached list may receive it.",
     "cite": "c-cui-registry"
    }
   ]
@@ -3119,7 +3119,7 @@
     "is": "cui"
    },
    "text": "{banner}",
-   "placement": "Top of every page that holds CUI, centred, in bold capitals.",
+   "placement": "Top of every page that holds CUI, centered, in bold capitals.",
    "why": "The banner tells every reader at a glance that the page holds CUI. Specified categories must appear in it.",
    "cite": "c-32cfr-2002-20"
   },
@@ -3357,7 +3357,7 @@
     ]
    },
    "text": "{contractor} PROPRIETARY. Commercial product data or commercial computer software, furnished with the rights the contract and the accompanying commercial license provide.",
-   "placement": "Cover page, title block or licence file.",
+   "placement": "Cover page, title block or license file.",
    "why": "The commercial clauses prescribe no legend. A plain notice puts the government and its support contractors on notice that the data is not free to share.",
    "cite": "c-dfars-252-227-7015"
   },
@@ -3457,7 +3457,7 @@
       "export-online"
      ]
     },
-    "text": "U.S. persons in the United States may have it with no licence. A U.S. person is a citizen, a lawful permanent resident, or a person granted refugee or asylum status. Keep it to the people who need it for their work.",
+    "text": "U.S. persons in the United States may have it with no license. A U.S. person is a citizen, a lawful permanent resident, or a person granted refugee or asylum status. Keep it to the people who need it for their work.",
     "cite": "c-22cfr-120-62"
    },
    "h-itar-foreign": {
@@ -3473,7 +3473,7 @@
       "export-online"
      ]
     },
-    "text": "Showing, sending or describing it to a foreign person is an export, even inside the United States and even to a colleague. Get a State Department licence, an approved agreement or an exemption first. The authorisation must cover every country where the person holds or has held citizenship or permanent residency.",
+    "text": "Showing, sending or describing it to a foreign person is an export, even inside the United States and even to a colleague. Get a State Department license, an approved agreement or an exemption first. The authorization must cover every country where the person holds or has held citizenship or permanent residency.",
     "cite": "c-22cfr-120-50"
    },
    "h-itar-126-1": {
@@ -3505,7 +3505,7 @@
       "export-online"
      ]
     },
-    "text": "The ITAR names no storage standard. What it punishes is unauthorised release, so keep it where only authorised people can open it. A system administrator who can read the files counts as someone with access.",
+    "text": "The ITAR names no storage standard. What it punishes is unauthorized release, so keep it where only authorized people can open it. A system administrator who can read the files counts as someone with access.",
     "cite": "c-22cfr-120-56"
    },
    "h-itar-cloud": {
@@ -3521,7 +3521,7 @@
       "export-online"
      ]
     },
-    "text": "Storing or sending it through a service outside the United States is not an export when all five conditions hold. It is unclassified. It is encrypted end to end. The encryption meets FIPS 140-2 or its successors, or is at least as strong as AES-128. It is not intentionally sent to or stored in a country listed in 22 CFR 126.1 or in Russia. It is not sent from one of those countries. Miss one condition and the transfer needs authorisation.",
+    "text": "Storing or sending it through a service outside the United States is not an export when all five conditions hold. It is unclassified. It is encrypted end to end. The encryption meets FIPS 140-2 or its successors, or is at least as strong as AES-128. It is not intentionally sent to or stored in a country listed in 22 CFR 126.1 or in Russia. It is not sent from one of those countries. Miss one condition and the transfer needs authorization.",
     "cite": "c-22cfr-120-54"
    },
    "h-itar-keys": {
@@ -3537,7 +3537,7 @@
       "export-online"
      ]
     },
-    "text": "Passwords and decryption keys that open the data need the same protection as the data. Giving one to a foreign person takes the same authorisation as giving them the file.",
+    "text": "Passwords and decryption keys that open the data need the same protection as the data. Giving one to a foreign person takes the same authorization as giving them the file.",
     "cite": "c-22cfr-120-55"
    },
    "h-itar-sending": {
@@ -3564,7 +3564,7 @@
      "stage": "export",
      "is": "itar-technical-data"
     },
-    "text": "Registered companies keep records of what technical data they made, received and passed on, and of every licence and exemption they used, for five years. Each use of an exemption needs its own written record.",
+    "text": "Registered companies keep records of what technical data they made, received and passed on, and of every license and exemption they used, for five years. Each use of an exemption needs its own written record.",
     "cite": "c-22cfr-122-5"
    },
    "h-itar-incident": {
@@ -3612,7 +3612,7 @@
       "ear99"
      ]
     },
-    "text": "U.S. persons in the United States may have it with no licence. Sharing it with them is not an export.",
+    "text": "U.S. persons in the United States may have it with no license. Sharing it with them is not an export.",
     "cite": "c-15cfr-734-13"
    },
    "h-ear-foreign": {
@@ -3634,7 +3634,7 @@
      "stage": "export",
      "is": "ear-600-series"
     },
-    "text": "For a 600 series or 9x515 item, a deemed export needs a licence for nationals of every country except Canada unless a licence exception applies. Applications for countries under a U.S. arms embargo face a policy of denial.",
+    "text": "For a 600 series or 9x515 item, a deemed export needs a license for nationals of every country except Canada unless a license exception applies. Applications for countries under a U.S. arms embargo face a policy of denial.",
     "cite": "c-15cfr-742-6"
    },
    "h-ear-foreign-check": {
@@ -3645,7 +3645,7 @@
      "stage": "export",
      "is": "ear-unconfirmed"
     },
-    "text": "Until the export compliance office confirms the status, treat a release to a foreign person as a deemed export that may need a licence.",
+    "text": "Until the export compliance office confirms the status, treat a release to a foreign person as a deemed export that may need a license.",
     "cite": "c-15cfr-734-13"
    },
    "h-ear-foreign-99": {
@@ -3656,7 +3656,7 @@
      "stage": "export",
      "is": "ear99"
     },
-    "text": "Most foreign persons may receive EAR99 technology with no licence. Embargoed destinations, parties on the government's restricted lists and prohibited end uses are the exceptions, so screen before you share.",
+    "text": "Most foreign persons may receive EAR99 technology with no license. Embargoed destinations, parties on the government's restricted lists and prohibited end uses are the exceptions, so screen before you share.",
     "cite": "c-15cfr-744"
    },
    "h-ear-storage": {
@@ -3671,7 +3671,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "The EAR names no storage standard. Keep it where foreign persons who lack authorisation cannot open it, and remember that an administrator who can read the files has access.",
+    "text": "The EAR names no storage standard. Keep it where foreign persons who lack authorization cannot open it, and remember that an administrator who can read the files has access.",
     "cite": "c-15cfr-734-15"
    },
    "h-ear-cloud": {
@@ -3701,7 +3701,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Passwords and decryption keys that would let a foreign person open the data need the same authorisation as the data.",
+    "text": "Passwords and decryption keys that would let a foreign person open the data need the same authorization as the data.",
     "cite": "c-15cfr-734-19"
    },
    "h-ear-sending": {
@@ -3716,7 +3716,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Sending it out of the United States by any channel is an export, and so is carrying it abroad on a laptop. Check whether the destination needs a licence first. A licence exception can cover a U.S. person travelling with technology for their own work when it stays secured.",
+    "text": "Sending it out of the United States by any channel is an export, and so is carrying it abroad on a laptop. Check whether the destination needs a license first. A license exception can cover a U.S. person traveling with technology for their own work when it stays secured.",
     "cite": "c-15cfr-740-9"
    },
    "h-ear-sending-99": {
@@ -3727,7 +3727,7 @@
      "stage": "export",
      "is": "ear99"
     },
-    "text": "EAR99 information may go to most countries with no licence. Check the embargo rules for the destination and screen the recipient first.",
+    "text": "EAR99 information may go to most countries with no license. Check the embargo rules for the destination and screen the recipient first.",
     "cite": "c-15cfr-746"
    },
    "h-ear-records": {
@@ -3743,7 +3743,7 @@
       "ear99"
      ]
     },
-    "text": "Keep export records for five years, including what was sent, to whom, and the licence or exception relied on.",
+    "text": "Keep export records for five years, including what was sent, to whom, and the license or exception relied on.",
     "cite": "c-15cfr-762-6"
    },
    "h-ear-incident": {
@@ -3835,7 +3835,7 @@
      "q": "cuiDissem",
      "has": "noforn"
     },
-    "text": "NOFORN means no foreign government, foreign national or international organisation may receive it, whatever a licence says.",
+    "text": "NOFORN means no foreign government, foreign national or international organization may receive it, whatever a license says.",
     "cite": "c-cui-registry"
    },
    "h-cui-storage": {
@@ -3850,7 +3850,7 @@
       "cui-unsure"
      ]
     },
-    "text": "Keep electronic copies only on company systems that implement the security requirements of NIST Special Publication 800-171. Keep paper in a controlled area, and lock it away when nobody authorised is with it.",
+    "text": "Keep electronic copies only on company systems that implement the security requirements of NIST Special Publication 800-171. Keep paper in a controlled area, and lock it away when nobody authorized is with it.",
     "cite": "c-dfars-252-204-7012"
    },
    "h-cui-cmmc": {
@@ -3906,7 +3906,7 @@
       "cui-unsure"
      ]
     },
-    "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Use a cross-cut shredder approved for CUI for paper and the media sanitisation methods in NIST Special Publication 800-88 for drives.",
+    "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Use a cross-cut shredder approved for CUI for paper and the media sanitization methods in NIST Special Publication 800-88 for drives.",
     "cite": "c-32cfr-2002-14"
    },
    "h-cui-records": {
@@ -3969,7 +3969,7 @@
      "stage": "government",
      "is": "fci"
     },
-    "text": "Keep it on systems that meet the fifteen basic safeguarding requirements in the contract clause, such as limiting access to authorised users, controlling connections to outside systems and keeping malware protection current. Defense contracts also ask for a CMMC Level 1 self-assessment.",
+    "text": "Keep it on systems that meet the fifteen basic safeguarding requirements in the contract clause, such as limiting access to authorized users, controlling connections to outside systems and keeping malware protection current. Defense contracts also ask for a CMMC Level 1 self-assessment.",
     "cite": "c-far-52-204-21"
    },
    "h-prop-access": {
@@ -4187,7 +4187,7 @@
    {
     "id": "us-supplier",
     "title": "A U.S. subcontractor or supplier",
-    "plain": "A company organised in the United States, working on the same job."
+    "plain": "A company organized in the United States, working on the same job."
    },
    {
     "id": "foreign-company",
@@ -4224,7 +4224,7 @@
      ]
     },
     "light": "ok",
-    "text": "A U.S. person colleague in the United States may have it. No licence is needed, because that is not an export.",
+    "text": "A U.S. person colleague in the United States may have it. No license is needed, because that is not an export.",
     "cite": "c-22cfr-120-54"
    },
    {
@@ -4240,7 +4240,7 @@
      ]
     },
     "light": "stop",
-    "text": "Access by a foreign person colleague is an export. Working for a U.S. company does not change that. Wait for a State Department licence or another authorisation that covers every one of the person's nationalities.",
+    "text": "Access by a foreign person colleague is an export. Working for a U.S. company does not change that. Wait for a State Department license or another authorization that covers every one of the person's nationalities.",
     "cite": "c-22cfr-120-50"
    },
    {
@@ -4272,7 +4272,7 @@
      ]
     },
     "light": "stop",
-    "text": "This needs a State Department licence, an approved technical assistance or manufacturing licence agreement, or an exemption before anything is sent, shown or said. The recipient may not pass it on without further written approval.",
+    "text": "This needs a State Department license, an approved technical assistance or manufacturing license agreement, or an exemption before anything is sent, shown or said. The recipient may not pass it on without further written approval.",
     "cite": "c-22cfr-125-2"
    },
    {
@@ -4369,7 +4369,7 @@
      "is": "ear-listed"
     },
     "light": "conditions",
-    "text": "This is a deemed export to the person's most recent country of citizenship or permanent residency. Check the classification number against that country on the Commerce Country Chart. If a licence is needed and no exception applies, wait for the licence.",
+    "text": "This is a deemed export to the person's most recent country of citizenship or permanent residency. Check the classification number against that country on the Commerce Country Chart. If a license is needed and no exception applies, wait for the license.",
     "cite": "c-15cfr-738-supp1"
    },
    {
@@ -4380,7 +4380,7 @@
      "is": "ear-600-series"
     },
     "light": "stop",
-    "text": "A 600 series or 9x515 release needs a licence for nationals of every country except Canada, unless a licence exception applies. Hold access until the export compliance office confirms one.",
+    "text": "A 600 series or 9x515 release needs a license for nationals of every country except Canada, unless a license exception applies. Hold access until the export compliance office confirms one.",
     "cite": "c-15cfr-742-6"
    },
    {
@@ -4391,7 +4391,7 @@
      "is": "ear-unconfirmed"
     },
     "light": "conditions",
-    "text": "Hold access until the export compliance office confirms whether this is controlled technology and whether the person's country needs a licence.",
+    "text": "Hold access until the export compliance office confirms whether this is controlled technology and whether the person's country needs a license.",
     "cite": "c-15cfr-734-13"
    },
    {
@@ -4402,7 +4402,7 @@
      "is": "ear99"
     },
     "light": "conditions",
-    "text": "No licence is needed for most nationalities. Check for embargoed countries and screen the person against the restricted party lists first.",
+    "text": "No license is needed for most nationalities. Check for embargoed countries and screen the person against the restricted party lists first.",
     "cite": "c-15cfr-744"
    },
    {
@@ -4439,7 +4439,7 @@
      "is": "ear-listed"
     },
     "light": "conditions",
-    "text": "Check the classification number's reasons for control against the destination on the Commerce Country Chart, look for a licence exception, and screen the company and the end use. Send nothing until that is done.",
+    "text": "Check the classification number's reasons for control against the destination on the Commerce Country Chart, look for a license exception, and screen the company and the end use. Send nothing until that is done.",
     "cite": "c-15cfr-738-supp1"
    },
    {
@@ -4450,7 +4450,7 @@
      "is": "ear-600-series"
     },
     "light": "stop",
-    "text": "A 600 series or 9x515 export needs a licence to every country except Canada, unless a licence exception applies. Wait for the export compliance office.",
+    "text": "A 600 series or 9x515 export needs a license to every country except Canada, unless a license exception applies. Wait for the export compliance office.",
     "cite": "c-15cfr-742-6"
    },
    {
@@ -4461,7 +4461,7 @@
      "is": "ear-unconfirmed"
     },
     "light": "conditions",
-    "text": "Hold it until the export compliance office confirms the status and whether the destination needs a licence.",
+    "text": "Hold it until the export compliance office confirms the status and whether the destination needs a license.",
     "cite": "c-15cfr-734-13"
    },
    {
@@ -4472,7 +4472,7 @@
      "is": "ear99"
     },
     "light": "conditions",
-    "text": "Most destinations need no licence for EAR99. Check the embargo rules for the country, screen the company against the restricted party lists, and ask what the item will be used for.",
+    "text": "Most destinations need no license for EAR99. Check the embargo rules for the country, screen the company against the restricted party lists, and ask what the item will be used for.",
     "cite": "c-15cfr-746"
    },
    {
@@ -4603,7 +4603,7 @@
      ]
     },
     "light": "conditions",
-    "text": "Sharing CUI with a foreign company needs the contracting officer's written agreement, on top of any export authorisation.",
+    "text": "Sharing CUI with a foreign company needs the contracting officer's written agreement, on top of any export authorization.",
     "cite": "c-32cfr-2002-16"
    },
    {
@@ -4966,12 +4966,12 @@
   ]
  },
  "actions": {
-  "a-itar-authorise": {
+  "a-itar-authorize": {
    "when": {
     "stage": "export",
     "is": "itar-technical-data"
    },
-   "text": "Before any foreign person sees it, ask the export compliance office which licence, agreement or exemption covers that person, and keep the answer in writing.",
+   "text": "Before any foreign person sees it, ask the export compliance office which license, agreement or exemption covers that person, and keep the answer in writing.",
    "cite": "c-22cfr-125-2"
   },
   "a-itar-confirm": {
@@ -5232,7 +5232,7 @@
     "flags": "i",
     "layer": "itar",
     "label": "ITAR legend",
-    "meaning": "Someone marked this as technical data under the ITAR. Foreign persons need State Department authorisation before they see it. The legend is company practice, so confirm the classification behind it.",
+    "meaning": "Someone marked this as technical data under the ITAR. Foreign persons need State Department authorization before they see it. The legend is company practice, so confirm the classification behind it.",
     "cite": "c-22cfr-120-33",
     "implies": {
      "classified": "no",
@@ -5279,7 +5279,7 @@
     "flags": "i",
     "layer": "ear",
     "label": "EAR notice",
-    "meaning": "Someone marked this as subject to the Commerce Department's export rules. Whether a licence is needed depends on the classification number, the destination and the recipient.",
+    "meaning": "Someone marked this as subject to the Commerce Department's export rules. Whether a license is needed depends on the classification number, the destination and the recipient.",
     "cite": "c-15cfr-734-3",
     "implies": {
      "classified": "no",
@@ -5311,7 +5311,7 @@
     "flags": "i",
     "layer": "ear",
     "label": "600 series or 9x515 number",
-    "meaning": "This classification number belongs to the military and space items on the Commerce Control List. A licence is needed for almost every country.",
+    "meaning": "This classification number belongs to the military and space items on the Commerce Control List. A license is needed for almost every country.",
     "cite": "c-15cfr-742-6",
     "implies": {
      "classified": "no",
@@ -5327,7 +5327,7 @@
     "flags": "i",
     "layer": "ear",
     "label": "EAR99",
-    "meaning": "The item is subject to the EAR and has no entry on the Commerce Control List. Most destinations need no licence.",
+    "meaning": "The item is subject to the EAR and has no entry on the Commerce Control List. Most destinations need no license.",
     "cite": "c-15cfr-734-3",
     "implies": {
      "classified": "no",
@@ -5684,7 +5684,7 @@
   },
   {
    "term": "U.S. person",
-   "plain": "A U.S. citizen or national, a lawful permanent resident, a person granted refugee or asylum status, or a company or agency organised in the United States.",
+   "plain": "A U.S. citizen or national, a lawful permanent resident, a person granted refugee or asylum status, or a company or agency organized in the United States.",
    "cite": "c-22cfr-120-62"
   },
   {
@@ -5694,7 +5694,7 @@
   },
   {
    "term": "Empowered Official",
-   "plain": "The person a company authorises to sign export licence applications and to stop an export. The role is defined in the ITAR.",
+   "plain": "The person a company authorizes to sign export license applications and to stop an export. The role is defined in the ITAR.",
    "cite": "c-22cfr-120-67"
   },
   {
@@ -5744,12 +5744,12 @@
   },
   {
    "term": "Commerce Country Chart",
-   "plain": "A table that shows, for each country, which reasons for control trigger a licence requirement.",
+   "plain": "A table that shows, for each country, which reasons for control trigger a license requirement.",
    "cite": "c-15cfr-738-supp1"
   },
   {
-   "term": "Licence exception",
-   "plain": "A standing permission in the EAR that lets an export go ahead without an individual licence when its conditions are met.",
+   "term": "License exception",
+   "plain": "A standing permission in the EAR that lets an export go ahead without an individual license when its conditions are met.",
    "cite": "c-15cfr-740"
   },
   {
@@ -5799,12 +5799,12 @@
   },
   {
    "term": "Lawful government purpose",
-   "plain": "Any activity, mission or function the government authorises. It is the test for sharing CUI.",
+   "plain": "Any activity, mission or function the government authorizes. It is the test for sharing CUI.",
    "cite": "c-32cfr-2002-4"
   },
   {
    "term": "NIST SP 800-171",
-   "plain": "The catalogue of security requirements a contractor's systems must meet before they hold CUI.",
+   "plain": "The catalog of security requirements a contractor's systems must meet before they hold CUI.",
    "cite": "c-nist-800-171"
   },
   {
@@ -5834,7 +5834,7 @@
   },
   {
    "term": "Data rights",
-   "plain": "The licence the government gets in technical data and software delivered under a contract. The contractor keeps ownership.",
+   "plain": "The license the government gets in technical data and software delivered under a contract. The contractor keeps ownership.",
    "cite": "c-dfars-252-227-7013"
   },
   {

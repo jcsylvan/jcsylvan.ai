@@ -179,7 +179,7 @@ function engineTests() {
   same(r.actions.map((a) => a.id), ["a-fso"], "a stop keeps the stopping verdict's own actions");
   check(e.summary(r).startsWith("Stop:"), "summary of a stop says so");
 
-  // visibility and sanitising
+  // visibility and sanitizing
   same(e.visibleQuestions({ secret: "no", item: "ccl" }).map((q) => q.id), ["secret", "item", "gov", "ours"], "showIf hides questions");
   same(e.sanitize({ secret: "no", item: "ccl", cat: "X", gov: "no", cats: ["tech"], bogus: 1, ours: "maybe" }), { secret: "no", item: "ccl", gov: "no" }, "sanitize drops hidden, unknown and invalid answers");
   same(e.sanitize({ item: "usml", cat: "  a\n\tb  " + "x".repeat(50) }).cat, "a b xxxxxxxx", "text is flattened, trimmed and cut to maxLength");

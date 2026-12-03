@@ -248,7 +248,7 @@
     return false;
   }
 
-  // ---------- Sanitising and stages ----------
+  // ---------- Sanitizing and stages ----------
 
   // Tidy a text answer: one line, trimmed, cut to length. Returns undefined when nothing is left.
   function cleanText(value, maxLength) {
@@ -293,7 +293,7 @@
     return run;
   }
 
-  // Sanitise: fix the shapes, then drop answers to hidden questions until nothing changes.
+  // Sanitize: fix the shapes, then drop answers to hidden questions until nothing changes.
   // Answers only ever shrink here, so the loop always ends.
   function settle(model, raw) {
     var answers = shape(model, raw), run, changed = true;
@@ -416,7 +416,7 @@
   }
 
   // Gather the ids to show from one catalogue. First those the matched verdicts name under `key`
-  // (honouring each entry's `when`), then every catalogue entry whose own `when` is true. No repeats.
+  // (honoring each entry's `when`), then every catalogue entry whose own `when` is true. No repeats.
   // After a stop only the stopping verdict's own lists count.
   function collect(run, key, catalogue) {
     var ids = [];
@@ -485,7 +485,7 @@
     });
   }
 
-  // Sanitise the answers, walk the stages and assemble the Result.
+  // Sanitize the answers, walk the stages and assemble the Result.
   function evaluate(model, raw, opts) {
     var run = settle(model, raw), shown = visible(model, run), actions = model.data.actions;
     var cui = run.stop ? null : cuiState(model, run);
