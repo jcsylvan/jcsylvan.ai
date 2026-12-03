@@ -3977,10 +3977,40 @@
     "layer": "proprietary",
     "rank": 40,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "text": "Limit it to employees who need it for their work. Limiting access is one of the reasonable steps the law looks for.",
@@ -3991,10 +4021,40 @@
     "layer": "proprietary",
     "rank": 55,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "text": "Only people working on the purpose the agreement names may see it. Some agreements list those people by name, so read it.",
@@ -4010,7 +4070,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Proprietary status places no limit of its own on foreign persons. The agreement might, and the export rules apply separately.",
@@ -4026,7 +4099,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Keep it where access is limited to the people who need it. Careless storage can cost trade secret protection, because reasonable secrecy measures are part of the legal test.",
@@ -4042,7 +4128,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Use only services the company has under contract with confidentiality terms. Pasting it into a free online tool or a public AI assistant can amount to a disclosure. For someone else's information, check that the agreement allows outside services at all.",
@@ -4053,10 +4152,40 @@
     "layer": "proprietary",
     "rank": 45,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "text": "Put a signed nondisclosure agreement in place before it leaves the company, mark it, and send only what the recipient needs.",
@@ -4067,10 +4196,40 @@
     "layer": "proprietary",
     "rank": 55,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "text": "It leaves the company only with the owner's written consent, unless the agreement already allows the transfer.",
@@ -4097,10 +4256,40 @@
     "layer": "proprietary",
     "rank": 45,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "text": "Return or destroy it when the agreement says, including copies and notes, and keep the certificate if the agreement asks for one.",
@@ -4116,7 +4305,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Keep a simple log of what was shared with whom and under which agreement. It is the first thing a lawyer will ask for.",
@@ -4148,7 +4350,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Tell the legal team at once. Speed matters, because a court can order a leak stopped, and an agreement may require prompt notice to the owner.",
@@ -4164,7 +4379,20 @@
       "trade-secret",
       "third-party",
       "trade-secret-unsure",
-      "prop-owner-unsure"
+      "prop-owner-unsure",
+      "proposal-data",
+      "dfars-limited-rights",
+      "dfars-restricted-rights",
+      "dfars-government-purpose-rights",
+      "dfars-sbir-rights",
+      "dfars-commercial-data",
+      "dfars-commercial-software",
+      "far-limited-rights",
+      "far-restricted-rights",
+      "far-sbir-rights",
+      "far-commercial",
+      "dfars-funding-open",
+      "far-funding-open"
      ]
     },
     "text": "Stealing a trade secret is a federal crime that carries up to 10 years in prison. The owner can also sue for an injunction and damages, and misusing someone else's information is a breach of the agreement it came under.",
@@ -4699,10 +4927,40 @@
     "recipient": "us-employee",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "light": "ok",
@@ -4713,10 +4971,40 @@
     "recipient": "us-employee",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "light": "conditions",
@@ -4727,10 +5015,40 @@
     "recipient": "foreign-employee",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "light": "ok",
@@ -4741,10 +5059,40 @@
     "recipient": "foreign-employee",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "light": "conditions",
@@ -4755,10 +5103,40 @@
     "recipient": "us-supplier",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "light": "conditions",
@@ -4769,10 +5147,40 @@
     "recipient": "us-supplier",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "light": "stop",
@@ -4783,10 +5191,40 @@
     "recipient": "foreign-company",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "light": "conditions",
@@ -4797,10 +5235,40 @@
     "recipient": "foreign-company",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "light": "stop",
@@ -4861,29 +5329,6 @@
     "cite": "c-dfars-252-227-7013"
    },
    {
-    "recipient": "us-supplier",
-    "layer": "proprietary",
-    "when": {
-     "stage": "ownership",
-     "in": [
-      "proposal-data",
-      "dfars-limited-rights",
-      "dfars-restricted-rights",
-      "dfars-government-purpose-rights",
-      "dfars-sbir-rights",
-      "dfars-commercial-data",
-      "dfars-commercial-software",
-      "far-limited-rights",
-      "far-restricted-rights",
-      "far-sbir-rights",
-      "far-commercial"
-     ]
-    },
-    "light": "conditions",
-    "text": "A teammate or supplier that needs it for the same contract should be under a nondisclosure agreement or a subcontract with matching confidentiality terms.",
-    "cite": "c-18usc-1839"
-   },
-   {
     "recipient": "cloud",
     "layer": "proprietary",
     "when": {
@@ -4916,10 +5361,40 @@
     "recipient": "public",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "trade-secret",
-      "trade-secret-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "trade-secret",
+        "trade-secret-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "ours"
+        }
+       ]
+      }
      ]
     },
     "light": "stop",
@@ -4930,37 +5405,44 @@
     "recipient": "public",
     "layer": "proprietary",
     "when": {
-     "stage": "ownership",
-     "in": [
-      "third-party",
-      "prop-owner-unsure"
+     "any": [
+      {
+       "stage": "ownership",
+       "in": [
+        "third-party",
+        "prop-owner-unsure"
+       ]
+      },
+      {
+       "all": [
+        {
+         "stage": "ownership",
+         "in": [
+          "proposal-data",
+          "dfars-limited-rights",
+          "dfars-restricted-rights",
+          "dfars-government-purpose-rights",
+          "dfars-sbir-rights",
+          "dfars-commercial-data",
+          "dfars-commercial-software",
+          "far-limited-rights",
+          "far-restricted-rights",
+          "far-sbir-rights",
+          "far-commercial",
+          "dfars-funding-open",
+          "far-funding-open"
+         ]
+        },
+        {
+         "q": "owner",
+         "is": "third"
+        }
+       ]
+      }
      ]
     },
     "light": "stop",
     "text": "Publishing someone else's proprietary information breaks the agreement and can be misappropriation of a trade secret.",
-    "cite": "c-18usc-1839"
-   },
-   {
-    "recipient": "public",
-    "layer": "proprietary",
-    "when": {
-     "stage": "ownership",
-     "in": [
-      "proposal-data",
-      "dfars-limited-rights",
-      "dfars-restricted-rights",
-      "dfars-government-purpose-rights",
-      "dfars-sbir-rights",
-      "dfars-commercial-data",
-      "dfars-commercial-software",
-      "far-limited-rights",
-      "far-restricted-rights",
-      "far-sbir-rights",
-      "far-commercial"
-     ]
-    },
-    "light": "stop",
-    "text": "Marking a deliverable protects it only while the company also keeps it out of public view.",
     "cite": "c-18usc-1839"
    }
   ]
