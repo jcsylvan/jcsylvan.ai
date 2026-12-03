@@ -22,7 +22,7 @@
     a:hover { text-decoration: underline; }
     code { font-family: inherit; color: #e0e0e0; }
     .wrap { max-width: 920px; margin: 0 auto; }
-    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #666; font-size: 0.85rem; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #929292; font-size: 0.85rem; }
     .back-link:hover { color: #e0e0e0; }
     h1 { font-size: 1.4rem; margin-bottom: 0.25rem; color: #f0c040; font-weight: 600; }
     .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1.25rem; max-width: 760px; line-height: 1.55; }
@@ -50,8 +50,8 @@
     .card-head h2 { margin-bottom: 0.75rem; }
     .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
     .lead { color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; max-width: 780px; }
-    .hint { color: #666; font-size: 0.75rem; margin-top: 0.6rem; line-height: 1.5; }
-    .empty { color: #666; font-size: 0.82rem; line-height: 1.5; padding: 0.5rem 0; }
+    .hint { color: #929292; font-size: 0.75rem; margin-top: 0.6rem; line-height: 1.5; }
+    .empty { color: #929292; font-size: 0.82rem; line-height: 1.5; padding: 0.5rem 0; }
     .said { color: #6fd17f; font-size: 0.75rem; }
 
     .btn { background: none; border: 1px solid #4a3a10; border-radius: 4px; color: #f0c040; font-family: inherit; font-size: 0.75rem; padding: 0.4rem 0.8rem; cursor: pointer; letter-spacing: 0.03em; transition: border-color 0.2s ease, background 0.2s ease; }
@@ -64,7 +64,7 @@
 
     textarea, input[type="text"] { width: 100%; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: #e0e0e0; font-family: inherit; font-size: 0.9rem; padding: 0.6rem 0.7rem; outline: none; resize: vertical; line-height: 1.5; }
     textarea:focus, input[type="text"]:focus { border-color: #f0c040; }
-    textarea::placeholder, input::placeholder { color: #444; }
+    textarea::placeholder, input::placeholder { color: #8a8a8a; font-style: italic; }
     label.fl { display: block; color: #888; font-size: 0.78rem; margin-bottom: 0.35rem; line-height: 1.5; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -80,7 +80,7 @@
     .badge.s-check { background: #332a14; color: #d1bf7f; border: 1px dashed #8a7a40; }
     .badge.s-open { background: #161616; color: #ccc; border: 1px dashed #888; }
     .badge.s-clear { background: #14331a; color: #6fd17f; border-color: #2a5e36; }
-    .badge.s-pending { color: #555; border-color: #262626; }
+    .badge.s-pending { color: #8a8a8a; border-color: #262626; }
     .badge.m-required { background: #331414; color: #ff9d94; border-color: #5e2a2a; }
     .badge.m-conditional { background: #332a14; color: #d1bf7f; border-color: #5e4f2a; }
     .badge.m-practice { background: #161616; color: #aaa; border-color: #333; }
@@ -114,11 +114,11 @@
     .pass { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid #1c1c1c; }
     .pass:first-child { margin-top: 0; padding-top: 0; border-top: none; }
     .pass h3 { font-size: 0.9rem; color: #f0c040; font-weight: 600; }
-    .pass .blurb { color: #777; font-size: 0.76rem; line-height: 1.5; margin: 0.2rem 0 0.2rem; }
+    .pass .blurb { color: #9a9a9a; font-size: 0.76rem; line-height: 1.5; margin: 0.2rem 0 0.2rem; }
     fieldset.q { border: none; margin-top: 1rem; min-width: 0; }
     fieldset.q legend { font-size: 0.88rem; color: #e0e0e0; font-weight: 600; line-height: 1.45; padding: 0; }
     .q .help { color: #999; font-size: 0.78rem; line-height: 1.55; margin: 0.3rem 0 0.2rem; }
-    .q .opt-tag { color: #666; font-weight: 400; font-size: 0.74rem; }
+    .q .opt-tag { color: #929292; font-weight: 400; font-size: 0.74rem; }
     .opts { display: grid; gap: 0.45rem; margin-top: 0.6rem; }
     label.opt { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.1rem 0.65rem; align-items: start; background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 0.65rem 0.8rem; cursor: pointer; min-height: 2.75rem; transition: border-color 0.15s ease, background 0.15s ease; }
     label.opt:hover { border-color: #6a5a20; }
@@ -128,7 +128,7 @@
     label.opt.on { border-color: #f0c040; background: #1a1505; }
     .means { margin-top: 0.55rem; font-size: 0.78rem; line-height: 1.55; color: #c9b979; background: #15120a; border-left: 2px solid #f0c040; padding: 0.5rem 0.75rem; border-radius: 0 4px 4px 0; }
     .done { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid #1c1c1c; margin-top: 0.75rem; }
-    .done .dq { font-size: 0.76rem; color: #777; line-height: 1.45; }
+    .done .dq { font-size: 0.76rem; color: #9a9a9a; line-height: 1.45; }
     .done .da { grid-column: 1; font-size: 0.84rem; color: #e0e0e0; line-height: 1.45; }
     .done .btn { grid-row: 1 / span 2; grid-column: 2; }
     .examples { margin-bottom: 1.1rem; }
@@ -141,7 +141,7 @@
     .vcard[data-status="clear"] { border-left-color: #2f4a35; }
     .vhead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
     .vhead .nm { font-size: 0.9rem; font-weight: 600; color: #e0e0e0; }
-    .vcard .long { color: #666; font-size: 0.7rem; margin-top: 0.15rem; line-height: 1.4; }
+    .vcard .long { color: #929292; font-size: 0.7rem; margin-top: 0.15rem; line-height: 1.4; }
     .vcard .tt { color: #f0c040; font-size: 0.84rem; font-weight: 600; margin-top: 0.6rem; line-height: 1.4; }
     .vcard .sm { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.3rem; overflow-wrap: anywhere; }
     .vcard ul.why { list-style: none; margin-top: 0.6rem; border-top: 1px solid #1c1c1c; padding-top: 0.5rem; }
@@ -158,7 +158,7 @@
     .sheet .bars { flex: 1 1 auto; min-height: 70px; background: repeating-linear-gradient(180deg, #d7d3c7 0 5px, transparent 5px 14px); border-radius: 2px; opacity: 0.8; }
     .sheet .blk { align-self: flex-end; width: 78%; border: 1px solid #555; padding: 0.35rem 0.45rem; white-space: pre-wrap; overflow-wrap: anywhere; }
     .sheet .txt { white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid #bbb; padding-top: 0.35rem; }
-    .sheet .none { text-align: center; color: #777; font-size: 0.66rem; margin-top: 0.4rem; }
+    .sheet .none { text-align: center; color: #5c5c5c; font-size: 0.66rem; margin-top: 0.4rem; }
     .mk { border-top: 1px solid #1c1c1c; padding: 0.85rem 0; min-width: 0; }
     .mk:first-child { border-top: none; padding-top: 0; }
     .mk .mh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.55rem; align-items: center; }
@@ -180,17 +180,17 @@
     .who:first-of-type { border-top: none; padding-top: 0; }
     .who .wh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: center; }
     .who .wt { font-size: 0.88rem; color: #e0e0e0; font-weight: 600; }
-    .who .wp { color: #777; font-size: 0.75rem; line-height: 1.5; margin-top: 0.2rem; }
+    .who .wp { color: #9a9a9a; font-size: 0.75rem; line-height: 1.5; margin-top: 0.2rem; }
     ol.steps, ol.whys { margin-left: 1.3rem; }
     ol.steps li, ol.whys li { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.55rem; padding-left: 0.2rem; overflow-wrap: anywhere; }
-    ol.whys .wq { color: #777; font-size: 0.75rem; }
+    ol.whys .wq { color: #9a9a9a; font-size: 0.75rem; }
     ol.whys .wa { color: #e0e0e0; font-weight: 600; }
     .saverow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem 1rem; margin-bottom: 0.9rem; }
 
     /* ---------- tables ---------- */
     .tbl-wrap { overflow-x: auto; }
     table.ref { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    table.ref th { text-align: left; color: #666; font-weight: 500; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.6rem; border-bottom: 1px solid #222; white-space: nowrap; }
+    table.ref th { text-align: left; color: #929292; font-weight: 500; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.6rem; border-bottom: 1px solid #222; white-space: nowrap; }
     table.ref td { padding: 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; line-height: 1.55; color: #bbb; overflow-wrap: anywhere; }
     table.ref tr:last-child td { border-bottom: none; }
     table.ref td.k { color: #e0e0e0; font-weight: 600; }
@@ -202,7 +202,7 @@
     ul.src { list-style: none; columns: 2; column-gap: 2rem; }
     ul.src li { font-size: 0.76rem; color: #888; line-height: 1.5; margin-bottom: 0.5rem; break-inside: avoid; overflow-wrap: anywhere; }
 
-    .disclaimer { color: #666; font-size: 0.72rem; line-height: 1.6; border-top: 1px solid #222; padding-top: 1rem; margin-top: 0.5rem; }
+    .disclaimer { color: #929292; font-size: 0.72rem; line-height: 1.6; border-top: 1px solid #222; padding-top: 1rem; margin-top: 0.5rem; }
     .disclaimer b { color: #999; }
     .disclaimer p + p { margin-top: 0.6rem; }
     #record { display: none; }
@@ -211,7 +211,7 @@
       .sortgrid { grid-template-columns: 1fr; }
       .side { position: static; }
       .mini { display: flex; gap: 0.35rem; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #0a0a0a; padding: 0.5rem 0; margin: -0.5rem 0 0.75rem; border-bottom: 1px solid #1c1c1c; }
-      .mini .lchip[data-status="pending"], .mini .lchip[data-status="clear"] { background: none; border-color: #2a2a2a; color: #666; }
+      .mini .lchip[data-status="pending"], .mini .lchip[data-status="clear"] { background: none; border-color: #2a2a2a; color: #929292; }
       .mini .lchip[data-status="check"], .mini .lchip[data-status="open"] { border-style: dashed; }
       .markgrid { grid-template-columns: 1fr; }
       .sheet { max-width: 340px; }
@@ -231,7 +231,7 @@
       table.ref tr { padding: 0.7rem 0; border-bottom: 1px solid #1a1a1a; }
       table.ref td { padding: 0.15rem 0; border-bottom: none; }
       table.ref td.k { color: #f0c040; margin-bottom: 0.25rem; }
-      table.ref .cl { display: block; color: #666; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.45rem; }
+      table.ref .cl { display: block; color: #929292; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.45rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ply, .btn, label.opt { transition: none; }
@@ -403,7 +403,7 @@
         <dl class="gloss" id="gloss"></dl>
       </div>
       <div class="card">
-        <h2>Sources <span id="src-count" style="color:#555;text-transform:none;letter-spacing:0"></span></h2>
+        <h2>Sources <span id="src-count" style="color:#8a8a8a;text-transform:none;letter-spacing:0"></span></h2>
         <p class="lead" id="src-lead"></p>
         <ul class="src" id="sources"></ul>
       </div>
