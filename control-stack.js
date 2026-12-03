@@ -76,6 +76,7 @@
     need(isObj(map), path, "must be an object");
     Object.keys(map).forEach(function (id) {
       need(isObj(map[id]) && isStr(map[id].text), path + "." + id, "must be an object with a text");
+      if (map[id].when != null) checkCondition(map[id].when, path + "." + id + " when");
       if (each) each(map[id], path + "." + id);
     });
   }
@@ -410,7 +411,9 @@
     };
   }
 
-  // Gather the ids the matched verdicts name under `key`, honouring each entry's `when`, without repeats.
+  // Gather the ids to show from one catalogue. First those the matched verdicts name under `key`
+  // (honouring each entry's `when`), then every catalogue entry whose own `when` is true. No repeats.
+  // After a stop only the stopping verdict's own lists count.
   function collect(run, key, catalogue) {
     var ids = [];
     run.matched.forEach(function (v) {
@@ -419,6 +422,11 @@
         if (!isStr(id) || !own(catalogue, id) || ids.indexOf(id) !== -1) return;
         if (!isObj(ref) || test(ref.when, run)) ids.push(id);
       });
+    });
+    if (run.stop !== null) return ids;
+    Object.keys(catalogue).forEach(function (id) {
+      var entry = catalogue[id];
+      if (ids.indexOf(id) === -1 && entry.when != null && test(entry.when, run)) ids.push(id);
     });
     return ids;
   }
@@ -495,7 +503,8 @@
         return { id: id, text: fill(actions[id].text), cite: actions[id].cite || null };
       }),
       reasoning: reasoningList(shown, run.answers),
-      fields: fields
+      fields: fields,
+      answers: run.answers
     };
   }
 
