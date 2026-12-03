@@ -405,7 +405,8 @@
     if (today) values.today = today;
     if (cui) values.banner = cui.banner;
     if (cui && cui.categories.length) values.cuiCategories = idsOf(cui.categories).join(", ");
-    if (cui && cui.dissemination.length) values.cuiDissem = idsOf(cui.dissemination).join(", ");
+    // Most CUI carries no limited dissemination control, so an item that is CUI with none says so.
+    if (cui) values.cuiDissem = cui.dissemination.length ? idsOf(cui.dissemination).join(", ") : "None";
     return function (text) {
       return String(text == null ? "" : text).replace(FILL_IN, function (whole, name) {
         if (own(values, name)) return values[name];
