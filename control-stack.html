@@ -250,6 +250,16 @@
       #record .small { font-size: 8pt; color: #333; }
       #record a { color: #000; }
     }
+    /* The short view: on by default. It keeps the answers and drops the legal detail. */
+    .viewbar { display: flex; justify-content: flex-end; margin: -0.5rem 0 1rem; }
+    .simple #view-sort a.cite, .simple #view-read a.cite, .simple #view-sort .cites,
+    .simple #view-sort .help, .simple #view-sort .means, .simple #view-sort .lead, .simple #view-read .lead,
+    .simple .vcard .long, .simple .vcard ul.why, .simple .vcard ul.catlist, .simple .mk .meta, .simple #why-card, .simple .gv,
+    .simple #handling .rule:not(.gov), .simple #read-handling .rule:not(.gov),
+    .simple .who .wh + .wp, .simple .who .rule ~ .rule,
+    .simple #blanks, .simple #marks pre, .simple .mk .card-actions, .simple .dim[data-dim="penalties"], .simple .dim[data-dim="records"] { display: none; }
+    .short-only { display: none; }
+    .simple .short-only { display: block; color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; }
   </style>
 </head>
 <body>
@@ -266,6 +276,7 @@
       <button type="button" class="tab" role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" tabindex="-1">Side by side</button>
       <button type="button" class="tab" role="tab" id="tab-register" aria-controls="view-register" aria-selected="false" tabindex="-1">Register<span class="n" id="reg-count"></span></button>
     </div>
+    <div class="viewbar"><button type="button" class="btn quiet" id="detail-toggle">Show full detail</button></div>
 
     <!-- ============================== Sort it ============================== -->
     <section role="tabpanel" id="view-sort" aria-labelledby="tab-sort">
@@ -314,6 +325,7 @@
             <div class="card-actions"><span class="said" id="copied" role="status"></span><button type="button" class="btn" id="copy-all">Copy all markings</button></div>
           </div>
           <p class="lead">Each marking below says whether a rule requires it or whether it is simply common practice. Fill in the blanks and the wording updates.</p>
+          <p class="short-only">The short view shows the page with blanks. Choose Show full detail to fill them in or copy one marking at a time.</p>
           <div class="blanks" id="blanks"></div>
           <div class="markgrid">
             <div class="sheet" id="sheet" aria-hidden="true"></div>
@@ -338,7 +350,7 @@
           <ol class="steps" id="steps"></ol>
         </div>
 
-        <div class="card">
+        <div class="card" id="why-card">
           <h2>Why</h2>
           <p class="lead">Every answer you gave, what it means, and the source behind it.</p>
           <ol class="whys" id="whys"></ol>
@@ -441,6 +453,9 @@
 
       var DRAFT_KEY = "control-stack-draft-v1";
       var REG_KEY = "control-stack-register-v1";
+      var VIEW_KEY = "control-stack-view-v1";
+      var simple = true;                                         // the short view, unless this viewer chose full detail
+      try { simple = localStorage.getItem(VIEW_KEY) !== "full"; } catch (e) {}
       var LAYERS = ["itar", "ear", "cui", "proprietary"];
       var STATUS_WORD = { applies: "Applies", check: "Check", open: "Open", clear: "Clear", pending: "Waiting" };
       var MARK_WORD = { required: "Required", conditional: "Required in some cases", practice: "Common practice" };
@@ -523,6 +538,10 @@
 
       /* ---------- storage ---------- */
 
+      function applyView() {
+        document.body.classList.toggle("simple", simple);
+        $("detail-toggle").textContent = simple ? "Show full detail" : "Show the short version";
+      }
       function loadDraft() {
         try { var raw = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}; }
         catch (e) { return {}; }
@@ -594,6 +613,7 @@
         shown.forEach(function (q) {
           if (!going) return;
           if (q.type === "text" && q.optional === true) return;      // asked under "Mark it", where it matters
+          if (simple && q.optional === true) return;                 // the short view skips optional questions
           if (q.pass !== lastPass) {
             lastPass = q.pass;
             var pass = data.passes.filter(function (p) { return p.id === q.pass; })[0] || {};
@@ -662,7 +682,7 @@
         clear(box);
         if (!res.handling.length) { box.appendChild(el("p", { class: "empty", text: "No special handling rule follows from these answers. Ordinary care still applies." })); return; }
         res.handling.forEach(function (d) {
-          box.appendChild(el("div", { class: "dim" }, [el("h3", { text: d.title })].concat(d.rules.map(function (r) {
+          box.appendChild(el("div", { class: "dim", "data-dim": d.id }, [el("h3", { text: d.title })].concat(d.rules.map(function (r) {
             return el("div", { class: "rule" + (r.governs ? " gov" : "") }, [
               lchip(r.layer),
               el("p", { class: "rt" }, [r.governs && d.rules.length > 1 ? el("span", { class: "gv", text: "Governs" }) : null, r.text, r.cite ? " " : null, cite(r.cite)])
@@ -1054,6 +1074,13 @@
           answers = JSON.parse(JSON.stringify(lastDecode.answers)); openId = null; blanksKey = null; update(); showTab("sort", true);
         });
         $("csv").addEventListener("click", downloadCsv);
+        $("detail-toggle").addEventListener("click", function () {
+          simple = !simple;
+          try { localStorage.setItem(VIEW_KEY, simple ? "short" : "full"); } catch (e) {}
+          applyView();
+          renderFlow();
+        });
+        applyView();
         $("clear").addEventListener("click", function () {
           if (!window.confirm("Clear every entry in the register? This cannot be undone.")) return;
           register = []; saveRegister(); renderRegister();
