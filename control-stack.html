@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Stack &mdash; jcsylvan.ai</title>
+  <meta name="description" content="Answer plain questions about a drawing, a dataset, a proposal or a piece of code and see every control that sits on it: ITAR, EAR, Controlled Unclassified Information and proprietary rights. Then get the markings, the handling rules and the sharing rules for the whole stack. Runs entirely in your browser.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root { --gold: #f0c040; --itar: #c41e3a; --ear: #ff5800; --cui: #8e5bd0; --proprietary: #3d8bfd; }
+    .l-itar { --c: var(--itar); } .l-ear { --c: var(--ear); } .l-cui { --c: var(--cui); } .l-proprietary { --c: var(--proprietary); }
+
+    body {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+      background-color: #0a0a0a; color: #e0e0e0; min-height: 100vh; padding: 2rem;
+    }
+    a { color: #f0c040; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: inherit; color: #e0e0e0; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #929292; font-size: 0.85rem; }
+    .back-link:hover { color: #e0e0e0; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; color: #f0c040; font-weight: 600; }
+    .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1.25rem; max-width: 760px; line-height: 1.55; }
+    .subtitle b { color: #ccc; font-weight: 600; }
+    :focus-visible { outline: 2px solid #f0c040; outline-offset: 2px; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .note { background: #15120a; border: 1px solid #3a3320; border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 0.8rem; line-height: 1.6; color: #c9b979; margin-bottom: 1.5rem; }
+    .note b { color: #f0c040; }
+    .warn { background: #1a0f0f; border: 1px solid #5a2424; border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 0.82rem; line-height: 1.6; color: #ffb3a8; margin-bottom: 1.5rem; }
+    .warn b { color: #ff7a6f; }
+
+    /* ---------- tabs ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid #222; padding-bottom: 0.9rem; }
+    .tab { background: #151515; border: 1px solid #333; border-radius: 12px; color: #aaa; font-family: inherit; font-size: 0.78rem; padding: 0.4rem 0.95rem; cursor: pointer; min-height: 2.1rem; }
+    .tab:hover { border-color: #f0c040; color: #f0c040; }
+    .tab[aria-selected="true"] { border-color: #f0c040; color: #0a0a0a; background: #f0c040; font-weight: 600; }
+    .tab .n { opacity: 0.7; margin-left: 0.3rem; }
+    [role="tabpanel"][hidden] { display: none; }
+
+    /* ---------- cards ---------- */
+    .card { background: #111; border: 1px solid #222; border-radius: 6px; padding: 1.25rem; margin-bottom: 1.5rem; scroll-margin-top: 1rem; }
+    .card h2 { font-size: 0.8rem; color: #999; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .card-head h2 { margin-bottom: 0.75rem; }
+    .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .lead { color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; max-width: 780px; }
+    .hint { color: #929292; font-size: 0.75rem; margin-top: 0.6rem; line-height: 1.5; }
+    .empty { color: #929292; font-size: 0.82rem; line-height: 1.5; padding: 0.5rem 0; }
+    .said { color: #6fd17f; font-size: 0.75rem; }
+
+    .btn { background: none; border: 1px solid #4a3a10; border-radius: 4px; color: #f0c040; font-family: inherit; font-size: 0.75rem; padding: 0.4rem 0.8rem; cursor: pointer; letter-spacing: 0.03em; transition: border-color 0.2s ease, background 0.2s ease; }
+    .btn:hover { border-color: #f0c040; background: #1a1505; }
+    .btn.quiet { color: #999; border-color: #333; }
+    .btn.quiet:hover { color: #e0e0e0; border-color: #666; background: #161616; }
+    .btn.danger:hover { color: #d17f7f; border-color: #5e2a2a; background: #1a0f0f; }
+    .btn.solid { background: #f0c040; color: #0a0a0a; border-color: #f0c040; font-weight: 600; }
+    .btn.solid:hover { background: #ffd35a; }
+
+    textarea, input[type="text"] { width: 100%; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: #e0e0e0; font-family: inherit; font-size: 0.9rem; padding: 0.6rem 0.7rem; outline: none; resize: vertical; line-height: 1.5; }
+    textarea:focus, input[type="text"]:focus { border-color: #f0c040; }
+    textarea::placeholder, input::placeholder { color: #8a8a8a; font-style: italic; }
+    label.fl { display: block; color: #888; font-size: 0.78rem; margin-bottom: 0.35rem; line-height: 1.5; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; color: #aaa; font-family: inherit; font-size: 0.72rem; padding: 0.32rem 0.75rem; cursor: pointer; text-align: left; line-height: 1.35; }
+    .chip:hover { border-color: #f0c040; color: #f0c040; }
+    a.cite { font-size: 0.72rem; white-space: nowrap; border-bottom: 1px dotted #6a5a20; }
+    a.cite:hover { text-decoration: none; border-bottom-style: solid; }
+    @media (max-width: 480px) { a.cite { white-space: normal; } }
+    .cites { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; }
+
+    .lchip { display: inline-block; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 10px; border: 1px solid var(--c); color: #e0e0e0; background: color-mix(in srgb, var(--c) 22%, #0a0a0a); white-space: nowrap; }
+    .badge { display: inline-block; font-size: 0.66rem; padding: 0.14rem 0.55rem; border-radius: 10px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; border: 1px solid #333; color: #999; }
+    .badge.s-applies { background: #1a1505; color: #f0c040; border-color: #6a5a20; }
+    .badge.s-check { background: #332a14; color: #d1bf7f; border: 1px dashed #8a7a40; }
+    .badge.s-open { background: #161616; color: #ccc; border: 1px dashed #888; }
+    .badge.s-clear { background: #14331a; color: #6fd17f; border-color: #2a5e36; }
+    .badge.s-pending { color: #8a8a8a; border-color: #262626; }
+    .badge.m-required { background: #331414; color: #ff9d94; border-color: #5e2a2a; }
+    .badge.m-conditional { background: #332a14; color: #d1bf7f; border-color: #5e4f2a; }
+    .badge.m-practice { background: #161616; color: #aaa; border-color: #333; }
+    .badge.t-ok { background: #14331a; color: #6fd17f; border-color: #2a5e36; }
+    .badge.t-conditions { background: #332a14; color: #d1bf7f; border-color: #5e4f2a; }
+    .badge.t-stop { background: #331414; color: #ff9d94; border-color: #5e2a2a; }
+
+    /* ---------- sort view layout ---------- */
+    .sortgrid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1.5rem; align-items: start; }
+    .side { position: sticky; top: 1rem; }
+    .mini { display: none; }
+
+    /* ---------- the stack ---------- */
+    .stackviz { position: relative; height: 200px; perspective: 900px; margin: 0.25rem 0 0.75rem; }
+    .pile { position: absolute; left: 50%; top: 62%; width: 150px; height: 104px; margin: -52px 0 0 -75px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-34deg); }
+    .ply { position: absolute; inset: 0; border-radius: 10px; border: 1.5px dashed #2c2c2c; background: transparent; transform: translateZ(calc(var(--i) * 22px)); transition: transform 0.45s ease, background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease; display: flex; align-items: flex-end; padding: 5px 9px; font-size: 0.6rem; letter-spacing: 0.1em; font-weight: 700; color: transparent; }
+    .ply.base { --i: 0; border: 1px solid #fff; background: repeating-linear-gradient(180deg, #ece9df 0 9px, #cfcbc0 9px 10.5px); }
+    .ply[data-status="applies"] { border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 86%, transparent); color: #0a0a0a; transform: translateZ(calc(var(--i) * 22px + 7px)); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+    .ply[data-status="check"] { border: 1.5px solid var(--c); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 70%, transparent) 0 6px, color-mix(in srgb, var(--c) 14%, transparent) 6px 12px); color: #fff; }
+    .ply[data-status="open"] { border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); }
+    .ply[data-status="clear"] { border: 1px solid #2f2f2f; opacity: 0.55; }
+
+    .lrows { list-style: none; }
+    .lrow { display: grid; grid-template-columns: 0.8rem auto 1fr; gap: 0.15rem 0.55rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid #1c1c1c; }
+    .lrow .sw { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--c); }
+    .lrow .nm { font-size: 0.82rem; color: #e0e0e0; font-weight: 600; }
+    .lrow .badge { justify-self: end; }
+    .lrow .tt { grid-column: 2 / -1; font-size: 0.74rem; color: #888; line-height: 1.45; }
+
+    /* ---------- questions ---------- */
+    .pass { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid #1c1c1c; }
+    .pass:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .pass h3 { font-size: 0.9rem; color: #f0c040; font-weight: 600; }
+    .pass .blurb { color: #9a9a9a; font-size: 0.76rem; line-height: 1.5; margin: 0.2rem 0 0.2rem; }
+    fieldset.q { border: none; margin-top: 1rem; min-width: 0; }
+    fieldset.q legend { font-size: 0.88rem; color: #e0e0e0; font-weight: 600; line-height: 1.45; padding: 0; }
+    .q .help { color: #999; font-size: 0.78rem; line-height: 1.55; margin: 0.3rem 0 0.2rem; }
+    .q .opt-tag { color: #929292; font-weight: 400; font-size: 0.74rem; }
+    .opts { display: grid; gap: 0.45rem; margin-top: 0.6rem; }
+    label.opt { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.1rem 0.65rem; align-items: start; background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 0.65rem 0.8rem; cursor: pointer; min-height: 2.75rem; transition: border-color 0.15s ease, background 0.15s ease; }
+    label.opt:hover { border-color: #6a5a20; }
+    label.opt input { width: 1rem; height: 1rem; margin-top: 0.15rem; accent-color: #f0c040; cursor: pointer; }
+    label.opt .lab { font-size: 0.84rem; color: #e0e0e0; line-height: 1.45; }
+    label.opt .oh { grid-column: 2; font-size: 0.75rem; color: #888; line-height: 1.5; }
+    label.opt.on { border-color: #f0c040; background: #1a1505; }
+    .means { margin-top: 0.55rem; font-size: 0.78rem; line-height: 1.55; color: #c9b979; background: #15120a; border-left: 2px solid #f0c040; padding: 0.5rem 0.75rem; border-radius: 0 4px 4px 0; }
+    .done { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; align-items: center; padding: 0.6rem 0; border-top: 1px solid #1c1c1c; margin-top: 0.75rem; }
+    .done .dq { font-size: 0.76rem; color: #9a9a9a; line-height: 1.45; }
+    .done .da { grid-column: 1; font-size: 0.84rem; color: #e0e0e0; line-height: 1.45; }
+    .done .btn { grid-row: 1 / span 2; grid-column: 2; }
+    .examples { margin-bottom: 1.1rem; }
+    .examples p { color: #888; font-size: 0.76rem; margin-bottom: 0.5rem; }
+
+    /* ---------- verdict cards ---------- */
+    .vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    .vcard { background: #0d0d0d; border: 1px solid #222; border-left: 3px solid var(--c); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+    .vcard[data-status="pending"] { border-left-color: #2a2a2a; }
+    .vcard[data-status="clear"] { border-left-color: #2f4a35; }
+    .vhead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .vhead .nm { font-size: 0.9rem; font-weight: 600; color: #e0e0e0; }
+    .vcard .long { color: #929292; font-size: 0.7rem; margin-top: 0.15rem; line-height: 1.4; }
+    .vcard .tt { color: #f0c040; font-size: 0.84rem; font-weight: 600; margin-top: 0.6rem; line-height: 1.4; }
+    .vcard .sm { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.3rem; overflow-wrap: anywhere; }
+    .vcard ul.why { list-style: none; margin-top: 0.6rem; border-top: 1px solid #1c1c1c; padding-top: 0.5rem; }
+    .vcard ul.why li { color: #888; font-size: 0.75rem; line-height: 1.55; margin-top: 0.3rem; }
+    .bannerline { display: inline-block; font-size: 0.82rem; font-weight: 700; color: #e0e0e0; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 0.3rem 0.6rem; margin-top: 0.6rem; overflow-wrap: anywhere; }
+    .catlist { list-style: none; margin-top: 0.5rem; }
+    .catlist li { font-size: 0.75rem; color: #999; line-height: 1.55; margin-top: 0.25rem; }
+    .catlist b { color: #e0e0e0; font-weight: 600; }
+
+    /* ---------- mark it ---------- */
+    .markgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    .sheet { background: #f4f2ea; color: #111; border-radius: 3px; padding: 0.9rem 0.9rem 0.8rem; min-height: 380px; display: flex; flex-direction: column; gap: 0.55rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); font-size: 0.6rem; line-height: 1.45; }
+    .sheet .sb { text-align: center; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+    .sheet .bars { flex: 1 1 auto; min-height: 70px; background: repeating-linear-gradient(180deg, #d7d3c7 0 5px, transparent 5px 14px); border-radius: 2px; opacity: 0.8; }
+    .sheet .blk { align-self: flex-end; width: 78%; border: 1px solid #555; padding: 0.35rem 0.45rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .sheet .txt { white-space: pre-wrap; overflow-wrap: anywhere; border-top: 1px solid #bbb; padding-top: 0.35rem; }
+    .sheet .none { text-align: center; color: #5c5c5c; font-size: 0.66rem; margin-top: 0.4rem; }
+    .mk { border-top: 1px solid #1c1c1c; padding: 0.85rem 0; min-width: 0; }
+    .mk:first-child { border-top: none; padding-top: 0; }
+    .mk .mh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.55rem; align-items: center; }
+    .mk .nm { font-size: 0.86rem; color: #e0e0e0; font-weight: 600; }
+    .mk .meta { color: #888; font-size: 0.76rem; line-height: 1.55; margin-top: 0.3rem; }
+    .mk pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 0.78rem; line-height: 1.55; color: #ddd; background: #141414; border: 1px solid #262626; border-radius: 4px; padding: 0.6rem 0.75rem; margin-top: 0.5rem; }
+    .blanks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.75rem 1rem; margin-bottom: 1.1rem; }
+    .blanks:empty { display: none; }
+
+    /* ---------- handle it, share it ---------- */
+    .dim { border-top: 1px solid #1c1c1c; padding: 0.9rem 0; }
+    .dim:first-of-type { border-top: none; padding-top: 0; }
+    .dim h3 { font-size: 0.88rem; color: #f0c040; font-weight: 600; margin-bottom: 0.45rem; }
+    .rule { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.7rem; align-items: start; margin-top: 0.5rem; }
+    .rule .rt { color: #bbb; font-size: 0.8rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .rule.gov .rt { color: #e0e0e0; }
+    .rule .gv { color: #f0c040; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 0.4rem; }
+    .who { border-top: 1px solid #1c1c1c; padding: 0.9rem 0; }
+    .who:first-of-type { border-top: none; padding-top: 0; }
+    .who .wh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: center; }
+    .who .wt { font-size: 0.88rem; color: #e0e0e0; font-weight: 600; }
+    .who .wp { color: #9a9a9a; font-size: 0.75rem; line-height: 1.5; margin-top: 0.2rem; }
+    ol.steps, ol.whys { margin-left: 1.3rem; }
+    ol.steps li, ol.whys li { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.55rem; padding-left: 0.2rem; overflow-wrap: anywhere; }
+    ol.whys .wq { color: #9a9a9a; font-size: 0.75rem; }
+    ol.whys .wa { color: #e0e0e0; font-weight: 600; }
+    .saverow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem 1rem; margin-bottom: 0.9rem; }
+
+    /* ---------- tables ---------- */
+    .tbl-wrap { overflow-x: auto; }
+    table.ref { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.ref th { text-align: left; color: #929292; font-weight: 500; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.6rem; border-bottom: 1px solid #222; white-space: nowrap; }
+    table.ref td { padding: 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; line-height: 1.55; color: #bbb; overflow-wrap: anywhere; }
+    table.ref tr:last-child td { border-bottom: none; }
+    table.ref td.k { color: #e0e0e0; font-weight: 600; }
+    table.ref td.one { white-space: nowrap; }
+    table.ref .cl { display: none; }
+    dl.gloss { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 0.7rem 1.25rem; }
+    dl.gloss dt { color: #f0c040; font-size: 0.8rem; line-height: 1.5; }
+    dl.gloss dd { color: #bbb; font-size: 0.8rem; line-height: 1.6; }
+    .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    ul.src { list-style: none; columns: 2; column-gap: 2rem; }
+    ul.src li { font-size: 0.76rem; color: #888; line-height: 1.5; margin-bottom: 0.5rem; break-inside: avoid; overflow-wrap: anywhere; }
+
+    .disclaimer { color: #929292; font-size: 0.72rem; line-height: 1.6; border-top: 1px solid #222; padding-top: 1rem; margin-top: 0.5rem; }
+    .disclaimer b { color: #999; }
+    .disclaimer p + p { margin-top: 0.6rem; }
+    #record { display: none; }
+
+    @media (max-width: 860px) {
+      .sortgrid { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .mini { display: flex; gap: 0.35rem; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #0a0a0a; padding: 0.5rem 0; margin: -0.5rem 0 0.75rem; border-bottom: 1px solid #1c1c1c; }
+      .mini .lchip[data-status="pending"], .mini .lchip[data-status="clear"] { background: none; border-color: #2a2a2a; color: #929292; }
+      .mini .lchip[data-status="check"], .mini .lchip[data-status="open"] { border-style: dashed; }
+      .markgrid { grid-template-columns: 1fr; }
+      .sheet { max-width: 340px; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 1rem 3rem; }
+      .card { padding: 1rem; }
+      .vgrid, .four, .saverow { grid-template-columns: 1fr; }
+      dl.gloss { grid-template-columns: 1fr; gap: 0.15rem 0; }
+      dl.gloss dd { margin-bottom: 0.7rem; }
+      ul.src { columns: 1; }
+      .tab { flex: 1 1 auto; min-height: 2.75rem; }
+      .btn { min-height: 2.75rem; padding: 0.5rem 0.9rem; }
+      label.opt { padding: 0.8rem; }
+      table.ref thead { display: none; }
+      table.ref, table.ref tbody, table.ref tr, table.ref td { display: block; width: 100%; }
+      table.ref tr { padding: 0.7rem 0; border-bottom: 1px solid #1a1a1a; }
+      table.ref td { padding: 0.15rem 0; border-bottom: none; }
+      table.ref td.k { color: #f0c040; margin-bottom: 0.25rem; }
+      table.ref .cl { display: block; color: #929292; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ply, .btn, label.opt { transition: none; }
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; font-size: 10pt; }
+      .wrap > *:not(#record) { display: none !important; }
+      #record { display: block; color: #000; }
+      #record h1 { color: #000; font-size: 15pt; margin-bottom: 4pt; }
+      #record h2 { font-size: 10.5pt; margin: 14pt 0 5pt; border-bottom: 1px solid #999; padding-bottom: 2pt; text-transform: uppercase; letter-spacing: 0.06em; }
+      #record p, #record li { font-size: 9pt; line-height: 1.5; margin-top: 3pt; }
+      #record ul, #record ol { margin-left: 14pt; }
+      #record pre { white-space: pre-wrap; font-family: inherit; font-size: 8.5pt; border: 1px solid #999; padding: 5pt; margin-top: 4pt; break-inside: avoid; }
+      #record .small { font-size: 8pt; color: #333; }
+      #record a { color: #000; }
+    }
+    /* The short view: on by default. It keeps the answers and drops the legal detail. */
+    .viewbar { display: flex; justify-content: flex-end; margin: -0.5rem 0 1rem; }
+    .simple #view-sort a.cite, .simple #view-read a.cite, .simple #view-sort .cites,
+    .simple #view-sort .help, .simple #view-sort .means, .simple #view-sort .lead, .simple #view-read .lead,
+    .simple .vcard .long, .simple .vcard ul.why, .simple .vcard ul.catlist, .simple .mk .meta, .simple #why-card, .simple .gv,
+    .simple #handling .rule:not(.gov), .simple #read-handling .rule:not(.gov),
+    .simple .who .wh + .wp, .simple .who .rule ~ .rule,
+    .simple #blanks, .simple #marks pre, .simple .mk .card-actions, .simple .dim[data-dim="penalties"], .simple .dim[data-dim="records"] { display: none; }
+    .short-only { display: none; }
+    .simple .short-only { display: block; color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="tools.html" class="back-link">&larr; tools</a>
+    <h1>Control Stack</h1>
+    <p class="subtitle"><b>See every control on a piece of information at once.</b> Answer a few plain questions about a drawing, a dataset, a proposal or a piece of code. The tool shows which of four controls sit on it, how to mark it, how to handle it and who may see it. Everything runs in this browser tab. Nothing is uploaded.</p>
+
+    <div class="warn" id="placeholder" hidden><b>Draft content.</b> The rules on this page are still being checked against their sources. Do not rely on anything you read here yet.</div>
+
+    <div class="tabs" role="tablist" aria-label="Views" id="tabs">
+      <button type="button" class="tab" role="tab" id="tab-sort" aria-controls="view-sort" aria-selected="true">Sort it</button>
+      <button type="button" class="tab" role="tab" id="tab-read" aria-controls="view-read" aria-selected="false" tabindex="-1">Read a marking</button>
+      <button type="button" class="tab" role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" tabindex="-1">Side by side</button>
+      <button type="button" class="tab" role="tab" id="tab-register" aria-controls="view-register" aria-selected="false" tabindex="-1">Register<span class="n" id="reg-count"></span></button>
+    </div>
+    <div class="viewbar"><button type="button" class="btn quiet" id="detail-toggle">Show full detail</button></div>
+
+    <!-- ============================== Sort it ============================== -->
+    <section role="tabpanel" id="view-sort" aria-labelledby="tab-sort">
+      <div class="mini" id="mini" aria-hidden="true"></div>
+      <div class="sortgrid">
+        <div class="card">
+          <div class="card-head">
+            <h2>The questions</h2>
+            <div class="card-actions"><button type="button" class="btn quiet" id="restart">Start over</button></div>
+          </div>
+          <div class="examples" id="examples" hidden>
+            <p>New here? Load a worked example and change the answers to see the stack move.</p>
+            <div class="chips" id="example-chips"></div>
+          </div>
+          <div id="flow"><div class="empty">Loading the rules&hellip;</div></div>
+        </div>
+        <aside class="card side" aria-label="The stack so far">
+          <h2>The stack</h2>
+          <div class="stackviz" aria-hidden="true">
+            <div class="pile">
+              <div class="ply base"></div>
+              <div class="ply l-proprietary" style="--i:1" data-layer="proprietary">PROP</div>
+              <div class="ply l-cui" style="--i:2" data-layer="cui">CUI</div>
+              <div class="ply l-ear" style="--i:3" data-layer="ear">EAR</div>
+              <div class="ply l-itar" style="--i:4" data-layer="itar">ITAR</div>
+            </div>
+          </div>
+          <ul class="lrows" id="lrows"></ul>
+          <p class="vh" id="live" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+
+      <div class="warn" id="stopbox" hidden></div>
+
+      <div class="card" id="verdicts-card">
+        <h2>What sits on it</h2>
+        <div class="vgrid" id="verdicts"></div>
+      </div>
+
+      <div class="note" id="more-hint" hidden><b>Keep going.</b> Once every question has an answer, the markings, the handling rules and the sharing rules for the whole stack appear here.</div>
+
+      <div id="detail" hidden>
+        <div class="card" id="mark-card">
+          <div class="card-head">
+            <h2>Mark it</h2>
+            <div class="card-actions"><span class="said" id="copied" role="status"></span><button type="button" class="btn" id="copy-all">Copy all markings</button></div>
+          </div>
+          <p class="lead">Each marking below says whether a rule requires it or whether it is simply common practice. Fill in the blanks and the wording updates.</p>
+          <p class="short-only">The short view shows the page with blanks. Choose Show full detail to fill them in or copy one marking at a time.</p>
+          <div class="blanks" id="blanks"></div>
+          <div class="markgrid">
+            <div class="sheet" id="sheet" aria-hidden="true"></div>
+            <div id="marks"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Handle it</h2>
+          <p class="lead">These rules add up. Follow all of them at once, and where two differ, the stricter one wins. The first rule under each heading is the one that governs.</p>
+          <div id="handling"></div>
+        </div>
+
+        <div class="card">
+          <h2>Share it</h2>
+          <p class="lead">Pick the person or place you have in mind. The light shows the strictest answer across the stack, and the lines under it say why.</p>
+          <div id="sharing"></div>
+        </div>
+
+        <div class="card" id="steps-card">
+          <h2>Next steps</h2>
+          <ol class="steps" id="steps"></ol>
+        </div>
+
+        <div class="card" id="why-card">
+          <h2>Why</h2>
+          <p class="lead">Every answer you gave, what it means, and the source behind it.</p>
+          <ol class="whys" id="whys"></ol>
+        </div>
+
+        <div class="card">
+          <h2>Keep a record</h2>
+          <p class="lead">Save this sort to the register in this browser, or print it. Use a document number or a neutral title as the reference. Never type the controlled detail itself.</p>
+          <div class="saverow">
+            <div><label class="fl" for="save-ref">Reference</label><input type="text" id="save-ref" maxlength="80" placeholder="DWG-1042 rev C" autocomplete="off"></div>
+            <div><label class="fl" for="save-note">Note, if you want one</label><input type="text" id="save-note" maxlength="160" placeholder="Checked with the export office" autocomplete="off"></div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn solid" id="save">Save to the register</button>
+            <button type="button" class="btn" id="print">Print the record</button>
+            <span class="said" id="saved" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Read a marking ============================== -->
+    <section role="tabpanel" id="view-read" aria-labelledby="tab-read" hidden>
+      <div class="card">
+        <h2>Read a marking</h2>
+        <p class="lead">Paste the marking lines from a document: the banner at the top, the footer, and any warning or legend. The tool reads them back in plain language. Paste the markings only, never the controlled content itself.</p>
+        <label class="fl" for="paste">Marking lines</label>
+        <textarea id="paste" rows="6" spellcheck="false" placeholder="CUI//SP-CTI//FEDCON"></textarea>
+        <p class="hint">A marking tells you what someone decided earlier. It can be missing, out of date or wrong, so treat this as a starting point.</p>
+        <div id="hits" style="margin-top:1rem"></div>
+      </div>
+      <div id="read-out" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>What those markings imply</h2>
+            <div class="card-actions"><button type="button" class="btn" id="carry">Carry these answers into Sort it</button></div>
+          </div>
+          <div class="vgrid" id="read-verdicts"></div>
+        </div>
+        <div class="card" id="read-handling-card"><h2>Handle it</h2><div id="read-handling"></div></div>
+        <div class="card" id="read-sharing-card"><h2>Share it</h2><div id="read-sharing"></div></div>
+      </div>
+    </section>
+
+    <!-- ============================== Side by side ============================== -->
+    <section role="tabpanel" id="view-compare" aria-labelledby="tab-compare" hidden>
+      <div class="card">
+        <h2>The four controls</h2>
+        <div class="four" id="four"></div>
+      </div>
+      <div class="card">
+        <h2>Side by side</h2>
+        <div class="tbl-wrap"><table class="ref" id="matrix"></table></div>
+      </div>
+      <div class="card">
+        <h2>CUI categories this tool knows</h2>
+        <p class="lead" id="banner-note"></p>
+        <div class="tbl-wrap"><table class="ref" id="cats"></table></div>
+        <h2 style="margin-top:1.5rem">Limited dissemination controls</h2>
+        <div class="tbl-wrap"><table class="ref" id="dissem"></table></div>
+      </div>
+      <div class="card">
+        <h2>Plain-language glossary</h2>
+        <dl class="gloss" id="gloss"></dl>
+      </div>
+      <div class="card">
+        <h2>Sources <span id="src-count" style="color:#8a8a8a;text-transform:none;letter-spacing:0"></span></h2>
+        <p class="lead" id="src-lead"></p>
+        <ul class="src" id="sources"></ul>
+      </div>
+    </section>
+
+    <!-- ============================== Register ============================== -->
+    <section role="tabpanel" id="view-register" aria-labelledby="tab-register" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Register</h2>
+          <div class="card-actions">
+            <button type="button" class="btn" id="csv">Download CSV</button>
+            <button type="button" class="btn quiet danger" id="clear">Clear the register</button>
+          </div>
+        </div>
+        <p class="lead">Everything you save stays in this browser on this device. Nothing is sent anywhere, and clearing your browser data clears the register too.</p>
+        <div id="register"></div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <p><b>A first-pass sorting aid, offered for study.</b> This page does not make a commodity jurisdiction or classification determination, it does not designate anything as Controlled Unclassified Information, and it is not legal advice. Your export compliance office, your contracting officer and your counsel make the real calls. <span id="asof"></span></p>
+      <p>Related tools: <a href="export-screener.html">Export License Screener</a> for a first read on hardware, <a href="doc-scanner.html">Document Marking Scanner</a> to find markings across a folder, and the <a href="export-control/">Export Control Library</a> to study the rules. The rules on this page live in <code>control-stack.json</code>.</p>
+    </div>
+
+    <div id="record"></div>
+  </div>
+
+  <script src="control-stack.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DRAFT_KEY = "control-stack-draft-v1";
+      var REG_KEY = "control-stack-register-v1";
+      var VIEW_KEY = "control-stack-view-v1";
+      var simple = true;                                         // the short view, unless this viewer chose full detail
+      try { simple = localStorage.getItem(VIEW_KEY) !== "full"; } catch (e) {}
+      var LAYERS = ["itar", "ear", "cui", "proprietary"];
+      var STATUS_WORD = { applies: "Applies", check: "Check", open: "Open", clear: "Clear", pending: "Waiting" };
+      var MARK_WORD = { required: "Required", conditional: "Required in some cases", practice: "Common practice" };
+      var LIGHT_WORD = { ok: "Go", conditions: "Conditions", stop: "Stop" };
+      var LIGHT_SIGN = { ok: "●", conditions: "▲", stop: "■" };
+      var SLOT_WORD = { banner: "Banner", block: "Designation block", notice: "Notice", legend: "Legend", footer: "Footer" };
+      var TABS = ["sort", "read", "compare", "register"];
+
+      var data = null, engine = null, answers = {}, result = null, openId = null;
+      var blanksKey = null, register = [], lastDecode = null;
+
+      function $(id) { return document.getElementById(id); }
+      function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+      // Only https links from the data file are ever rendered.
+      function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : "#"; }
+      function today() {
+        var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+      function fmtDate(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+        var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        return m ? Number(m[3]) + " " + names[Number(m[2]) - 1] + " " + m[1] : String(iso || "");
+      }
+
+      // Build a DOM node. Text always goes in as text, never as markup.
+      function el(tag, attrs, kids) {
+        var node = document.createElement(tag), k, v;
+        for (k in attrs || {}) {
+          if (!own(attrs, k)) continue;
+          v = attrs[k];
+          if (v == null || v === false) continue;
+          if (k === "class") node.className = v;
+          else if (k === "text") node.textContent = v;
+          else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), v);
+          else node.setAttribute(k, v === true ? "" : v);
+        }
+        [].concat(kids == null ? [] : kids).forEach(function (kid) {
+          if (kid != null) node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+        });
+        return node;
+      }
+      function clear(node) { node.textContent = ""; return node; }
+      function layerOf(id) { return data.layers.filter(function (l) { return l.id === id; })[0] || { id: id, name: id }; }
+      function lchip(id) { return el("span", { class: "lchip l-" + id, text: layerOf(id).name }); }
+      function badge(kind, value, word) { return el("span", { class: "badge " + kind + "-" + value, text: word }); }
+
+      // A source link, or nothing when the id is unknown.
+      function cite(id) {
+        var c = id && own(data.citations, id) ? data.citations[id] : null;
+        if (!c) return null;
+        return el("a", { class: "cite", href: safeUrl(c.url), target: "_blank", rel: "noopener noreferrer", title: c.title || c.label, text: c.label });
+      }
+      function cites(ids) {
+        var links = [].concat(ids || []).map(cite).filter(Boolean);
+        return links.length ? el("span", { class: "cites" }, links) : null;
+      }
+
+      function say(id, msg) {
+        var node = $(id);
+        node.textContent = msg;
+        clearTimeout(node.t);
+        node.t = setTimeout(function () { node.textContent = ""; }, 2500);
+      }
+      function copyText(text, where) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          say(where, ok ? "Copied." : "Copying is blocked in this browser.");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { say(where, "Copied."); }, fallback);
+        } else { fallback(); }
+      }
+
+      /* ---------- storage ---------- */
+
+      function applyView() {
+        document.body.classList.toggle("simple", simple);
+        $("detail-toggle").textContent = simple ? "Show full detail" : "Show the short version";
+      }
+      function loadDraft() {
+        try { var raw = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}; }
+        catch (e) { return {}; }
+      }
+      function saveDraft() { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(answers)); } catch (e) {} }
+      function loadRegister() {
+        try { var raw = JSON.parse(localStorage.getItem(REG_KEY)); return Array.isArray(raw) ? raw.filter(function (r) { return r && typeof r === "object"; }) : []; }
+        catch (e) { return []; }
+      }
+      function saveRegister() { try { localStorage.setItem(REG_KEY, JSON.stringify(register)); } catch (e) {} }
+
+      /* ---------- the question flow ---------- */
+
+      function setAnswer(q, value) {
+        if (value == null || (Array.isArray(value) && !value.length) || value === "") delete answers[q.id];
+        else answers[q.id] = value;
+        openId = q.id;
+        update();
+      }
+
+      function optionCard(q, o, checked) {
+        var id = "q-" + q.id + "-" + o.id, multi = q.type === "multi";
+        var input = el("input", { type: multi ? "checkbox" : "radio", name: "q-" + q.id, id: id, value: o.id, checked: checked });
+        input.addEventListener("change", function () {
+          if (!multi) return setAnswer(q, o.id);
+          var list = [].concat(answers[q.id] || []).filter(function (x) { return x !== o.id; });
+          if (input.checked) list.push(o.id);
+          setAnswer(q, list);
+        });
+        return el("label", { class: "opt" + (checked ? " on" : ""), "for": id }, [
+          input, el("span", { class: "lab", text: o.label }), o.hint ? el("span", { class: "oh", text: o.hint }) : null
+        ]);
+      }
+
+      function questionNode(q, expanded) {
+        var value = answers[q.id], picked = [].concat(value == null ? [] : value);
+        if (q.type === "text") {
+          var input = el("input", { type: "text", id: "q-" + q.id, maxlength: q.maxLength || 200, placeholder: q.placeholder || "", value: value || "", autocomplete: "off" });
+          input.addEventListener("input", function () { textAnswer(q, input.value); });
+          return el("fieldset", { class: "q" }, [el("legend", { text: q.text }), q.help ? el("p", { class: "help", text: q.help }) : null, input]);
+        }
+        if (q.type === "single" && value != null && !expanded) {
+          var chosen = q.options.filter(function (o) { return o.id === value; })[0];
+          return el("div", { class: "done" }, [
+            el("span", { class: "dq", text: q.text }),
+            el("span", { class: "da", text: chosen ? chosen.label : "" }),
+            el("button", { type: "button", class: "btn quiet", id: "chg-" + q.id, "aria-label": "Change the answer to: " + q.text, text: "Change",
+              onclick: function () { openId = q.id; renderFlow(); var first = document.querySelector('input[name="q-' + q.id + '"]:checked'); if (first) first.focus(); } })
+          ]);
+        }
+        var legend = el("legend", {}, [q.text, q.optional ? el("span", { class: "opt-tag", text: "  (optional)" }) : null]);
+        var notes = q.type === "single" ? q.options.filter(function (o) { return o.id === value && o.note; }).map(function (o) {
+          return el("p", { class: "means" }, [o.note, o.cite ? " " : null, cite(o.cite)]);
+        }) : [];
+        return el("fieldset", { class: "q" }, [
+          legend,
+          q.help ? el("p", { class: "help", text: q.help }) : null,
+          q.type === "multi" ? el("p", { class: "help", text: "Tick every one that fits." }) : null,
+          cites(q.cite),
+          el("div", { class: "opts" }, q.options.map(function (o) { return optionCard(q, o, picked.indexOf(o.id) !== -1); }))
+        ].concat(notes));
+      }
+
+      function renderFlow() {
+        var box = $("flow"), activeId = document.activeElement ? document.activeElement.id : "";
+        var shown = engine.visibleQuestions(answers), nextId = result.nextQuestionId;
+        var lastPass = null, group = null, going = true;
+        clear(box);
+        shown.forEach(function (q) {
+          if (!going) return;
+          if (q.type === "text" && q.optional === true) return;      // asked under "Mark it", where it matters
+          if (simple && q.optional === true) return;                 // the short view skips optional questions
+          if (q.pass !== lastPass) {
+            lastPass = q.pass;
+            var pass = data.passes.filter(function (p) { return p.id === q.pass; })[0] || {};
+            group = el("div", { class: "pass" }, [el("h3", { text: pass.title || "" }), pass.blurb ? el("p", { class: "blurb", text: pass.blurb }) : null]);
+            box.appendChild(group);
+          }
+          group.appendChild(questionNode(q, q.id === nextId || q.id === openId));
+          if (q.id === nextId) going = false;
+        });
+        if (result.complete && !result.stop) {
+          box.appendChild(el("p", { class: "hint", text: "That is every question. The results are below, and you can change any answer above." }));
+        }
+        var back = activeId ? $(activeId) : null;
+        if (back) back.focus({ preventScroll: true });
+      }
+
+      /* ---------- the stack ---------- */
+
+      function renderStack() {
+        var plies = document.querySelectorAll(".ply[data-layer]"), i, rows = clear($("lrows")), mini = clear($("mini")), spoken = [];
+        var byId = {};
+        result.layers.forEach(function (l) { byId[l.id] = l; });
+        for (i = 0; i < plies.length; i++) plies[i].setAttribute("data-status", byId[plies[i].getAttribute("data-layer")].status);
+        result.layers.forEach(function (l) {
+          var word = STATUS_WORD[l.status];
+          rows.appendChild(el("li", { class: "lrow l-" + l.id }, [
+            el("span", { class: "sw" }), el("span", { class: "nm", text: l.name }), badge("s", l.status, word),
+            el("span", { class: "tt", text: l.status === "pending" ? "Waiting for your answers." : l.title })
+          ]));
+          mini.appendChild(el("span", { class: "lchip l-" + l.id, "data-status": l.status, text: l.name + " " + word.toLowerCase() }));
+          if (l.status !== "pending") spoken.push(l.name + ": " + word + (l.title ? ", " + l.title : "") + ".");
+        });
+        var text = result.stop ? "Stopped. " + result.stop.title : spoken.join(" ");
+        if ($("live").textContent !== text) $("live").textContent = text;
+      }
+
+      /* ---------- shared result renderers ---------- */
+
+      function renderVerdicts(box, res) {
+        clear(box);
+        res.layers.forEach(function (l) {
+          var meta = layerOf(l.id), kids = [
+            el("div", { class: "vhead" }, [el("span", { class: "nm", text: l.name }), badge("s", l.status, STATUS_WORD[l.status])]),
+            el("p", { class: "long", text: (meta.long || "") + (meta.agency ? ". " + meta.agency + "." : "") })
+          ];
+          if (l.status === "pending") kids.push(el("p", { class: "sm", text: "Waiting for your answers." }));
+          else {
+            kids.push(el("p", { class: "tt", text: l.title }));
+            kids.push(el("p", { class: "sm", text: l.summary }));
+            if (l.id === "cui" && res.cui) {
+              kids.push(el("span", { class: "bannerline", text: res.cui.banner }));
+              kids.push(el("ul", { class: "catlist" }, res.cui.categories.map(function (c) {
+                return el("li", {}, [el("b", { text: c.id }), " " + c.name + ", CUI " + (c.specified ? "Specified" : "Basic") + (c.auto ? ", added from your export answer" : "") + ". ",
+                  /^https:/.test(c.url || "") ? el("a", { class: "cite", href: c.url, target: "_blank", rel: "noopener noreferrer", text: "Registry entry" }) : null]);
+              }).concat(res.cui.dissemination.map(function (d) {
+                return el("li", {}, [el("b", { text: d.id }), " " + d.meaning]);
+              }))));
+            }
+            if (l.basis.length) kids.push(el("ul", { class: "why" }, l.basis.map(function (b) { return el("li", {}, [b.text, b.cite ? " " : null, cite(b.cite)]); })));
+          }
+          box.appendChild(el("div", { class: "vcard l-" + l.id, "data-status": l.status }, kids));
+        });
+      }
+
+      function renderHandling(box, res) {
+        clear(box);
+        if (!res.handling.length) { box.appendChild(el("p", { class: "empty", text: "No special handling rule follows from these answers. Ordinary care still applies." })); return; }
+        res.handling.forEach(function (d) {
+          box.appendChild(el("div", { class: "dim", "data-dim": d.id }, [el("h3", { text: d.title })].concat(d.rules.map(function (r) {
+            return el("div", { class: "rule" + (r.governs ? " gov" : "") }, [
+              lchip(r.layer),
+              el("p", { class: "rt" }, [r.governs && d.rules.length > 1 ? el("span", { class: "gv", text: "Governs" }) : null, r.text, r.cite ? " " : null, cite(r.cite)])
+            ]);
+          }))));
+        });
+      }
+
+      function renderSharing(box, res) {
+        clear(box);
+        res.sharing.forEach(function (s) {
+          box.appendChild(el("div", { class: "who" }, [
+            el("div", { class: "wh" }, [badge("t", s.light, LIGHT_SIGN[s.light] + " " + LIGHT_WORD[s.light]), el("span", { class: "wt", text: s.title })]),
+            s.plain ? el("p", { class: "wp", text: s.plain }) : null
+          ].concat(s.items.length ? s.items.map(function (it) {
+            return el("div", { class: "rule" }, [lchip(it.layer), el("p", { class: "rt" }, [it.text, it.cite ? " " : null, cite(it.cite)])]);
+          }) : [el("p", { class: "wp", text: "Nothing in this stack restricts it." })])));
+        });
+      }
+
+      /* ---------- mark it ---------- */
+
+      function textAnswer(q, value) {
+        if (value.trim() === "") delete answers[q.id]; else answers[q.id] = value;
+        evaluate();
+        saveDraft();
+        renderMarks();
+        renderHandling($("handling"), result);
+        renderSteps();
+      }
+
+      function renderBlanks() {
+        var qs = engine.visibleQuestions(answers).filter(function (q) { return q.type === "text" && q.optional === true; });
+        var key = qs.map(function (q) { return q.id; }).join(",");
+        if (key === blanksKey) return;
+        blanksKey = key;
+        var box = clear($("blanks"));
+        qs.forEach(function (q) {
+          var input = el("input", { type: "text", id: "blank-" + q.id, maxlength: q.maxLength || 200, placeholder: q.placeholder || "", value: answers[q.id] || "", autocomplete: "off", title: q.help || "" });
+          input.addEventListener("input", function () { textAnswer(q, input.value); });
+          box.appendChild(el("div", {}, [el("label", { class: "fl", "for": "blank-" + q.id, text: q.text }), input]));
+        });
+      }
+
+      function renderMarks() {
+        var box = clear($("marks")), sheet = clear($("sheet")), ms = result.markings;
+        var bySlot = function (slot) { return ms.filter(function (m) { return m.slot === slot; }); };
+        bySlot("banner").forEach(function (m) { sheet.appendChild(el("div", { class: "sb", text: m.text })); });
+        sheet.appendChild(el("div", { class: "bars" }));
+        bySlot("block").forEach(function (m) { sheet.appendChild(el("div", { class: "blk", text: m.text })); });
+        bySlot("notice").concat(bySlot("legend")).forEach(function (m) { sheet.appendChild(el("div", { class: "txt", text: m.text })); });
+        bySlot("footer").forEach(function (m) { sheet.appendChild(el("div", { class: "sb", text: m.text })); });
+        if (!ms.length) {
+          sheet.appendChild(el("div", { class: "none", text: "A clean page. Nothing to stamp." }));
+          box.appendChild(el("p", { class: "empty", text: "No marking follows from these answers. That is a result too." }));
+        }
+        ms.forEach(function (m) {
+          box.appendChild(el("div", { class: "mk" }, [
+            el("div", { class: "mh" }, [el("span", { class: "nm", text: m.name }), badge("m", m.status, MARK_WORD[m.status]), lchip(m.layer)]),
+            el("p", { class: "meta" }, [(SLOT_WORD[m.slot] || "") + ". " + (m.placement || "") + " " + (m.why || "") + " ", cite(m.cite)]),
+            el("pre", { text: m.text }),
+            el("div", { class: "card-actions", style: "margin-top:0.5rem" }, [
+              el("button", { type: "button", class: "btn quiet", text: "Copy this one", onclick: function () { copyText(m.text, "copied"); } })])
+          ]));
+        });
+        $("copy-all").hidden = !ms.length;
+      }
+
+      function renderSteps() {
+        var box = clear($("steps"));
+        $("steps-card").hidden = !result.actions.length;
+        result.actions.forEach(function (a) { box.appendChild(el("li", {}, [a.text, a.cite ? " " : null, cite(a.cite)])); });
+      }
+
+      function renderWhys() {
+        var box = clear($("whys"));
+        result.reasoning.forEach(function (r) {
+          box.appendChild(el("li", {}, [el("span", { class: "wq", text: r.question + " " }), el("span", { class: "wa", text: r.answer + ". " }), r.note || "", r.cite ? " " : null, cite(r.cite)]));
+        });
+      }
+
+      /* ---------- the sort view as a whole ---------- */
+
+      function evaluate() { result = engine.evaluate(answers, { today: today() }); }
+
+      function renderResults() {
+        var stop = result.stop, box = $("stopbox");
+        box.hidden = !stop;
+        if (stop) {
+          clear(box);
+          box.appendChild(el("p", {}, [el("b", { text: stop.title + " " }), stop.summary]));
+          stop.basis.forEach(function (b) { box.appendChild(el("p", { style: "margin-top:0.5rem" }, [b.text, b.cite ? " " : null, cite(b.cite)])); });
+          result.actions.forEach(function (a) { box.appendChild(el("p", { style: "margin-top:0.5rem" }, [a.text, a.cite ? " " : null, cite(a.cite)])); });
+        }
+        $("verdicts-card").hidden = !!stop;
+        if (!stop) renderVerdicts($("verdicts"), result);
+        var done = result.complete && !stop;
+        $("more-hint").hidden = done || !!stop;
+        $("detail").hidden = !done;
+        if (!done) { blanksKey = null; return; }
+        renderBlanks();
+        renderMarks();
+        renderHandling($("handling"), result);
+        renderSharing($("sharing"), result);
+        renderSteps();
+        renderWhys();
+      }
+
+      function update() {
+        evaluate();
+        answers = JSON.parse(JSON.stringify(result.answers));
+        saveDraft();
+        renderFlow();
+        renderStack();
+        renderResults();
+      }
+
+      function renderExamples() {
+        var box = clear($("example-chips"));
+        $("examples").hidden = !data.examples.length;
+        data.examples.forEach(function (ex) {
+          box.appendChild(el("button", { type: "button", class: "chip", title: ex.blurb || "", text: ex.label, onclick: function () {
+            answers = JSON.parse(JSON.stringify(ex.answers)); openId = null; blanksKey = null; update();
+          } }));
+        });
+      }
+
+      /* ---------- read a marking ---------- */
+
+      function renderDecode() {
+        var text = $("paste").value, box = clear($("hits"));
+        if (text.trim() === "") { $("read-out").hidden = true; lastDecode = null; return; }
+        lastDecode = engine.decode(text, { today: today() });
+        var d = lastDecode;
+        if (!d.hits.length) {
+          box.appendChild(el("p", { class: "empty", text: "Nothing here matches a marking this tool knows. Check the spelling against the page, or sort it with the questions." }));
+          $("read-out").hidden = true;
+          return;
+        }
+        d.hits.forEach(function (h) {
+          var kids = [
+            el("div", { class: "mh" }, [el("span", { class: "nm", text: h.label }), lchip(h.layer)]),
+            el("pre", { text: h.match }),
+            el("p", { class: "meta" }, [h.meaning + " ", cite(h.cite)])
+          ];
+          if (h.categories || h.dissemination) {
+            var lines = [];
+            (h.categories || []).forEach(function (id) {
+              var c = data.cui.categories.filter(function (x) { return x.id === id; })[0];
+              if (c) lines.push(el("li", {}, [el("b", { text: id }), " " + c.name + ", CUI " + (c.specified ? "Specified" : "Basic") + ". " + (c.plain || "")]));
+            });
+            (h.dissemination || []).forEach(function (id) {
+              var c = data.cui.dissemination.filter(function (x) { return x.id === id; })[0];
+              if (c) lines.push(el("li", {}, [el("b", { text: id }), " " + c.meaning]));
+            });
+            (h.unknown || []).forEach(function (token) {
+              lines.push(el("li", {}, [el("b", { text: token }), " This part is not one this tool knows. Look it up in the CUI Registry before you rely on it."]));
+            });
+            if (lines.length) kids.push(el("ul", { class: "catlist" }, lines));
+          }
+          box.appendChild(el("div", { class: "mk" }, kids));
+        });
+        $("read-out").hidden = false;
+        renderVerdicts($("read-verdicts"), d.result);
+        $("read-handling-card").hidden = !d.result.handling.length;
+        renderHandling($("read-handling"), d.result);
+        $("read-sharing-card").hidden = !d.result.sharing.some(function (s) { return s.items.length; });
+        renderSharing($("read-sharing"), d.result);
+      }
+
+      /* ---------- side by side ---------- */
+
+      function renderCompare() {
+        var four = clear($("four"));
+        data.layers.forEach(function (l) {
+          four.appendChild(el("div", { class: "vcard l-" + l.id }, [
+            el("div", { class: "vhead" }, [el("span", { class: "nm", text: l.name })]),
+            el("p", { class: "long", text: l.long + ". " + l.authority + "." }),
+            el("p", { class: "sm", text: l.plain }),
+            el("ul", { class: "why" }, [el("li", {}, [l.agency + ". ", cite(l.cite)])])
+          ]));
+        });
+        var matrix = clear($("matrix"));
+        matrix.appendChild(el("thead", {}, el("tr", {}, [el("th", { scope: "col", text: "" })].concat(data.layers.map(function (l) { return el("th", { scope: "col", text: l.name }); })))));
+        matrix.appendChild(el("tbody", {}, data.matrix.rows.map(function (row) {
+          return el("tr", {}, [el("td", { class: "k", text: row.title })].concat(LAYERS.map(function (id) {
+            var cell = row[id] || {};
+            return el("td", {}, [el("span", { class: "cl", text: layerOf(id).name }), cell.text || "", cell.cite ? " " : null, cite(cell.cite)]);
+          })));
+        })));
+        $("banner-note").textContent = data.cui.bannerNote || "";
+        var cats = clear($("cats"));
+        cats.appendChild(el("thead", {}, el("tr", {}, ["Marking", "Category", "Type", "What it covers"].map(function (h) { return el("th", { scope: "col", text: h }); }))));
+        cats.appendChild(el("tbody", {}, data.cui.categories.map(function (c) {
+          return el("tr", {}, [
+            el("td", { class: "k", text: (c.specified ? "SP-" : "") + c.id }),
+            el("td", {}, [/^https:/.test(c.url || "") ? el("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", text: c.name }) : c.name]),
+            el("td", { class: "one", text: c.specified ? "Specified" : "Basic" }),
+            el("td", { text: c.plain || "" })
+          ]);
+        })));
+        var dis = clear($("dissem"));
+        dis.appendChild(el("thead", {}, el("tr", {}, ["Marking", "Name", "What it means"].map(function (h) { return el("th", { scope: "col", text: h }); }))));
+        dis.appendChild(el("tbody", {}, data.cui.dissemination.map(function (c) {
+          return el("tr", {}, [el("td", { class: "k", text: c.id }), el("td", { text: c.label }), el("td", {}, [c.meaning + " ", cite(c.cite)])]);
+        })));
+        var gloss = clear($("gloss"));
+        data.glossary.slice().sort(function (a, b) { return a.term.localeCompare(b.term); }).forEach(function (g) {
+          gloss.appendChild(el("dt", { text: g.term }));
+          gloss.appendChild(el("dd", {}, [g.plain, g.cite ? " " : null, cite(g.cite)]));
+        });
+        var ids = Object.keys(data.citations).sort(function (a, b) { return data.citations[a].label.localeCompare(data.citations[b].label, undefined, { numeric: true }); });
+        $("src-count").textContent = "(" + ids.length + ")";
+        $("src-lead").textContent = "Every rule on this page points to one of these. They were checked on " + fmtDate(data.regsAsOf) + ". Rules change, so follow the link before you rely on one.";
+        var src = clear($("sources"));
+        ids.forEach(function (id) {
+          var c = data.citations[id];
+          src.appendChild(el("li", {}, [el("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener noreferrer", text: c.label }), c.title ? " " + c.title : ""]));
+        });
+      }
+
+      /* ---------- register ---------- */
+
+      function saveEntry() {
+        var ref = $("save-ref").value.trim();
+        if (!ref) { say("saved", "Give it a reference first."); $("save-ref").focus(); return; }
+        register.unshift({
+          id: "r" + Date.now().toString(36), saved: today(), ref: ref.slice(0, 80), note: $("save-note").value.trim().slice(0, 160),
+          answers: JSON.parse(JSON.stringify(result.answers)),
+          layers: result.layers.map(function (l) { return { id: l.id, status: l.status, title: l.title }; }),
+          banner: result.cui ? result.cui.banner : "", summary: engine.summary(result)
+        });
+        saveRegister();
+        $("save-ref").value = ""; $("save-note").value = "";
+        say("saved", "Saved to the register.");
+        renderRegister();
+      }
+
+      function renderRegister() {
+        var box = clear($("register"));
+        $("reg-count").textContent = register.length ? "(" + register.length + ")" : "";
+        $("csv").hidden = $("clear").hidden = !register.length;
+        if (!register.length) {
+          box.appendChild(el("p", { class: "empty", text: "Nothing saved yet. Sort something, give it a reference, and it will wait for you here." }));
+          return;
+        }
+        var table = el("table", { class: "ref" }, [
+          el("thead", {}, el("tr", {}, ["Saved", "Reference", "Stack", "Banner", "Note", ""].map(function (h) { return el("th", { scope: "col", text: h }); }))),
+          el("tbody", {}, register.map(function (r) {
+            var chips = (Array.isArray(r.layers) ? r.layers : []).filter(function (l) { return l && LAYERS.indexOf(l.id) !== -1 && l.status !== "clear" && l.status !== "pending"; }).map(function (l) {
+              return el("span", { style: "display:inline-flex;gap:0.3rem;align-items:center;margin:0 0.4rem 0.3rem 0" }, [lchip(l.id), badge("s", own(STATUS_WORD, l.status) ? l.status : "pending", STATUS_WORD[l.status] || "")]);
+            });
+            return el("tr", {}, [
+              el("td", { text: fmtDate(r.saved) }),
+              el("td", { class: "k", text: String(r.ref || "") }),
+              el("td", {}, chips.length ? chips : "No control found"),
+              el("td", { text: String(r.banner || "") }),
+              el("td", { text: String(r.note || "") }),
+              el("td", {}, el("div", { class: "card-actions" }, [
+                el("button", { type: "button", class: "btn", text: "Open", "aria-label": "Open " + String(r.ref || ""), onclick: function () {
+                  answers = r.answers && typeof r.answers === "object" ? JSON.parse(JSON.stringify(r.answers)) : {}; openId = null; blanksKey = null; update(); showTab("sort", true);
+                } }),
+                el("button", { type: "button", class: "btn quiet danger", text: "Delete", "aria-label": "Delete " + String(r.ref || ""), onclick: function () {
+                  if (!window.confirm("Delete this entry from the register?")) return;
+                  register = register.filter(function (x) { return x !== r; }); saveRegister(); renderRegister();
+                } })
+              ]))
+            ]);
+          }))
+        ]);
+        box.appendChild(el("div", { class: "tbl-wrap" }, table));
+      }
+
+      // Quote a CSV cell. A cell that a spreadsheet would run as a formula gets a leading apostrophe.
+      function csvCell(v) {
+        var s = String(v == null ? "" : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+      function downloadCsv() {
+        var head = ["Saved", "Reference"].concat(data.layers.map(function (l) { return l.name; }), ["Banner", "Summary", "Note"]);
+        var rows = register.map(function (r) {
+          var by = {};
+          (Array.isArray(r.layers) ? r.layers : []).forEach(function (l) { if (l) by[l.id] = (STATUS_WORD[l.status] || "") + (l.title ? ": " + l.title : ""); });
+          return [r.saved, r.ref].concat(LAYERS.map(function (id) { return by[id] || ""; }), [r.banner, r.summary, r.note]);
+        });
+        var csv = "﻿" + [head].concat(rows).map(function (row) { return row.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+        var url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+        var a = el("a", { href: url, download: "control-stack-register-" + today() + ".csv" });
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      }
+
+      /* ---------- the printed record ---------- */
+
+      function buildRecord() {
+        var box = clear($("record"));
+        if (!result) return;
+        var ref = $("save-ref").value.trim(), used = [], seen = {};
+        function note(id) { if (id && own(data.citations, id) && !seen[id]) { seen[id] = true; used.push(id); } return id && own(data.citations, id) ? " [" + data.citations[id].label + "]" : ""; }
+        function h2(t) { box.appendChild(el("h2", { text: t })); }
+        function p(t, cls) { box.appendChild(el("p", { class: cls || "", text: t })); }
+        function list(items, ordered) { box.appendChild(el(ordered ? "ol" : "ul", {}, items.map(function (t) { return el("li", { text: t }); }))); }
+        box.appendChild(el("h1", { text: "Control Stack record" }));
+        p((ref ? "Reference: " + ref + ". " : "") + "Prepared " + fmtDate(today()) + ". Rules checked against their sources on " + fmtDate(data.regsAsOf) + ".");
+        p("A first-pass sorting aid, offered for study. This record does not make a commodity jurisdiction or classification determination, it does not designate anything as Controlled Unclassified Information, and it is not legal advice.", "small");
+        if (result.stop) {
+          h2("Stopped");
+          p(result.stop.title + " " + result.stop.summary);
+          list(result.stop.basis.map(function (b) { return b.text + note(b.cite); }).concat(result.actions.map(function (a) { return a.text + note(a.cite); })));
+        } else {
+          h2("The stack");
+          result.layers.forEach(function (l) {
+            p(l.name + ": " + STATUS_WORD[l.status] + (l.title ? ". " + l.title + "." : "."));
+            if (l.summary) p(l.summary, "small");
+            if (l.id === "cui" && result.cui) p("Banner: " + result.cui.banner, "small");
+            if (l.basis.length) list(l.basis.map(function (b) { return b.text + note(b.cite); }));
+          });
+          if (result.complete) {
+            h2("Markings");
+            if (!result.markings.length) p("No marking follows from these answers.");
+            result.markings.forEach(function (m) {
+              p(m.name + " (" + MARK_WORD[m.status] + "). " + (m.placement || "") + note(m.cite));
+              box.appendChild(el("pre", { text: m.text }));
+            });
+            h2("Handling");
+            if (!result.handling.length) p("No special handling rule follows from these answers.");
+            result.handling.forEach(function (d) {
+              p(d.title);
+              list(d.rules.map(function (r) { return layerOf(r.layer).name + ": " + r.text + note(r.cite); }));
+            });
+            h2("Sharing");
+            result.sharing.forEach(function (s) {
+              p(LIGHT_WORD[s.light] + ": " + s.title);
+              if (s.items.length) list(s.items.map(function (it) { return layerOf(it.layer).name + ": " + it.text + note(it.cite); }));
+            });
+            if (result.actions.length) { h2("Next steps"); list(result.actions.map(function (a) { return a.text + note(a.cite); }), true); }
+          } else {
+            p("The questions were not all answered, so the markings, handling and sharing sections are left out.", "small");
+          }
+        }
+        h2("Answers given");
+        list(result.reasoning.map(function (r) { return r.question + " " + r.answer + ". " + (r.note || "") + note(r.cite); }), true);
+        if (used.length) {
+          h2("Sources");
+          list(used.map(function (id) { var c = data.citations[id]; return c.label + (c.title ? ", " + c.title : "") + ". " + c.url; }));
+        }
+      }
+
+      /* ---------- tabs ---------- */
+
+      function showTab(name, focus) {
+        if (TABS.indexOf(name) === -1) name = "sort";
+        TABS.forEach(function (t) {
+          var on = t === name, tab = $("tab-" + t);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          $("view-" + t).hidden = !on;
+          if (on && focus) tab.focus();
+        });
+        try { history.replaceState(null, "", name === "sort" ? location.pathname + location.search : "#" + name); } catch (e) {}
+      }
+
+      function wire() {
+        TABS.forEach(function (t) { $("tab-" + t).addEventListener("click", function () { showTab(t, false); }); });
+        $("tabs").addEventListener("keydown", function (e) {
+          var i = TABS.indexOf((e.target.id || "").replace("tab-", "")), n = i;
+          if (i === -1) return;
+          if (e.key === "ArrowRight") n = (i + 1) % TABS.length;
+          else if (e.key === "ArrowLeft") n = (i + TABS.length - 1) % TABS.length;
+          else if (e.key === "Home") n = 0;
+          else if (e.key === "End") n = TABS.length - 1;
+          else return;
+          e.preventDefault();
+          showTab(TABS[n], true);
+        });
+        $("restart").addEventListener("click", function () {
+          if (Object.keys(answers).length && !window.confirm("Clear every answer and start again?")) return;
+          answers = {}; openId = null; blanksKey = null; update();
+        });
+        $("copy-all").addEventListener("click", function () { copyText(result.markingBlock, "copied"); });
+        $("save").addEventListener("click", saveEntry);
+        $("print").addEventListener("click", function () { buildRecord(); window.print(); });
+        window.addEventListener("beforeprint", buildRecord);
+        var timer = null;
+        $("paste").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(renderDecode, 150); });
+        $("carry").addEventListener("click", function () {
+          if (!lastDecode) return;
+          answers = JSON.parse(JSON.stringify(lastDecode.answers)); openId = null; blanksKey = null; update(); showTab("sort", true);
+        });
+        $("csv").addEventListener("click", downloadCsv);
+        $("detail-toggle").addEventListener("click", function () {
+          simple = !simple;
+          try { localStorage.setItem(VIEW_KEY, simple ? "short" : "full"); } catch (e) {}
+          applyView();
+          renderFlow();
+        });
+        applyView();
+        $("clear").addEventListener("click", function () {
+          if (!window.confirm("Clear every entry in the register? This cannot be undone.")) return;
+          register = []; saveRegister(); renderRegister();
+        });
+        window.addEventListener("hashchange", function () { showTab(location.hash.slice(1), false); });
+      }
+
+      function fail(why) {
+        clear($("flow")).appendChild(el("div", { class: "empty", text: "Could not load control-stack.json. Please reload the page." }));
+        if (window.console && why) console.error(why);
+      }
+
+      if (!window.ControlStack) { fail("The engine script did not load."); return; }
+      fetch("control-stack.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (json) {
+          data = json;
+          engine = window.ControlStack.create(data);
+          $("placeholder").hidden = data.placeholder !== true;
+          $("asof").textContent = "The rules here were checked against their sources on " + fmtDate(data.regsAsOf) + ".";
+          answers = loadDraft();
+          register = loadRegister();
+          renderExamples();
+          renderCompare();
+          renderRegister();
+          wire();
+          update();
+          showTab(location.hash.slice(1), false);
+        })
+        .catch(fail);
+    })();
+  </script>
+</body>
+</html>
