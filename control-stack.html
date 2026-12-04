@@ -501,6 +501,10 @@
       function clear(node) { node.textContent = ""; return node; }
       function layerOf(id) { return data.layers.filter(function (l) { return l.id === id; })[0] || { id: id, name: id }; }
       function lchip(id) { return el("span", { class: "lchip l-" + id, text: layerOf(id).name }); }
+      // Federal Contract Information rides on the CUI layer, but it is not CUI, so its chip says FCI.
+      function lchipFor(layer, res) {
+        return layer === "cui" && res && res.stages && res.stages.government === "fci" ? el("span", { class: "lchip l-cui", text: "FCI" }) : lchip(layer);
+      }
       function badge(kind, value, word) { return el("span", { class: "badge " + kind + "-" + value, text: word }); }
 
       // A source link, or nothing when the id is unknown.
@@ -684,7 +688,7 @@
         res.handling.forEach(function (d) {
           box.appendChild(el("div", { class: "dim", "data-dim": d.id }, [el("h3", { text: d.title })].concat(d.rules.map(function (r) {
             return el("div", { class: "rule" + (r.governs ? " gov" : "") }, [
-              lchip(r.layer),
+              lchipFor(r.layer, res),
               el("p", { class: "rt" }, [r.governs && d.rules.length > 1 ? el("span", { class: "gv", text: "Governs" }) : null, r.text, r.cite ? " " : null, cite(r.cite)])
             ]);
           }))));
@@ -698,7 +702,7 @@
             el("div", { class: "wh" }, [badge("t", s.light, LIGHT_SIGN[s.light] + " " + LIGHT_WORD[s.light]), el("span", { class: "wt", text: s.title })]),
             s.plain ? el("p", { class: "wp", text: s.plain }) : null
           ].concat(s.items.length ? s.items.map(function (it) {
-            return el("div", { class: "rule" }, [lchip(it.layer), el("p", { class: "rt" }, [it.text, it.cite ? " " : null, cite(it.cite)])]);
+            return el("div", { class: "rule" }, [lchipFor(it.layer, res), el("p", { class: "rt" }, [it.text, it.cite ? " " : null, cite(it.cite)])]);
           }) : [el("p", { class: "wp", text: "Nothing in this stack restricts it." })])));
         });
       }
@@ -935,6 +939,10 @@
             var chips = (Array.isArray(r.layers) ? r.layers : []).filter(function (l) { return l && LAYERS.indexOf(l.id) !== -1 && l.status !== "clear" && l.status !== "pending"; }).map(function (l) {
               return el("span", { style: "display:inline-flex;gap:0.3rem;align-items:center;margin:0 0.4rem 0.3rem 0" }, [lchip(l.id), badge("s", own(STATUS_WORD, l.status) ? l.status : "pending", STATUS_WORD[l.status] || "")]);
             });
+            // Federal Contract Information reads as CUI clear, yet its basic safeguarding still applies.
+            if ((Array.isArray(r.layers) ? r.layers : []).some(function (l) { return l && l.id === "cui" && l.status === "clear" && /^Federal Contract Information/.test(String(l.title || "")); })) {
+              chips.push(el("span", { style: "display:inline-flex;gap:0.3rem;align-items:center;margin:0 0.4rem 0.3rem 0" }, [el("span", { class: "lchip l-cui", text: "FCI" }), "Basic safeguarding"]));
+            }
             return el("tr", {}, [
               el("td", { text: fmtDate(r.saved) }),
               el("td", { class: "k", text: String(r.ref || "") }),

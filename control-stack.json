@@ -991,7 +991,7 @@
      "id": "none",
      "label": "None of these",
      "hint": "Ordinary contract information that is not meant for the public.",
-     "note": "Contract information that is not for the public and not designated CUI is Federal Contract Information, the tier below CUI.",
+     "note": "Contract information that is not for the public and not designated CUI is usually Federal Contract Information, the tier below CUI. Export-controlled technical information can still be CUI without a marking.",
      "cite": "c-far-52-204-21"
     },
     {
@@ -1424,7 +1424,7 @@
     {
      "id": "sw-noncom",
      "label": "Software written for the government",
-     "hint": "Noncommercial computer software. Its documentation is treated separately, and the government gets unlimited rights in documentation the contract requires.",
+     "hint": "Noncommercial computer software. Its documentation is treated separately. On a defense contract the government gets unlimited rights in documentation the contract requires.",
      "note": "Noncommercial software follows its own clause, with restricted rights in place of limited rights."
     },
     {
@@ -1514,10 +1514,23 @@
    "type": "text",
    "optional": true,
    "showIf": {
-    "q": "destination",
-    "in": [
-     "dod",
-     "civilian"
+    "all": [
+     {
+      "q": "destination",
+      "in": [
+       "dod",
+       "civilian"
+      ]
+     },
+     {
+      "not": {
+       "q": "kind",
+       "in": [
+        "business",
+        "personal"
+       ]
+      }
+     }
     ]
    },
    "text": "Contract number",
@@ -1533,10 +1546,23 @@
    "type": "text",
    "optional": true,
    "showIf": {
-    "q": "destination",
-    "in": [
-     "dod",
-     "civilian"
+    "all": [
+     {
+      "q": "destination",
+      "in": [
+       "dod",
+       "civilian"
+      ]
+     },
+     {
+      "not": {
+       "q": "kind",
+       "in": [
+        "business",
+        "personal"
+       ]
+      }
+     }
     ]
    },
    "text": "Company address for the legend",
@@ -1744,8 +1770,7 @@
           "in": [
            "marked",
            "dist",
-           "guide",
-           "legacy"
+           "guide"
           ]
          }
         ]
@@ -2354,12 +2379,36 @@
         "is": "none"
        },
        {
-        "stage": "export",
-        "in": [
-         "itar-technical-data",
-         "itar-unconfirmed",
-         "ear-600-series",
-         "ear-listed"
+        "not": {
+         "q": "destination",
+         "is": "civilian"
+        }
+       },
+       {
+        "any": [
+         {
+          "stage": "export",
+          "in": [
+           "itar-technical-data",
+           "ear-600-series",
+           "ear-listed"
+          ]
+         },
+         {
+          "all": [
+           {
+            "stage": "export",
+            "in": [
+             "itar-unconfirmed",
+             "ear-unconfirmed"
+            ]
+           },
+           {
+            "q": "required",
+            "is": "unsure"
+           }
+          ]
+         }
         ]
        }
       ]
@@ -2378,7 +2427,7 @@
       {
        "layer": "cui",
        "cite": "c-dfars-252-204-7012",
-       "text": "Covered defense information includes controlled technical information that the contractor collects, develops, receives, uses or stores in support of performing the contract."
+       "text": "On a defense contract, covered defense information includes controlled technical information and other CUI Registry information, such as export control information, that the contractor collects, develops, receives, transmits, uses or stores in support of performing the contract."
       }
      ]
     },
@@ -2621,7 +2670,7 @@
        "layer": "proprietary",
        "status": "applies",
        "title": "Government purpose rights",
-       "summary": "Deliver with the Government Purpose Rights legend, including the expiration date. The period is five years unless the contract sets a different one. Without the legend, the government may treat the data as delivered with unlimited rights. Some data go with unlimited rights whoever paid, such as form, fit and function data, and data needed for installation, operation, maintenance or training other than detailed manufacturing or process data. Deliver those parts without the legend."
+       "summary": "Deliver with the Government Purpose Rights legend, including the expiration date. The period is five years unless the contract sets a different one. Without the legend, the government may treat the data as delivered with unlimited rights. Some parts go with unlimited rights whoever paid. For technical data these include form, fit and function data, and data needed for installation, operation, maintenance or training other than detailed manufacturing or process data. For software they include the documentation the contract requires. Deliver those parts without the legend."
       }
      ],
      "basis": [
@@ -3561,7 +3610,10 @@
    "slot": "notice",
    "when": {
     "stage": "government",
-    "is": "cui-unsure"
+    "in": [
+     "cui-unsure",
+     "cui-unmarked-export"
+    ]
    },
    "text": "HOLD FOR REVIEW. This may be Controlled Unclassified Information. Protect it as CUI until the contracting officer confirms its status.",
    "placement": "A cover note or the first line of a message, kept out of the banner line, until the answer comes back.",
@@ -3957,7 +4009,7 @@
       "export-online"
      ]
     },
-    "text": "Sending, taking or storing it outside the United States is not an export when all five conditions hold. It is unclassified. It is secured with end-to-end encryption. The encryption uses modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or other means with security strength at least comparable to the 128 bits of the Advanced Encryption Standard (AES-128). It is not intentionally sent to a person in, or stored in, a country listed in 22 CFR 126.1. It is not sent from one of those countries. If one condition fails, the carve-out is lost and the usual export rules apply. Decrypting it outside the United States is an export unless an authorization or exemption covers it, such as the exemption for U.S. person employees traveling abroad.",
+    "text": "Sending, taking or storing it outside the United States is not an export when all five conditions hold. It is unclassified. It is secured with end-to-end encryption. The encryption uses modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or other means with security strength at least comparable to the 128 bits of the Advanced Encryption Standard (AES-128). It is not intentionally sent to a person in, or stored in, a country listed in 22 CFR 126.1. It is not sent from one of those countries. If one condition fails, the carve-out is lost and the usual export rules apply.",
     "cite": "c-22cfr-120-54"
    },
    "h-itar-keys": {
@@ -3973,7 +4025,7 @@
       "export-online"
      ]
     },
-    "text": "Decryption keys, network access codes and passwords that open the data are access information. Giving one to a foreign person takes the same authorization as releasing the data itself. Using one to let a foreign person see the unencrypted data is a release. Decrypting the data while it sits outside the United States is a release as well.",
+    "text": "Decryption keys, network access codes and passwords that open the data are access information. Giving one to a foreign person takes the same authorization as releasing the data itself. Using one to let a foreign person see the unencrypted data is a release. Decrypting the data while it sits outside the United States is a release as well, so it needs a license or an exemption, such as the one for U.S. person employees traveling abroad.",
     "cite": "c-22cfr-120-56"
    },
    "h-itar-sending": {
@@ -5228,6 +5280,28 @@
     "cite": "c-22cfr-120-34"
    },
    {
+    "recipient": "foreign-employee",
+    "layer": "itar",
+    "when": {
+     "stage": "export",
+     "is": "export-research-held"
+    },
+    "light": "stop",
+    "cite": "c-22cfr-120-34",
+    "text": "Held-back research results may be export controlled. Do not share them with a foreign person until the export compliance office classifies them."
+   },
+   {
+    "recipient": "foreign-company",
+    "layer": "itar",
+    "when": {
+     "stage": "export",
+     "is": "export-research-held"
+    },
+    "light": "stop",
+    "cite": "c-22cfr-120-34",
+    "text": "Held-back research results may be export controlled. Do not share them with a foreign person until the export compliance office classifies them."
+   },
+   {
     "recipient": "us-employee",
     "layer": "ear",
     "when": {
@@ -5711,7 +5785,7 @@
      ]
     },
     "light": "stop",
-    "text": "This dissemination control keeps the document away from contractors and companies.",
+    "text": "FED ONLY limits it to federal employees and the armed forces. NOCON bars federal contractors, and the company holding it is one. Ask the contracting officer before anyone outside the government sees it.",
     "cite": "c-cui-registry"
    },
    {
@@ -5725,7 +5799,7 @@
      ]
     },
     "light": "stop",
-    "text": "This dissemination control keeps the document away from contractors, and a cloud provider is one.",
+    "text": "FED ONLY and NOCON keep it out of contractor hands. Keep it off outside services and ask the contracting officer how the company came to hold it.",
     "cite": "c-cui-registry"
    },
    {
@@ -6323,8 +6397,16 @@
     "layer": "proprietary",
     "light": "conditions",
     "when": {
-     "stage": "ownership",
-     "is": "far-commercial"
+     "all": [
+      {
+       "stage": "ownership",
+       "is": "far-commercial"
+      },
+      {
+       "q": "dataType",
+       "is": "tech-com"
+      }
+     ]
     },
     "cite": "c-far-12-211",
     "text": "The government gets only the rights the company customarily gives the public with the product. Deliver it with those license terms."
@@ -6360,7 +6442,26 @@
      "is": "far-funding-open"
     },
     "cite": "c-far-52-227-14",
-    "text": "Do not deliver it until you know who paid for the development. Data delivered without a restrictive notice is treated as furnished with unlimited rights."
+    "text": "Do not deliver it until you know which parts were developed at private expense. Data delivered without a restrictive notice is treated as furnished with unlimited rights."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "all": [
+      {
+       "stage": "ownership",
+       "is": "far-commercial"
+      },
+      {
+       "q": "dataType",
+       "is": "sw-com"
+      }
+     ]
+    },
+    "cite": "c-far-12-212",
+    "text": "The government takes the software under the license the company customarily gives the public, so far as that license fits federal law. Deliver it with that license."
    }
   ]
  },
@@ -6415,6 +6516,14 @@
    },
    "text": "If you plan to use this public information to help a foreign person design, build, repair or operate an item on the U.S. Munitions List, ask the export compliance office first. That help can be a defense service, which needs State Department approval even when every document used is public.",
    "cite": "c-22cfr-124-1"
+  },
+  "a-research-held": {
+   "when": {
+    "stage": "export",
+    "is": "export-research-held"
+   },
+   "cite": "c-22cfr-120-34",
+   "text": "Change the answer to It is not public, and ask the export compliance office to classify the results."
   },
   "a-ear-chart": {
    "when": {
@@ -6835,7 +6944,7 @@
    },
    {
     "id": "d-ear-named",
-    "re": "[Ee]xport\\s+[Aa]dministration\\s+[Rr]egulations|\\bEAR\\b(?!\\s?99)|15\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:[Pp]arts?\\s*)?7[3-7][0-9]",
+    "re": "[Ee]xport\\s+[Aa]dministration\\s+[Rr]egulations|EXPORT\\s+ADMINISTRATION\\s+REGULATIONS|\\bEAR\\b(?!\\s?99)|15\\s*[Cc]\\.?\\s*[Ff]\\.?\\s*[Rr]\\.?\\s*(?:[Pp]arts?\\s*|§§?\\s*)?7[3-7][0-9]",
     "flags": "",
     "layer": "ear",
     "label": "EAR notice",
@@ -6882,7 +6991,7 @@
    },
    {
     "id": "d-cui-block",
-    "re": "Controlled\\s+by\\s*:|CUI\\s+Category\\s*:|Distribution/Dissemination\\s+Control\\s*:|Limited\\s+Dissemination\\s+Control\\s*:",
+    "re": "\\bControlled\\s+by\\s*:|CUI\\s+Category\\s*:|Distribution/Dissemination\\s+Control\\s*:|Limited\\s+Dissemination\\s+Control\\s*:",
     "flags": "i",
     "layer": "cui",
     "label": "CUI designation indicator",
@@ -6970,7 +7079,7 @@
    },
    {
     "id": "d-limited-rights",
-    "re": "\\bLIMITED\\s+RIGHTS\\b(?!\\s+NOTICE)",
+    "re": "\\bLIMITED\\s+RIGHTS\\b(?!\\s+NOTICE)(?!\\s+under\\s+Government\\s+Contract)",
     "flags": "i",
     "layer": "proprietary",
     "label": "Limited rights legend",
@@ -7020,8 +7129,25 @@
     }
    },
    {
+    "id": "d-gpr-software",
+    "re": "\\bGOVERNMENT\\s+PURPOSE\\s+RIGHTS\\b[\\s\\S]{0,600}?(?:\\bthis\\s+software\\b|252\\.227-7014)",
+    "flags": "i",
+    "layer": "proprietary",
+    "label": "Government purpose rights legend for software",
+    "meaning": "Software developed with mixed funding and delivered to the Department of Defense. The government may use it for government purposes until the expiration date.",
+    "cite": "c-dfars-252-227-7014",
+    "implies": {
+     "classified": "no",
+     "kind": "software",
+     "owner": "third",
+     "destination": "dod",
+     "dataType": "sw-noncom",
+     "funding": "mixed"
+    }
+   },
+   {
     "id": "d-gpr",
-    "re": "\\bGOVERNMENT\\s+PURPOSE\\s+RIGHTS\\b(?!\\s+PERIOD)",
+    "re": "\\bGOVERNMENT\\s+PURPOSE\\s+RIGHTS\\b(?!\\s+(?:PERIOD|EXPIRATION|AS\\s+PROVIDED))",
     "flags": "i",
     "layer": "proprietary",
     "label": "Government purpose rights legend",
