@@ -507,7 +507,7 @@ const SCENARIOS = [
   {
     name: "research results the company keeps secret",
     answers: Object.assign({}, BASE, { public: "research", origin: "own", owner: "ours", destination: "internal", secret: "yes" }),
-    expect: { stages: { export: "export-research-held" }, layers: { itar: "check", ear: "check" } }
+    expect: { stages: { export: "export-research-held" }, layers: { itar: "check", ear: "check" }, lights: { "foreign-employee": "stop" } }
   },
   {
     name: "someone else's data delivered with unlimited rights",
@@ -523,6 +523,11 @@ const SCENARIOS = [
     name: "business information going to a defense agency",
     answers: { classified: "no", kind: "business", public: "none", origin: "own", owner: "ours", destination: "dod", secret: "yes" },
     expect: { stages: { ownership: "trade-secret" }, lights: { government: "conditions" } }
+  },
+  {
+    name: "unmarked export-controlled data for a civilian agency",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "yes", usml: "XI", origin: "contract", cuiMarked: "none", owner: "ours", destination: "civilian", dataType: "tech-noncom", funding: "private" }),
+    expect: { stages: { government: "fci" }, layers: { cui: "clear" } }
   },
   {
     name: "a no-contractors document and the company's other recipients",
@@ -568,6 +573,17 @@ function scenarioTests(data, engine) {
   check(d.answers["public"] === undefined && d.answers.cuiMarked === "marked", "decoder: a CUI banner outranks a public release statement", JSON.stringify(d.answers));
   check(engine.decode("It went in one ear and out the other.").hits.length === 0, "decoder: the word ear is not the EAR");
   check(engine.decode("Subject to the EAR.").hits.some((h) => h.id === "d-ear-named"), "decoder: the EAR in capitals is the EAR");
+  ["SUBJECT TO THE EXPORT ADMINISTRATION REGULATIONS", "15 cfr 744", "15 CFR § 734.3"].forEach((t) =>
+    check(engine.decode(t).hits.some((h) => h.id === "d-ear-named"), "decoder: " + t + " names the EAR"));
+  check(!engine.decode(legend("m-far-limited")).hits.some((h) => h.id === "d-limited-rights"), "decoder: a FAR limited rights notice gets no DoD reading");
+  check(!engine.decode(legend("m-dfars-sbir")).hits.some((h) => h.id === "d-gpr"), "decoder: the SBIR legend gets no government purpose rights reading");
+  check(engine.decode(legend("m-dfars-gpr-software")).answers.dataType === "sw-noncom", "decoder: the software GPR legend reads as software");
+  d = engine.decode("Controlled by: Army Program Office\nApproved for public release; distribution is unlimited.");
+  check(d.answers["public"] === undefined && d.answers.classified === "no", "decoder: setting a release aside keeps the other answers", JSON.stringify(d.answers));
+  d = engine.decode("Decontrolled by: Army Program Office\nApproved for public release; distribution is unlimited.");
+  check(d.answers["public"] === "released", "decoder: a decontrol line is not a CUI marking", JSON.stringify(d.answers));
+  d = engine.decode("Prepared by the Avionics SBU.\nApproved for public release; distribution is unlimited.");
+  check(d.answers["public"] === "released", "decoder: a legacy marking does not outrank statement A", JSON.stringify(d.answers));
 }
 
 /* ------------------------------------------------------------------ run */

@@ -605,10 +605,12 @@
     var hits = patternHits(model, source).concat(bannerHits(model, source));
     var implied = {}, unknown = [];
     // A public release statement does not outweigh a control marking on the same text. Set it aside and say so.
-    var controlled = hits.some(function (hit) { return isObj(hit.implies) && isStr(hit.implies.cuiMarked); });
+    // Only a current CUI marking counts. A legacy marking such as FOUO does not make the text CUI by itself.
+    var controlled = hits.some(function (hit) { return isObj(hit.implies) && (hit.implies.cuiMarked === "marked" || hit.implies.cuiMarked === "dist"); });
     hits.forEach(function (hit) {
       if (controlled && isObj(hit.implies) && hit.implies["public"] === "released") {
-        hit.implies = {};
+        hit.implies = Object.assign({}, hit.implies);               // keep the other answers, drop only the release
+        delete hit.implies["public"];
         hit.meaning = String(hit.meaning || "") + " " + SET_ASIDE;
       }
     });
