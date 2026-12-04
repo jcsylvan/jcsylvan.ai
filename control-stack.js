@@ -527,6 +527,8 @@
 
   // ---------- Reading markings back ----------
 
+  var SET_ASIDE = "The same text also carries a CUI marking, so this reading sets the public release statement aside. Ask the office that controls the document which marking is current.";
+
   // Find each decoder pattern in the text. One hit per pattern, at its first match.
   function patternHits(model, text) {
     var hits = [];
@@ -602,6 +604,14 @@
     var source = isStr(text) ? text.slice(0, MAX_DECODE) : "";
     var hits = patternHits(model, source).concat(bannerHits(model, source));
     var implied = {}, unknown = [];
+    // A public release statement does not outweigh a control marking on the same text. Set it aside and say so.
+    var controlled = hits.some(function (hit) { return isObj(hit.implies) && isStr(hit.implies.cuiMarked); });
+    hits.forEach(function (hit) {
+      if (controlled && isObj(hit.implies) && hit.implies["public"] === "released") {
+        hit.implies = {};
+        hit.meaning = String(hit.meaning || "") + " " + SET_ASIDE;
+      }
+    });
     hits.forEach(function (hit) {
       mergeImplied(model, implied, hit.implies);
       hit.implies = shape(model, hit.implies);

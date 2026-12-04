@@ -298,6 +298,11 @@ function dataTests(data, engine) {
       return values.forEach((v) => check((stages[c.stage] || []).includes(v), "condition verdict exists at " + at, c.stage + " has no verdict " + v));
     }
     if (!check(c.q in questions, "condition question exists at " + at, String(c.q))) return;
+    // A text answer has no options. A condition on one may only compare whole values with is / in.
+    if (questions[c.q].type === "text") {
+      return check(!("has" in c) && !("hasAny" in c) && values.length > 0 && values.every((v) => typeof v === "string" && v.trim() !== ""),
+        "text condition compares values at " + at, c.q);
+    }
     values.forEach((v) => check(options[c.q].includes(v), "condition option exists at " + at, c.q + " has no option " + v));
   };
   walk(data, "", (node, at) => { if (/(^|\.)(when|showIf|autoWhen)$/.test(at)) checkCond(node, at); });
@@ -488,7 +493,42 @@ const SCENARIOS = [
     name: "a USML item where the document holds no know-how",
     answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "no", origin: "none", owner: "ours", destination: "internal", secret: "yes" }),
     expect: { stages: { export: "itar-unconfirmed" }, layers: { itar: "check", ear: "clear" }, lights: { "foreign-employee": "stop" } }
-  }
+  },
+  {
+    name: "a document with distribution statement F",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "yes", origin: "gov", cuiMarked: "dist", cuiCategories: ["cti"], distLetter: "F", owner: "government" }),
+    expect: { stages: { government: "cui" }, markings: ["m-dist-statement-f", "m-cui-block-dist"], notMarkings: ["m-dist-statement"] }
+  },
+  {
+    name: "unmarked export-controlled data a defense contract produced",
+    answers: Object.assign({}, BASE, { jurisdiction: "usml", required: "yes", usml: "XI", origin: "contract", cuiMarked: "none", owner: "ours", destination: "dod", dataType: "tech-noncom", funding: "private" }),
+    expect: { stages: { government: "cui-unmarked-export", ownership: "dfars-limited-rights" }, layers: { cui: "check" }, handling: ["h-cui-storage", "h-cui-storage-paper"] }
+  },
+  {
+    name: "research results the company keeps secret",
+    answers: Object.assign({}, BASE, { public: "research", origin: "own", owner: "ours", destination: "internal", secret: "yes" }),
+    expect: { stages: { export: "export-research-held" }, layers: { itar: "check", ear: "check" } }
+  },
+  {
+    name: "someone else's data delivered with unlimited rights",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "contract", cuiMarked: "none", owner: "third", destination: "dod", dataType: "tech-noncom", funding: "government" }),
+    expect: { stages: { ownership: "dfars-unlimited-rights" }, lights: { government: "ok", "us-supplier": "stop", "foreign-company": "stop", public: "stop" } }
+  },
+  {
+    name: "a civilian deliverable whose funding is unknown",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "contract", cuiMarked: "none", owner: "ours", destination: "civilian", dataType: "tech-noncom", funding: "unsure" }),
+    expect: { stages: { ownership: "far-funding-open" }, lights: { government: "stop" } }
+  },
+  {
+    name: "business information going to a defense agency",
+    answers: { classified: "no", kind: "business", public: "none", origin: "own", owner: "ours", destination: "dod", secret: "yes" },
+    expect: { stages: { ownership: "trade-secret" }, lights: { government: "conditions" } }
+  },
+  {
+    name: "a no-contractors document and the company's other recipients",
+    answers: Object.assign({}, BASE, { jurisdiction: "ear99", origin: "gov", cuiMarked: "marked", cuiCategories: ["prvcy"], cuiDissem: ["nocon"], owner: "government" }),
+    expect: { stages: { government: "cui" }, lights: { "foreign-employee": "stop", "foreign-company": "stop", cloud: "stop" } }
+  },
 ];
 
 function runScenario(engine, name, answers, expect) {
@@ -517,6 +557,17 @@ function scenarioTests(data, engine) {
     runScenario(engine, ex.id, ex.answers, ex.expect || {});
   });
   SCENARIOS.forEach((s) => runScenario(engine, "extra, " + s.name, s.answers, s.expect));
+
+  // Reading real legends back: each one lands on its own verdict.
+  const legend = (id) => data.markings[id].text;
+  [["m-dfars-sbir", "dfars-sbir-rights"], ["m-far-sbir", "far-sbir-rights"], ["m-far-limited", "far-limited-rights"],
+   ["m-far-restricted", "far-restricted-rights"], ["m-dfars-limited", "dfars-limited-rights"], ["m-proposal-title", "proposal-data"]
+  ].forEach(([id, want]) => { const got = engine.decode(legend(id)).result.stages.ownership; check(got === want, "decoder: " + id + " reads as " + want, "got " + got); });
+  check(engine.decode("Not approved for public release").hits.length === 0, "decoder: a negated release statement is not statement A");
+  let d = engine.decode("CUI//SP-CTI\nApproved for public release; distribution is unlimited.");
+  check(d.answers["public"] === undefined && d.answers.cuiMarked === "marked", "decoder: a CUI banner outranks a public release statement", JSON.stringify(d.answers));
+  check(engine.decode("It went in one ear and out the other.").hits.length === 0, "decoder: the word ear is not the EAR");
+  check(engine.decode("Subject to the EAR.").hits.some((h) => h.id === "d-ear-named"), "decoder: the EAR in capitals is the EAR");
 }
 
 /* ------------------------------------------------------------------ run */

@@ -297,12 +297,6 @@
    "url": "https://www.ecfr.gov/current/title-22/section-120.54",
    "checked": "2026-12-03"
   },
-  "c-22cfr-120-55": {
-   "label": "22 CFR 120.55",
-   "title": "Access information",
-   "url": "https://www.ecfr.gov/current/title-22/section-120.55",
-   "checked": "2026-12-03"
-  },
   "c-22cfr-120-56": {
    "label": "22 CFR 120.56",
    "title": "Release",
@@ -620,6 +614,12 @@
    "title": "Commercial Computer Software License",
    "url": "https://www.ecfr.gov/current/title-48/section-52.227-19",
    "checked": "2026-12-03"
+  },
+  "c-dfars-252-227-7019": {
+   "label": "DFARS 252.227-7019",
+   "title": "Validation of asserted restrictions, computer software",
+   "url": "https://www.acquisition.gov/dfars/252.227-7019-validation-asserted-restrictions%E2%80%94computer-software.",
+   "checked": "2026-12-03"
   }
  },
  "passes": [
@@ -928,7 +928,7 @@
     {
      "id": "own",
      "label": "It is our own, and it exists apart from any contract",
-     "hint": "Background designs, internal business records and commercial product data, even if a contract later uses them.",
+     "hint": "Background designs, internal business records and commercial product data. Check again if a contract starts to use them.",
      "note": "A company's own information, kept in its own systems and never made for the government, is outside the CUI program.",
      "cite": "c-32cfr-2002-4"
     },
@@ -1332,10 +1332,32 @@
       "is": "ours"
      },
      {
-      "q": "destination",
-      "in": [
-       "internal",
-       "company"
+      "any": [
+       {
+        "q": "destination",
+        "in": [
+         "internal",
+         "company"
+        ]
+       },
+       {
+        "all": [
+         {
+          "q": "kind",
+          "in": [
+           "business",
+           "personal"
+          ]
+         },
+         {
+          "q": "destination",
+          "in": [
+           "dod",
+           "civilian"
+          ]
+         }
+        ]
+       }
       ]
      }
     ]
@@ -1371,10 +1393,23 @@
    "pass": "ownership",
    "type": "single",
    "showIf": {
-    "q": "destination",
-    "in": [
-     "dod",
-     "civilian"
+    "all": [
+     {
+      "q": "destination",
+      "in": [
+       "dod",
+       "civilian"
+      ]
+     },
+     {
+      "not": {
+       "q": "kind",
+       "in": [
+        "business",
+        "personal"
+       ]
+      }
+     }
     ]
    },
    "text": "What form does the deliverable take?",
@@ -1389,7 +1424,7 @@
     {
      "id": "sw-noncom",
      "label": "Software written for the government",
-     "hint": "Noncommercial computer software and its documentation.",
+     "hint": "Noncommercial computer software. Its documentation is treated separately, and the government gets unlimited rights in documentation the contract requires.",
      "note": "Noncommercial software follows its own clause, with restricted rights in place of limited rights."
     },
     {
@@ -1687,6 +1722,66 @@
      ]
     },
     {
+     "id": "export-research-held",
+     "when": {
+      "all": [
+       {
+        "q": "public",
+        "is": "research"
+       },
+       {
+        "any": [
+         {
+          "q": "owner",
+          "is": "third"
+         },
+         {
+          "q": "secret",
+          "is": "yes"
+         },
+         {
+          "q": "cuiMarked",
+          "in": [
+           "marked",
+           "dist",
+           "guide",
+           "legacy"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "title": "Research results held back",
+     "summary": "Research results stop counting as fundamental research once someone keeps them restricted or proprietary. Change the earlier answer to It is not public, then classify them.",
+     "sets": [
+      {
+       "layer": "itar",
+       "status": "check",
+       "title": "Not fundamental research once restricted",
+       "summary": "The ITAR's research route excludes work whose results are restricted for proprietary reasons or by government access and dissemination controls. Classify it like any other technical data."
+      },
+      {
+       "layer": "ear",
+       "status": "check",
+       "title": "Subject to the EAR once held back",
+       "summary": "Research results that someone decides to keep restricted or proprietary are subject to the EAR. Classify them like any other technology."
+      }
+     ],
+     "basis": [
+      {
+       "layer": "itar",
+       "cite": "c-22cfr-120-34",
+       "text": "University research is not fundamental research when the researchers accept restrictions on publication, or when government funding brings specific access and dissemination controls."
+      },
+      {
+       "layer": "ear",
+       "cite": "c-15cfr-734-8",
+       "text": "Once a decision is made to keep research technology or software restricted or proprietary, it becomes subject to the EAR."
+      }
+     ]
+    },
+    {
      "id": "export-research",
      "when": {
       "q": "public",
@@ -1699,7 +1794,7 @@
        "layer": "itar",
        "status": "check",
        "title": "Confirm the ITAR's narrow research route",
-       "summary": "The ITAR treats fundamental research as public domain only when it is done at an accredited institution of higher learning in the United States nobody accepted limits on publication, and government funding brought no specific access and dissemination controls. If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm before sharing."
+       "summary": "The ITAR treats fundamental research as public domain only when it is done at an accredited institution of higher learning in the United States, nobody accepted limits on publication, and government funding brought no specific access and dissemination controls. If the work touches an item on the U.S. Munitions List, ask the university's export control office to confirm before sharing."
       },
       {
        "layer": "ear",
@@ -2060,13 +2155,18 @@
      "basis": [
       {
        "layer": "itar",
-       "text": "The ITAR sets an order of review for deciding whether an item is described on the U.S. Munitions List, and the State Department decides doubtful cases on request.",
+       "text": "The ITAR sets an order of review for deciding whether an item is described on the U.S. Munitions List.",
        "cite": "c-22cfr-120-11"
       },
       {
        "layer": "ear",
        "text": "Items not exclusively controlled by another agency are subject to the EAR when they are in or from the United States.",
        "cite": "c-15cfr-734-3"
+      },
+      {
+       "layer": "itar",
+       "cite": "c-22cfr-120-12",
+       "text": "When doubt remains after that review, the State Department can make an authoritative determination on request."
       }
      ]
     }
@@ -2246,6 +2346,43 @@
      ]
     },
     {
+     "id": "cui-unmarked-export",
+     "when": {
+      "all": [
+       {
+        "q": "cuiMarked",
+        "is": "none"
+       },
+       {
+        "stage": "export",
+        "in": [
+         "itar-technical-data",
+         "itar-unconfirmed",
+         "ear-600-series",
+         "ear-listed"
+        ]
+       }
+      ]
+     },
+     "title": "Possibly CUI without a marking",
+     "summary": "Export-controlled technical information that the government gives you, or that a contract produces, is often CUI even when nobody has marked it. Treat it as CUI until the contracting officer says otherwise.",
+     "sets": [
+      {
+       "layer": "cui",
+       "status": "check",
+       "title": "May be CUI even without a marking",
+       "summary": "Export-controlled technical information tied to a defense contract can be controlled technical information, which is CUI, even when nobody marked it. Ask the contracting officer how it should be marked, and protect it as CUI until they answer."
+      }
+     ],
+     "basis": [
+      {
+       "layer": "cui",
+       "cite": "c-dfars-252-204-7012",
+       "text": "Covered defense information includes controlled technical information that the contractor collects, develops, receives, uses or stores in support of performing the contract."
+      }
+     ]
+    },
+    {
      "id": "fci",
      "when": {
       "q": "cuiMarked",
@@ -2256,7 +2393,7 @@
      "sets": [
       {
        "layer": "cui",
-       "status": "applies",
+       "status": "clear",
        "title": "Federal Contract Information, the tier below CUI",
        "summary": "This is not CUI, so it takes no CUI banner. It is information provided by or generated for the government under a contract and not intended for public release, so the basic safeguarding requirements in the contract apply to the systems that hold it."
       }
@@ -2484,7 +2621,7 @@
        "layer": "proprietary",
        "status": "applies",
        "title": "Government purpose rights",
-       "summary": "Deliver with the Government Purpose Rights legend, including the expiration date. The period is five years unless the contract sets a different one. Without the legend, the government may treat the data as delivered with unlimited rights."
+       "summary": "Deliver with the Government Purpose Rights legend, including the expiration date. The period is five years unless the contract sets a different one. Without the legend, the government may treat the data as delivered with unlimited rights. Some data go with unlimited rights whoever paid, such as form, fit and function data, and data needed for installation, operation, maintenance or training other than detailed manufacturing or process data. Deliver those parts without the legend."
       }
      ],
      "basis": [
@@ -2554,7 +2691,7 @@
        "layer": "proprietary",
        "status": "applies",
        "title": "Limited rights",
-       "summary": "Deliver with the Limited Rights legend exactly as the clause words it, and with nothing added. The restriction must also be on the list of assertions in the contract. Keep the records that show the private funding, because the government can challenge the legend."
+       "summary": "Deliver with the Limited Rights legend exactly as the clause words it, and with nothing added. The restriction must also be on the list of assertions in the contract. Keep the records that show the private funding, because the government can challenge the legend. Some data go with unlimited rights whoever paid, such as form, fit and function data, and data needed for installation, operation, maintenance or training other than detailed manufacturing or process data. Deliver those parts without the legend."
       }
      ],
      "basis": [
@@ -2763,7 +2900,7 @@
        "layer": "proprietary",
        "status": "applies",
        "title": "Limited rights data",
-       "summary": "Check whether the contract includes Alternate II of the Rights in Data clause. If it does, deliver with the Limited Rights Notice it prescribes. If it does not, the clause lets you withhold the data and deliver form, fit and function data. Ask the contracts office before you send anything."
+       "summary": "Check whether the contract includes Alternate II of the Rights in Data clause. If it does, deliver with the Limited Rights Notice it prescribes. If it does not, the clause lets you withhold the data and deliver form, fit and function data. Ask the contracts office before you send anything. The government still gets unlimited rights in form, fit and function data and in manuals or training material for installation, operation or routine maintenance and repair. Deliver those parts without the notice."
       }
      ],
      "basis": [
@@ -2851,10 +2988,32 @@
         "is": "third"
        },
        {
-        "q": "destination",
-        "in": [
-         "internal",
-         "company"
+        "any": [
+         {
+          "q": "destination",
+          "in": [
+           "internal",
+           "company"
+          ]
+         },
+         {
+          "all": [
+           {
+            "q": "kind",
+            "in": [
+             "business",
+             "personal"
+            ]
+           },
+           {
+            "q": "destination",
+            "in": [
+             "dod",
+             "civilian"
+            ]
+           }
+          ]
+         }
         ]
        }
       ]
@@ -2975,7 +3134,7 @@
  "cui": {
   "categoryQuestion": "cuiCategories",
   "disseminationQuestion": "cuiDissem",
-  "bannerNote": "A CUI banner starts with CUI. Category markings follow after two slashes, in alphabetical order with single slashes between them. Specified categories carry SP- in front and come first. Limited dissemination controls come last, after two more slashes, also in alphabetical order. Category markings for Basic CUI are optional unless the agency asks for them.",
+  "bannerNote": "A CUI banner starts with CUI or the word CONTROLLED. Department of Defense documents use CUI. Category markings follow after two slashes, in alphabetical order with single slashes between them. Specified categories carry SP- in front and come first. Limited dissemination controls come last, after two more slashes, also in alphabetical order. Category markings for Basic CUI are optional unless the agency asks for them.",
   "cite": "c-cui-marking-handbook",
   "categories": [
    {
@@ -3002,7 +3161,7 @@
       "ear-listed"
      ]
     },
-    "plain": "Unclassified information about items, technology or software whose export could reasonably be expected to harm national security or nonproliferation goals. It is Specified under the ITAR and EAR authorities and Basic under some others.",
+    "plain": "Unclassified information about items, technology or software whose export could reasonably be expected to harm national security or nonproliferation goals. It is Specified under the EAR sections and the ITAR definition of technical data, and Basic under several other authorities, including the export control statutes.",
     "url": "https://www.archives.gov/cui/registry/category-detail/export-control.html",
     "cite": "c-cui-registry"
    },
@@ -3042,7 +3201,7 @@
     "specified": false,
     "group": "Proprietary Business Information",
     "option": "propin",
-    "plain": "A company's confidential business information held by the government, such as financial data, trade secrets and product designs. It is Basic under most of its authorities and Specified under a few.",
+    "plain": "A company's confidential business information held by the government, such as financial data, trade secrets and product designs. It is Basic under a little over half of its authorities and Specified under the rest, which include the law on rights in technical data, 10 U.S.C. 2320.",
     "url": "https://www.archives.gov/cui/registry/category-detail/proprietary-business-info.html",
     "cite": "c-cui-registry"
    },
@@ -3062,7 +3221,7 @@
     "specified": true,
     "group": "Procurement and Acquisition",
     "option": "ssel",
-    "plain": "Information an agency prepares to evaluate a bid or a proposal and has not made public. It is Specified under the Federal Acquisition Regulation authorities and Basic under one statute.",
+    "plain": "Information an agency prepares to evaluate a bid or a proposal and has not made public. It is Specified under six Federal Acquisition Regulation sections, such as 3.104-4 and 52.215-1(e), and Basic under its other authorities.",
     "url": "https://www.archives.gov/cui/registry/category-detail/source-selection.html",
     "cite": "c-cui-registry"
    },
@@ -3368,18 +3527,31 @@
    "when": {
     "all": [
      {
-      "stage": "government",
-      "is": "cui"
+      "all": [
+       {
+        "stage": "government",
+        "is": "cui"
+       },
+       {
+        "q": "cuiMarked",
+        "is": "dist"
+       }
+      ]
      },
      {
-      "q": "cuiMarked",
-      "is": "dist"
+      "not": {
+       "q": "distLetter",
+       "in": [
+        "F",
+        "f"
+       ]
+      }
      }
     ]
    },
    "text": "Distribution Statement {distLetter}. Distribution authorized to [audience for this letter, copied from the source document]; {distReason}; {distDate}. Other requests for this document must be referred to {distOffice}.",
    "placement": "First page or cover of a Department of Defense technical document, directly beneath the designation block. Copy the statement exactly as the controlling office assigned it.",
-   "why": "The controlling Department of Defense office assigns the statement, and nobody else may change its wording. The audiences are U.S. Government agencies for B, those agencies and their contractors for C, the Department of Defense and U.S. DoD contractors only for D, and DoD Components only for E. Statement F has its own sentence, which reads: Further distribution only as directed by the controlling DoD office or higher DoD authority.",
+   "why": "The controlling Department of Defense office assigns the statement, and nobody else may change its wording. The audiences are U.S. Government agencies for B, those agencies and their contractors for C, the Department of Defense and U.S. DoD contractors only for D, and DoD Components only for E.",
    "cite": "c-dodi-5230-24"
   },
   "m-cui-hold": {
@@ -3395,6 +3567,39 @@
    "placement": "A cover note or the first line of a message, kept out of the banner line, until the answer comes back.",
    "why": "A temporary note keeps the document protected while the question is open. No regulation prescribes it and it does not count as a CUI marking, so it comes off once the agency answers.",
    "cite": "c-32cfr-2002-20"
+  },
+  "m-dist-statement-f": {
+   "layer": "cui",
+   "name": "Distribution statement F",
+   "status": "conditional",
+   "slot": "notice",
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "stage": "government",
+        "is": "cui"
+       },
+       {
+        "q": "cuiMarked",
+        "is": "dist"
+       }
+      ]
+     },
+     {
+      "q": "distLetter",
+      "in": [
+       "F",
+       "f"
+      ]
+     }
+    ]
+   },
+   "text": "Distribution Statement F. Further distribution only as directed by {distOffice} {distDate} or higher DoD authority.",
+   "placement": "First page or cover of a Department of Defense technical document, directly beneath the designation block.",
+   "why": "Statement F is the tightest. Only the controlling office named in it, as of the date of its determination, or a higher DoD authority may approve any further distribution.",
+   "cite": "c-dodi-5230-24"
   },
   "m-prop-legend": {
    "layer": "proprietary",
@@ -3752,7 +3957,7 @@
       "export-online"
      ]
     },
-    "text": "Sending, taking or storing it outside the United States is not an export when all five conditions hold. It is unclassified. It is secured with end-to-end encryption. The encryption uses modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or other means with security strength at least comparable to the 128 bits of the Advanced Encryption Standard (AES-128). It is not intentionally sent to a person in, or stored in, a country listed in 22 CFR 126.1. It is not sent from one of those countries. If one condition fails, the carve-out is lost and the usual export rules apply.",
+    "text": "Sending, taking or storing it outside the United States is not an export when all five conditions hold. It is unclassified. It is secured with end-to-end encryption. The encryption uses modules that comply with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, or other means with security strength at least comparable to the 128 bits of the Advanced Encryption Standard (AES-128). It is not intentionally sent to a person in, or stored in, a country listed in 22 CFR 126.1. It is not sent from one of those countries. If one condition fails, the carve-out is lost and the usual export rules apply. Decrypting it outside the United States is an export unless an authorization or exemption covers it, such as the exemption for U.S. person employees traveling abroad.",
     "cite": "c-22cfr-120-54"
    },
    "h-itar-keys": {
@@ -3768,8 +3973,8 @@
       "export-online"
      ]
     },
-    "text": "Decryption keys, network access codes and passwords that open the data are access information. Giving one to a foreign person takes the same authorization as releasing the data itself. Using one to let a foreign person see the unencrypted data is a release.",
-    "cite": "c-22cfr-120-55"
+    "text": "Decryption keys, network access codes and passwords that open the data are access information. Giving one to a foreign person takes the same authorization as releasing the data itself. Using one to let a foreign person see the unencrypted data is a release. Decrypting the data while it sits outside the United States is a release as well.",
+    "cite": "c-22cfr-120-56"
    },
    "h-itar-sending": {
     "dimension": "sending",
@@ -3827,8 +4032,40 @@
       "export-online"
      ]
     },
-    "text": "A willful violation is a crime that carries a fine of up to $1,000,000, up to 20 years in prison, or both, for each violation. The civil penalty for each violation can reach the greater of $1,271,078 or twice the value of the transaction. The State Department can also debar a person or company from all activity under the ITAR, generally for three years.",
+    "text": "A willful violation is a crime that carries a fine of up to $1,000,000, up to 20 years in prison, or both, for each violation.",
+    "cite": "c-22usc-2778"
+   },
+   "h-itar-penalties-civil": {
+    "dimension": "penalties",
+    "layer": "itar",
+    "rank": 94,
+    "when": {
+     "stage": "export",
+     "in": [
+      "itar-technical-data",
+      "itar-unconfirmed",
+      "export-open",
+      "export-online"
+     ]
+    },
+    "text": "The civil penalty for each violation can reach the greater of $1,271,078 or twice the value of the transaction.",
     "cite": "c-22cfr-127-10"
+   },
+   "h-itar-debarment": {
+    "dimension": "penalties",
+    "layer": "itar",
+    "rank": 93,
+    "when": {
+     "stage": "export",
+     "in": [
+      "itar-technical-data",
+      "itar-unconfirmed",
+      "export-open",
+      "export-online"
+     ]
+    },
+    "text": "The State Department can also debar a person or company from all activity under the ITAR, generally for three years.",
+    "cite": "c-22cfr-127-7"
    },
    "h-ear-access": {
     "dimension": "access",
@@ -3947,7 +4184,7 @@
       "ear-unconfirmed"
      ]
     },
-    "text": "Sending it out of the United States in any manner is an export, and so is carrying it abroad on a laptop or phone. Check whether the destination needs a license first. License Exception TMP, the exception for temporary exports, can cover technology that a U.S. person or a foreign person employee of a U.S. person takes on travel or a temporary assignment abroad. Its conditions include security precautions against unauthorized release, direct employment by a U.S. person or the U.S. government, and no use for foreign production or technical assistance.",
+    "text": "Sending it out of the United States in any manner is an export, and so is carrying it abroad on a laptop or phone. Check whether the destination needs a license first. License Exception TMP, the exception for temporary exports, can cover technology that a U.S. person or a foreign person employee of a U.S. person takes on travel or a temporary assignment abroad. Its conditions include security precautions against unauthorized release, direct employment by a U.S. person or the U.S. government, and no use for foreign production or technical assistance. A foreign person employee may carry only technology that the employee is already authorized to receive.",
     "cite": "c-15cfr-740-9"
    },
    "h-ear-sending-99": {
@@ -4006,8 +4243,51 @@
       "ear99"
      ]
     },
-    "text": "A willful violation can bring a criminal fine of up to $1,000,000 and, for an individual, up to 20 years in prison. The civil penalty for each violation can reach $374,474, an amount that is adjusted for inflation, or twice the value of the transaction, whichever is greater. The Commerce Department can also deny export privileges.",
+    "text": "A willful violation can bring a criminal fine of up to $1,000,000 and, for an individual, up to 20 years in prison.",
+    "cite": "c-50usc-4819"
+   },
+   "h-ear-penalties-civil": {
+    "dimension": "penalties",
+    "layer": "ear",
+    "rank": 89,
+    "when": {
+     "stage": "export",
+     "in": [
+      "ear-600-series",
+      "ear-listed",
+      "ear-unconfirmed",
+      "ear99"
+     ]
+    },
+    "text": "The civil penalty for each violation can reach $374,474, an amount that is adjusted for inflation, or twice the value of the transaction, whichever is greater.",
     "cite": "c-15cfr-6-3"
+   },
+   "h-ear-denial": {
+    "dimension": "penalties",
+    "layer": "ear",
+    "rank": 88,
+    "when": {
+     "stage": "export",
+     "in": [
+      "ear-600-series",
+      "ear-listed",
+      "ear-unconfirmed",
+      "ear99"
+     ]
+    },
+    "text": "The Commerce Department can also deny export privileges.",
+    "cite": "c-15cfr-764-3"
+   },
+   "h-ear-sending-600": {
+    "dimension": "sending",
+    "layer": "ear",
+    "rank": 79,
+    "when": {
+     "stage": "export",
+     "is": "ear-600-series"
+    },
+    "text": "No license exception, TMP included, is available for 600 series or 9x515 items going to a country in Country Group D:5 or to Hong Kong, apart from a few narrow cases.",
+    "cite": "c-15cfr-740-2"
    },
    "h-cui-access": {
     "dimension": "access",
@@ -4018,7 +4298,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "Share it only where access furthers a lawful government purpose, which for a contractor means work under the contract, and no dissemination control stands in the way. The CUI rule sets no security clearance requirement.",
@@ -4052,7 +4333,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "The government-wide CUI rule has no blanket bar on foreign persons. On a defense contract, release to a foreign entity needs a positive foreign disclosure decision first, and the export rules apply separately. Ask the contracting officer before a foreign person gets access.",
@@ -4078,10 +4360,11 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
-    "text": "Keep electronic copies only on company systems that meet the security requirements of NIST Special Publication 800-171, in the version the contract calls for. Keep paper under your direct control or behind at least one physical barrier, such as a locked desk, cabinet or room.",
+    "text": "Keep electronic copies only on company systems that meet the security requirements of NIST Special Publication 800-171, in the version the contract calls for.",
     "cite": "c-dfars-252-204-7012"
    },
    "h-cui-cmmc": {
@@ -4104,7 +4387,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "On a defense contract, a cloud service that stores, processes or sends it must meet security requirements equivalent to the Federal Risk and Authorization Management Program (FedRAMP) Moderate baseline and must support the incident reporting duties in the contract clause. Consumer file sharing, free online tools and public AI assistants will not pass that test.",
@@ -4119,7 +4403,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "On a defense contract, send it electronically over approved secure systems, or over systems with protections such as transport layer security. Ask the information security team which channels the company has approved.",
@@ -4134,7 +4419,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "Paper may go by the Postal Service or a commercial delivery service. Address the package to a specific recipient, put no CUI marking on the outside, and use tracking where you can.",
@@ -4149,7 +4435,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "Destroy it so that it is unreadable, indecipherable and irrecoverable. Where the law behind the category names no method, the rule points to the guidance in NIST Special Publications 800-53 and 800-88, or to a method approved for classified information.",
@@ -4164,7 +4451,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "For drives and other electronic media, follow NIST Special Publication 800-88, the guide to media sanitization. Sanitizing means making the data infeasible to recover.",
@@ -4190,7 +4478,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "On a defense contract, report a cyber incident that affects it to the Department of Defense within 72 hours of discovery. Preserve images of the affected systems and the monitoring data for at least 90 days from the report. Tell your security team at once so they can meet that clock.",
@@ -4205,7 +4494,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "An agreement that shares CUI has the holder report any failure to follow the handling rules to the agency that provided it.",
@@ -4220,7 +4510,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "text": "The CUI rule sets no penalty of its own. Misuse is subject to the penalties in the laws behind the category, and unauthorized disclosure of some CUI, such as export-controlled technical data, can bring civil and criminal sanctions. Mishandling it can also put the company in breach of the contract clause that requires the safeguards.",
@@ -4259,6 +4550,22 @@
     "text": "Sanitize or destroy media that hold Federal Contract Information before you dispose of them or reuse them.",
     "cite": "c-far-52-204-21"
    },
+   "h-cui-storage-paper": {
+    "dimension": "storage",
+    "layer": "cui",
+    "rank": 84,
+    "when": {
+     "stage": "government",
+     "in": [
+      "cui",
+      "cui-legacy",
+      "cui-unsure",
+      "cui-unmarked-export"
+     ]
+    },
+    "text": "Keep paper copies under your direct control or behind at least one physical barrier, such as a locked desk, cabinet or room.",
+    "cite": "c-32cfr-2002-14"
+   },
    "h-prop-access": {
     "dimension": "access",
     "layer": "proprietary",
@@ -4289,7 +4596,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -4333,7 +4642,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -4464,7 +4775,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -4508,7 +4821,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -4568,7 +4883,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -4616,12 +4933,22 @@
     "layer": "proprietary",
     "rank": 60,
     "when": {
-     "stage": "ownership",
-     "in": [
-      "dfars-limited-rights",
-      "dfars-restricted-rights",
-      "dfars-government-purpose-rights",
-      "dfars-sbir-rights"
+     "all": [
+      {
+       "stage": "ownership",
+       "in": [
+        "dfars-limited-rights",
+        "dfars-restricted-rights",
+        "dfars-government-purpose-rights",
+        "dfars-sbir-rights"
+       ]
+      },
+      {
+       "not": {
+        "q": "dataType",
+        "is": "sw-noncom"
+       }
+      }
      ]
     },
     "text": "Keep the accounting and engineering records that show who paid for the development. The government may challenge a restriction for six years after final payment or delivery, whichever is later, and at any time in a few cases such as fraud. The contractor has to justify the restriction.",
@@ -4684,6 +5011,30 @@
     },
     "text": "Stealing a trade secret is a federal crime that carries up to 10 years in prison. The owner can also sue for an injunction and damages, and misusing someone else's information is a breach of the agreement it came under.",
     "cite": "c-18usc-1832"
+   },
+   "h-deliver-records-sw": {
+    "dimension": "records",
+    "layer": "proprietary",
+    "rank": 60,
+    "when": {
+     "all": [
+      {
+       "stage": "ownership",
+       "in": [
+        "dfars-limited-rights",
+        "dfars-restricted-rights",
+        "dfars-government-purpose-rights",
+        "dfars-sbir-rights"
+       ]
+      },
+      {
+       "q": "dataType",
+       "is": "sw-noncom"
+      }
+     ]
+    },
+    "text": "Keep the accounting and engineering records that show who paid for the development. The contracting officer can ask you to justify a restriction on software, and you have to show the records that support it.",
+    "cite": "c-dfars-252-227-7019"
    }
   }
  },
@@ -5060,7 +5411,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "ok",
@@ -5111,7 +5463,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "conditions",
@@ -5151,7 +5504,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "conditions",
@@ -5199,7 +5553,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "conditions",
@@ -5258,7 +5613,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "ok",
@@ -5273,7 +5629,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "conditions",
@@ -5288,7 +5645,8 @@
      "in": [
       "cui",
       "cui-legacy",
-      "cui-unsure"
+      "cui-unsure",
+      "cui-unmarked-export"
      ]
     },
     "light": "stop",
@@ -5329,6 +5687,48 @@
     "cite": "c-far-52-204-21"
    },
    {
+    "recipient": "foreign-employee",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "fedonly",
+      "nocon"
+     ]
+    },
+    "light": "stop",
+    "text": "This dissemination control keeps the document away from contractors, and a company employee works for one.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "foreign-company",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "fedonly",
+      "nocon"
+     ]
+    },
+    "light": "stop",
+    "text": "This dissemination control keeps the document away from contractors and companies.",
+    "cite": "c-cui-registry"
+   },
+   {
+    "recipient": "cloud",
+    "layer": "cui",
+    "when": {
+     "q": "cuiDissem",
+     "hasAny": [
+      "fedonly",
+      "nocon"
+     ]
+    },
+    "light": "stop",
+    "text": "This dissemination control keeps the document away from contractors, and a cloud provider is one.",
+    "cite": "c-cui-registry"
+   },
+   {
     "recipient": "us-employee",
     "layer": "proprietary",
     "when": {
@@ -5357,7 +5757,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5401,7 +5803,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5445,7 +5849,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5489,7 +5895,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5533,7 +5941,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5577,7 +5987,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5621,7 +6033,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5665,7 +6079,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5702,17 +6118,10 @@
     "when": {
      "stage": "ownership",
      "in": [
-      "proposal-data",
       "dfars-limited-rights",
       "dfars-restricted-rights",
       "dfars-government-purpose-rights",
-      "dfars-sbir-rights",
-      "dfars-commercial-data",
-      "dfars-commercial-software",
-      "far-limited-rights",
-      "far-restricted-rights",
-      "far-sbir-rights",
-      "far-commercial"
+      "dfars-sbir-rights"
      ]
     },
     "light": "conditions",
@@ -5724,10 +6133,7 @@
     "layer": "proprietary",
     "when": {
      "stage": "ownership",
-     "in": [
-      "dfars-unlimited-rights",
-      "far-unlimited-rights"
-     ]
+     "is": "dfars-unlimited-rights"
     },
     "light": "ok",
     "text": "With unlimited rights the government may use and share the deliverable freely, so it goes without a restrictive legend.",
@@ -5791,7 +6197,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5835,7 +6243,9 @@
           "far-sbir-rights",
           "far-commercial",
           "dfars-funding-open",
-          "far-funding-open"
+          "far-funding-open",
+          "dfars-unlimited-rights",
+          "far-unlimited-rights"
          ]
         },
         {
@@ -5849,6 +6259,108 @@
     "light": "stop",
     "text": "Publishing someone else's proprietary information breaks the agreement and can be misappropriation of a trade secret.",
     "cite": "c-18usc-1839"
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "in": [
+      "far-limited-rights",
+      "far-restricted-rights"
+     ]
+    },
+    "cite": "c-far-52-227-14",
+    "text": "Deliver it with the notice shown above. The notice lists the few purposes for which the government may share the data outside the government."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "is": "far-sbir-rights"
+    },
+    "cite": "c-far-52-227-20",
+    "text": "Deliver it with the SBIR rights notice shown above. During the protection period the government uses the data for government purposes only, and it may share them with its support contractors."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "is": "proposal-data"
+    },
+    "cite": "c-far-52-215-1",
+    "text": "Put the proposal legend on the title page and mark each restricted sheet. The government may use the data only to evaluate the proposal, unless a contract award gives it more rights."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "is": "dfars-commercial-data"
+    },
+    "cite": "c-dfars-252-227-7015",
+    "text": "The government may use commercial technical data inside the government. It may not release the data outside the government without the company's written permission, apart from a few cases such as emergency repair."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "is": "dfars-commercial-software"
+    },
+    "cite": "c-dfars-227-7202-3",
+    "text": "The government gets only the rights in the license the software is sold under. Deliver it with that license."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "conditions",
+    "when": {
+     "stage": "ownership",
+     "is": "far-commercial"
+    },
+    "cite": "c-far-12-211",
+    "text": "The government gets only the rights the company customarily gives the public with the product. Deliver it with those license terms."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "ok",
+    "when": {
+     "stage": "ownership",
+     "is": "far-unlimited-rights"
+    },
+    "cite": "c-far-52-227-14",
+    "text": "With unlimited rights the government may use and share the deliverable freely, so it goes without a restrictive notice."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "stop",
+    "when": {
+     "stage": "ownership",
+     "is": "dfars-funding-open"
+    },
+    "cite": "c-dfars-252-227-7013",
+    "text": "Do not deliver it until you know who paid for the development. Data delivered without a restrictive legend is presumed to come with unlimited rights."
+   },
+   {
+    "recipient": "government",
+    "layer": "proprietary",
+    "light": "stop",
+    "when": {
+     "stage": "ownership",
+     "is": "far-funding-open"
+    },
+    "cite": "c-far-52-227-14",
+    "text": "Do not deliver it until you know who paid for the development. Data delivered without a restrictive notice is treated as furnished with unlimited rights."
    }
   ]
  },
@@ -5941,7 +6453,8 @@
     "stage": "government",
     "in": [
      "cui-legacy",
-     "cui-unsure"
+     "cui-unsure",
+     "cui-unmarked-export"
     ]
    },
    "text": "Ask the contracting officer in writing whether this is CUI and, if so, which category and which markings to use.",
@@ -6092,11 +6605,21 @@
   },
   "a-funding-records": {
    "when": {
-    "stage": "ownership",
-    "in": [
-     "dfars-limited-rights",
-     "dfars-restricted-rights",
-     "dfars-government-purpose-rights"
+    "all": [
+     {
+      "stage": "ownership",
+      "in": [
+       "dfars-limited-rights",
+       "dfars-restricted-rights",
+       "dfars-government-purpose-rights"
+      ]
+     },
+     {
+      "not": {
+       "q": "dataType",
+       "is": "sw-noncom"
+      }
+     }
     ]
    },
    "text": "Collect the records that show who paid for the development now, while they are easy to find.",
@@ -6105,10 +6628,7 @@
   "a-funding-ask": {
    "when": {
     "stage": "ownership",
-    "in": [
-     "dfars-funding-open",
-     "far-funding-open"
-    ]
+    "is": "dfars-funding-open"
    },
    "text": "Ask the contracts and finance teams which accounts paid for the development, and hold the delivery until they answer.",
    "cite": "c-dfars-252-227-7013"
@@ -6116,10 +6636,7 @@
   "a-unlimited-confirm": {
    "when": {
     "stage": "ownership",
-    "in": [
-     "dfars-unlimited-rights",
-     "far-unlimited-rights"
-    ]
+    "is": "dfars-unlimited-rights"
    },
    "text": "Ask the contracts office to confirm that the government has unlimited rights. If it does, deliver without a restrictive legend.",
    "cite": "c-dfars-252-227-7013"
@@ -6170,6 +6687,42 @@
    },
    "text": "Ask the manager responsible for the work, or the legal team, whether the company treats this as proprietary.",
    "cite": "c-18usc-1839"
+  },
+  "a-unlimited-confirm-far": {
+   "when": {
+    "stage": "ownership",
+    "is": "far-unlimited-rights"
+   },
+   "text": "Ask the contracts office to confirm that the government has unlimited rights. If it does, deliver without a restrictive notice.",
+   "cite": "c-far-52-227-14"
+  },
+  "a-funding-ask-far": {
+   "when": {
+    "stage": "ownership",
+    "is": "far-funding-open"
+   },
+   "text": "Ask the contracts and finance teams which accounts paid for the development, and hold the delivery until they answer.",
+   "cite": "c-far-52-227-14"
+  },
+  "a-funding-records-sw": {
+   "when": {
+    "all": [
+     {
+      "stage": "ownership",
+      "in": [
+       "dfars-limited-rights",
+       "dfars-restricted-rights",
+       "dfars-government-purpose-rights"
+      ]
+     },
+     {
+      "q": "dataType",
+      "is": "sw-noncom"
+     }
+    ]
+   },
+   "text": "Collect the records that show who paid for the development now, while they are easy to find.",
+   "cite": "c-dfars-252-227-7019"
   }
  },
  "decoder": {
@@ -6282,8 +6835,8 @@
    },
    {
     "id": "d-ear-named",
-    "re": "Export\\s+Administration\\s+Regulations|\\bEAR\\b(?!\\s?99)|15\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:parts?\\s*)?7[3-7][0-9]",
-    "flags": "i",
+    "re": "[Ee]xport\\s+[Aa]dministration\\s+[Rr]egulations|\\bEAR\\b(?!\\s?99)|15\\s*C\\.?\\s*F\\.?\\s*R\\.?\\s*(?:[Pp]arts?\\s*)?7[3-7][0-9]",
+    "flags": "",
     "layer": "ear",
     "label": "EAR notice",
     "meaning": "Someone marked this as subject to the Commerce Department's Export Administration Regulations (EAR). Whether a license is needed depends on the classification number, the destination, the recipient and the end use. With no classification number in the marking, the tool treats it as a listed item until someone confirms.",
@@ -6316,7 +6869,7 @@
    },
    {
     "id": "d-dist-a",
-    "re": "DISTRIBUTION\\s+STATEMENT\\s+A\\b|Approved\\s+for\\s+public\\s+release",
+    "re": "DISTRIBUTION\\s+STATEMENT\\s+A\\b|Approved\\s+for\\s+public\\s+release\\s*[:;,.]?\\s*distribution\\s+(?:is\\s+)?unlimited",
     "flags": "i",
     "layer": "cui",
     "label": "Distribution statement A",
@@ -6367,8 +6920,57 @@
     }
    },
    {
+    "id": "d-far-sbir",
+    "re": "SBIR\\s+RIGHTS\\s+NOTICE|furnished\\s+with\\s+SBIR\\s+rights",
+    "flags": "i",
+    "layer": "proprietary",
+    "label": "FAR SBIR rights notice",
+    "meaning": "Small business research data delivered to a civilian agency. The government uses it for government purposes only during the protection period.",
+    "cite": "c-far-52-227-20",
+    "implies": {
+     "classified": "no",
+     "owner": "third",
+     "destination": "civilian",
+     "dataType": "tech-noncom",
+     "funding": "sbir"
+    }
+   },
+   {
+    "id": "d-sbir",
+    "re": "SBIR(?:/STTR)?\\s+DATA\\s+RIGHTS",
+    "flags": "i",
+    "layer": "proprietary",
+    "label": "Small business research data rights legend",
+    "meaning": "This data came out of a Small Business Innovation Research or Small Business Technology Transfer award and is protected for the period shown.",
+    "cite": "c-dfars-252-227-7018",
+    "implies": {
+     "classified": "no",
+     "owner": "third",
+     "destination": "dod",
+     "dataType": "tech-noncom",
+     "funding": "sbir"
+    }
+   },
+   {
+    "id": "d-far-limited",
+    "re": "LIMITED\\s+RIGHTS\\s+NOTICE",
+    "flags": "i",
+    "layer": "proprietary",
+    "label": "FAR limited rights notice",
+    "meaning": "Technical data developed at private expense and delivered to a civilian agency. The government may not use it for manufacture or disclose it outside the government, apart from the purposes the notice lists.",
+    "cite": "c-far-52-227-14",
+    "implies": {
+     "classified": "no",
+     "owner": "third",
+     "destination": "civilian",
+     "kind": "technical",
+     "dataType": "tech-noncom",
+     "funding": "private"
+    }
+   },
+   {
     "id": "d-limited-rights",
-    "re": "\\bLIMITED\\s+RIGHTS\\b",
+    "re": "\\bLIMITED\\s+RIGHTS\\b(?!\\s+NOTICE)",
     "flags": "i",
     "layer": "proprietary",
     "label": "Limited rights legend",
@@ -6384,8 +6986,25 @@
     }
    },
    {
+    "id": "d-far-restricted",
+    "re": "RESTRICTED\\s+RIGHTS\\s+NOTICE",
+    "flags": "i",
+    "layer": "proprietary",
+    "label": "FAR restricted rights notice",
+    "meaning": "Software developed at private expense and delivered to a civilian agency. Use, copying and disclosure are limited to what the contract allows.",
+    "cite": "c-far-52-227-14",
+    "implies": {
+     "classified": "no",
+     "owner": "third",
+     "destination": "civilian",
+     "kind": "software",
+     "dataType": "sw-noncom",
+     "funding": "private"
+    }
+   },
+   {
     "id": "d-restricted-rights",
-    "re": "\\bRESTRICTED\\s+RIGHTS\\b",
+    "re": "\\bRESTRICTED\\s+RIGHTS\\b(?!\\s+NOTICE)",
     "flags": "i",
     "layer": "proprietary",
     "label": "Restricted rights legend",
@@ -6402,7 +7021,7 @@
    },
    {
     "id": "d-gpr",
-    "re": "\\bGOVERNMENT\\s+PURPOSE\\s+RIGHTS\\b",
+    "re": "\\bGOVERNMENT\\s+PURPOSE\\s+RIGHTS\\b(?!\\s+PERIOD)",
     "flags": "i",
     "layer": "proprietary",
     "label": "Government purpose rights legend",
@@ -6417,24 +7036,8 @@
     }
    },
    {
-    "id": "d-sbir",
-    "re": "SBIR(?:/STTR)?\\s+DATA\\s+RIGHTS|SBIR\\s+Rights\\s+Notice",
-    "flags": "i",
-    "layer": "proprietary",
-    "label": "Small business research data rights legend",
-    "meaning": "This data came out of a Small Business Innovation Research or Small Business Technology Transfer award and is protected for the period shown.",
-    "cite": "c-dfars-252-227-7018",
-    "implies": {
-     "classified": "no",
-     "owner": "third",
-     "destination": "dod",
-     "dataType": "tech-noncom",
-     "funding": "sbir"
-    }
-   },
-   {
     "id": "d-proposal",
-    "re": "subject\\s+to\\s+the\\s+restriction\\s+on\\s+the\\s+title\\s+page|shall\\s+not\\s+be\\s+disclosed\\s+outside\\s+the\\s+Government",
+    "re": "This\\s+proposal\\s+includes\\s+data\\s+that\\s+shall\\s+not\\s+be\\s+disclosed|subject\\s+to\\s+the\\s+restriction\\s+on\\s+the\\s+title\\s+page",
     "flags": "i",
     "layer": "proprietary",
     "label": "Proposal data legend",
@@ -6888,7 +7491,7 @@
   {
    "id": "ex-defense-drawing",
    "label": "A drawing of a military aircraft part",
-   "blurb": "Made under a defense contract with the company's own money, and headed for delivery.",
+   "blurb": "The company developed the part earlier with its own money, and the drawing is now a deliverable under a defense contract.",
    "answers": {
     "classified": "no",
     "kind": "technical",
@@ -7245,7 +7848,7 @@
     "layers": {
      "itar": "clear",
      "ear": "clear",
-     "cui": "applies",
+     "cui": "clear",
      "proprietary": "clear"
     },
     "complete": true
@@ -7276,7 +7879,7 @@
     "layers": {
      "itar": "clear",
      "ear": "applies",
-     "cui": "applies",
+     "cui": "clear",
      "proprietary": "applies"
     },
     "complete": true
