@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Policy Check &mdash; jcsylvan.ai</title>
+  <meta name="description" content="Read a cyber insurance quote before you sign it. Enter the limits, caps, waiting periods and exclusions from a quote or a policy. The tool rates each term, walks real incidents through the numbers, and writes the questions to take back to your broker. Runs entirely in your browser.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root { --gold: #f0c040; --gap: #ff7a6f; --watch: #e0b84a; --unknown: #b9b9b9; --ok: #6fd17f; --strong: #6cb8ff; }
+    .r-gap { --c: var(--gap); } .r-watch { --c: var(--watch); } .r-unknown { --c: var(--unknown); }
+    .r-ok { --c: var(--ok); } .r-strong { --c: var(--strong); } .r-noted { --c: #8a8a8a; } .r-unanswered { --c: #5a5a5a; }
+
+    body {
+      font-family: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", monospace;
+      background-color: #0a0a0a; color: #e0e0e0; min-height: 100vh; padding: 2rem;
+    }
+    a { color: #f0c040; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; color: #929292; font-size: 0.85rem; }
+    .back-link:hover { color: #e0e0e0; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; color: #f0c040; font-weight: 600; }
+    .subtitle { color: #999; font-size: 0.85rem; margin-bottom: 1.25rem; max-width: 780px; line-height: 1.55; }
+    .subtitle b { color: #ccc; font-weight: 600; }
+    :focus-visible { outline: 2px solid #f0c040; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .note { background: #15120a; border: 1px solid #3a3320; border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 0.8rem; line-height: 1.6; color: #c9b979; margin-bottom: 1.5rem; }
+    .note b { color: #f0c040; }
+    .warn { background: #1a0f0f; border: 1px solid #5a2424; border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 0.82rem; line-height: 1.6; color: #ffb3a8; margin-bottom: 1.5rem; }
+    .warn b { color: #ff7a6f; }
+
+    /* ---------- tabs ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; border-bottom: 1px solid #222; padding-bottom: 0.9rem; }
+    .tab { background: #151515; border: 1px solid #333; border-radius: 12px; color: #aaa; font-family: inherit; font-size: 0.78rem; padding: 0.4rem 0.95rem; cursor: pointer; min-height: 2.1rem; }
+    .tab:hover { border-color: #f0c040; color: #f0c040; }
+    .tab[aria-selected="true"] { border-color: #f0c040; color: #0a0a0a; background: #f0c040; font-weight: 600; }
+    .tab .n { opacity: 0.75; margin-left: 0.3rem; }
+    .viewbar { display: flex; justify-content: flex-end; margin: -0.5rem 0 1rem; }
+
+    /* ---------- cards ---------- */
+    .card { background: #111; border: 1px solid #222; border-radius: 6px; padding: 1.25rem; margin-bottom: 1.5rem; scroll-margin-top: 1rem; }
+    .card h2 { font-size: 0.8rem; color: #999; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .card-head h2 { margin-bottom: 0.75rem; }
+    .card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .lead { color: #aaa; font-size: 0.82rem; line-height: 1.55; margin-bottom: 1rem; max-width: 800px; }
+    .hint { color: #929292; font-size: 0.75rem; margin-top: 0.6rem; line-height: 1.5; }
+    .hint.bad { color: #ff9d94; }
+    .empty { color: #929292; font-size: 0.82rem; line-height: 1.5; padding: 0.5rem 0; }
+    .said { color: #6fd17f; font-size: 0.75rem; }
+    details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary h2 { margin-bottom: 0; }
+    details.fold > summary::after { content: "Show"; color: #f0c040; font-size: 0.75rem; }
+    details.fold[open] > summary::after { content: "Hide"; }
+    details.fold[open] > summary { margin-bottom: 0.9rem; }
+
+    .btn { background: none; border: 1px solid #4a3a10; border-radius: 4px; color: #f0c040; font-family: inherit; font-size: 0.75rem; padding: 0.4rem 0.8rem; cursor: pointer; letter-spacing: 0.03em; transition: border-color 0.2s ease, background 0.2s ease; }
+    .btn:hover { border-color: #f0c040; background: #1a1505; }
+    .btn.quiet { color: #999; border-color: #333; }
+    .btn.quiet:hover { color: #e0e0e0; border-color: #666; background: #161616; }
+    .btn.danger:hover { color: #ff9d94; border-color: #5e2a2a; background: #1a0f0f; }
+    .btn.solid { background: #f0c040; color: #0a0a0a; border-color: #f0c040; font-weight: 600; }
+    .btn.solid:hover { background: #ffd35a; }
+    .btn.link { border: none; padding: 0; color: #f0c040; font-size: 0.74rem; text-decoration: underline; text-underline-offset: 2px; }
+    .btn.link:hover { background: none; color: #ffd35a; }
+    label.btn:focus-within { outline: 2px solid #f0c040; outline-offset: 2px; }
+
+    textarea, input[type="text"] { width: 100%; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: #e0e0e0; font-family: inherit; font-size: 0.9rem; padding: 0.6rem 0.7rem; outline: none; resize: vertical; line-height: 1.5; }
+    textarea:focus, input[type="text"]:focus { border-color: #f0c040; }
+    textarea::placeholder, input::placeholder { color: #8a8a8a; font-style: italic; }
+    label.fl { display: block; color: #999; font-size: 0.78rem; margin-bottom: 0.35rem; line-height: 1.5; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; color: #aaa; font-family: inherit; font-size: 0.72rem; padding: 0.32rem 0.75rem; cursor: pointer; text-align: left; line-height: 1.35; }
+    .chip:hover, label.chip:focus-within { border-color: #f0c040; color: #f0c040; }
+    a.cite { font-size: 0.72rem; border-bottom: 1px dotted #6a5a20; }
+    a.cite:hover { text-decoration: none; border-bottom-style: solid; }
+    .cites { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; }
+
+    .badge { display: inline-block; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 10px; white-space: nowrap;
+      border: 1px solid color-mix(in srgb, var(--c) 55%, #0a0a0a); color: var(--c); background: color-mix(in srgb, var(--c) 14%, #0a0a0a); }
+    .badge.r-unknown { border-style: dashed; }
+    .badge.r-noted, .badge.r-unanswered { color: #929292; background: none; border-color: #2a2a2a; }
+    .sg { color: var(--c); font-size: 0.8rem; width: 1rem; text-align: center; flex: none; }
+
+    /* ---------- check a quote ---------- */
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.5rem; align-items: start; }
+    .side { position: sticky; top: 1rem; }
+    .mini { display: none; }
+    .start p { color: #999; font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.55rem; }
+    .start .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+
+    .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+    .pq { min-width: 0; border: none; }
+    .pq .pt, .pq legend { display: block; font-size: 0.82rem; color: #e0e0e0; line-height: 1.45; font-weight: 600; padding: 0; }
+    .pq .ph { color: #999; font-size: 0.74rem; line-height: 1.5; margin: 0.2rem 0 0.45rem; }
+    .seg { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .seg label { display: inline-flex; align-items: center; gap: 0.4rem; background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 0.4rem 0.7rem; font-size: 0.8rem; cursor: pointer; min-height: 2.1rem; }
+    .seg label.on { border-color: #f0c040; background: #1a1505; }
+    .seg input { accent-color: #f0c040; }
+    .numrow { display: flex; align-items: center; gap: 0.5rem; max-width: 330px; }
+    .numrow .pre, .numrow .suf { color: #999; font-size: 0.85rem; flex: none; }
+
+    .sec h2 { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
+    .sec h2 .pr { text-transform: none; letter-spacing: 0; color: #929292; }
+    .sec .blurb { color: #999; font-size: 0.76rem; line-height: 1.5; margin-bottom: 0.6rem; }
+    .term { border-top: 1px solid #1c1c1c; }
+    .term h3 { font-weight: inherit; font-size: inherit; }
+    .trow { width: 100%; display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; gap: 0.1rem 0.6rem; align-items: center; background: none; border: none; color: inherit; font-family: inherit; text-align: left; padding: 0.7rem 0.25rem; cursor: pointer; min-height: 2.75rem; }
+    .trow:hover .nm { color: #f0c040; }
+    .trow .nm { font-size: 0.86rem; color: #e0e0e0; font-weight: 600; line-height: 1.4; }
+    .trow .av { grid-column: 2; font-size: 0.76rem; color: #999; line-height: 1.45; overflow-wrap: anywhere; }
+    .trow .badge { grid-row: 1; grid-column: 3; }
+    .trow[aria-expanded="true"] .nm { color: #f0c040; }
+    .panel { padding: 0.2rem 0.25rem 1.1rem 1.85rem; }
+    .q { border: none; min-width: 0; }
+    .q legend, .q .ql { display: block; font-size: 0.88rem; color: #e0e0e0; font-weight: 600; line-height: 1.45; padding: 0; margin-bottom: 0.4rem; }
+    details.what { margin: 0.1rem 0 0.7rem; }
+    details.what summary { color: #f0c040; font-size: 0.75rem; cursor: pointer; }
+    details.what p { color: #aaa; font-size: 0.78rem; line-height: 1.6; margin-top: 0.45rem; max-width: 640px; }
+    details.what b { color: #ccc; font-weight: 600; }
+    .opts { display: grid; gap: 0.45rem; margin-top: 0.3rem; }
+    label.opt { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.1rem 0.65rem; align-items: start; background: #151515; border: 1px solid #2a2a2a; border-radius: 6px; padding: 0.6rem 0.8rem; cursor: pointer; min-height: 2.6rem; transition: border-color 0.15s ease, background 0.15s ease; }
+    label.opt:hover { border-color: #6a5a20; }
+    label.opt input { width: 1rem; height: 1rem; margin-top: 0.15rem; accent-color: #f0c040; cursor: pointer; }
+    label.opt .lab { font-size: 0.83rem; color: #e0e0e0; line-height: 1.45; }
+    label.opt .oh { grid-column: 2; font-size: 0.75rem; color: #999; line-height: 1.5; }
+    label.opt.on { border-color: #f0c040; background: #1a1505; }
+    label.opt.cant .lab { color: #aaa; }
+    .amt { margin: 0.6rem 0 0 1.75rem; }
+    .means { margin-top: 0.7rem; font-size: 0.8rem; line-height: 1.6; color: #ccc; background: #0d0d0d; border-left: 3px solid var(--c); padding: 0.55rem 0.8rem; border-radius: 0 4px 4px 0; overflow-wrap: anywhere; }
+    .means .mh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; margin-bottom: 0.25rem; }
+    .means .mt { color: #e0e0e0; font-weight: 600; font-size: 0.8rem; }
+    .means .ask { color: #c9b979; margin-top: 0.3rem; }
+    .means .ask b, .finding .ask b { color: #f0c040; font-weight: 600; }
+    .pnav { margin-top: 0.8rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .tilesec { margin-bottom: 0.7rem; }
+    .tilesec .tl { color: #929292; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .tile { width: 1.75rem; height: 1.75rem; border-radius: 4px; font-family: inherit; font-size: 0.74rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid color-mix(in srgb, var(--c) 60%, #0a0a0a); color: var(--c); background: color-mix(in srgb, var(--c) 16%, #0a0a0a); }
+    .tile.r-unanswered { border-style: dashed; background: none; }
+    .tile:hover { border-color: #f0c040; }
+    .tile.cur { outline: 2px solid #f0c040; outline-offset: 1px; }
+    ul.legend { list-style: none; margin-top: 0.9rem; border-top: 1px solid #1c1c1c; padding-top: 0.6rem; }
+    ul.legend li { display: grid; grid-template-columns: 1rem 1fr auto; gap: 0.5rem; align-items: center; font-size: 0.78rem; color: #bbb; padding: 0.18rem 0; }
+    ul.legend .ct { color: #e0e0e0; font-weight: 600; }
+    .savebox { margin-top: 0.9rem; border-top: 1px solid #1c1c1c; padding-top: 0.8rem; display: grid; gap: 0.5rem; }
+
+    /* ---------- results ---------- */
+    .tally { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+    .stat { background: #0d0d0d; border: 1px solid #222; border-top: 3px solid var(--c); border-radius: 6px; padding: 0.7rem 0.75rem; min-width: 0; }
+    .stat .num { font-size: 1.5rem; color: var(--c); font-weight: 600; line-height: 1.1; }
+    .stat .lb { font-size: 0.72rem; color: #bbb; margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat .pl { font-size: 0.7rem; color: #929292; line-height: 1.45; margin-top: 0.3rem; }
+    ol.asks { margin-left: 1.4rem; }
+    ol.asks li { color: #ddd; font-size: 0.82rem; line-height: 1.6; margin-top: 0.5rem; padding-left: 0.2rem; overflow-wrap: anywhere; }
+    ol.asks .about { color: #929292; font-size: 0.72rem; }
+    .fgroup h3 { font-size: 0.86rem; color: var(--c); font-weight: 600; margin: 1.2rem 0 0.2rem; }
+    .fgroup:first-child h3 { margin-top: 0; }
+    .finding { border-top: 1px solid #1c1c1c; padding: 0.75rem 0 0.75rem 0.8rem; border-left: 3px solid var(--c); margin-top: 0.5rem; background: #0d0d0d; border-radius: 0 4px 4px 0; padding-right: 0.8rem; }
+    .finding .fh { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; align-items: baseline; justify-content: space-between; }
+    .finding .nm { font-size: 0.86rem; color: #e0e0e0; font-weight: 600; }
+    .finding .an { font-size: 0.74rem; color: #999; margin-top: 0.15rem; overflow-wrap: anywhere; }
+    .finding .tx { font-size: 0.8rem; color: #ccc; line-height: 1.6; margin-top: 0.35rem; overflow-wrap: anywhere; }
+    .finding .ask { font-size: 0.8rem; color: #c9b979; line-height: 1.6; margin-top: 0.3rem; }
+    .finding .cites { margin-top: 0.35rem; }
+
+    /* ---------- stress test ---------- */
+    .bar { display: flex; height: 1.5rem; border-radius: 4px; overflow: hidden; background: #1a1a1a; border: 1px solid #2a2a2a; margin: 0.4rem 0 0.5rem; }
+    .bar span { display: block; height: 100%; min-width: 0; }
+    .bar .pays { background: #2f8f48; }
+    .bar .maybe { background: repeating-linear-gradient(45deg, #8a7a40 0 6px, #3a3320 6px 12px); }
+    .bar .you { background: #b3463d; }
+    .barkey { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.78rem; color: #bbb; margin-bottom: 0.9rem; }
+    .barkey b { color: #e0e0e0; font-weight: 600; }
+    .barkey .k::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: -1px; background: var(--k); }
+    .barkey .k.kp { --k: #2f8f48; } .barkey .k.km { --k: #8a7a40; } .barkey .k.ky { --k: #b3463d; }
+    .agrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.25rem; margin-top: 0.8rem; }
+    .agrid .ph { color: #929292; font-size: 0.72rem; line-height: 1.5; margin-top: 0.3rem; }
+    details.assume { margin-top: 0.9rem; border-top: 1px solid #1c1c1c; padding-top: 0.7rem; }
+    details.assume summary { color: #f0c040; font-size: 0.78rem; cursor: pointer; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    tr.tot td { border-top: 1px solid #333; color: #e0e0e0; font-weight: 600; }
+
+    /* ---------- read the wording ---------- */
+    .hit { border-top: 1px solid #1c1c1c; padding: 0.85rem 0; min-width: 0; }
+    .hit:first-child { border-top: none; padding-top: 0; }
+    .hit .hh { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; }
+    .hit .nm { font-size: 0.86rem; color: #e0e0e0; font-weight: 600; }
+    .hit .ct { color: #929292; font-size: 0.72rem; }
+    .hit .mn { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.3rem; }
+    .hit blockquote { font-size: 0.76rem; line-height: 1.6; color: #999; background: #0d0d0d; border-left: 2px solid #333; padding: 0.45rem 0.7rem; margin-top: 0.45rem; border-radius: 0 4px 4px 0; overflow-wrap: anywhere; }
+    .hit mark { background: #3a3320; color: #f0c040; padding: 0 0.15rem; border-radius: 2px; }
+    .badge.t-good { --c: var(--ok); } .badge.t-bad { --c: var(--gap); } .badge.t-neutral { --c: #b9b9b9; }
+    ul.plain { list-style: none; }
+    ul.plain li { color: #bbb; font-size: 0.8rem; line-height: 1.6; margin-top: 0.4rem; overflow-wrap: anywhere; }
+    ul.plain b { color: #e0e0e0; font-weight: 600; }
+
+    /* ---------- side by side ---------- */
+    .saved { display: grid; gap: 0.5rem; }
+    .sq { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; align-items: center; border: 1px solid #222; border-radius: 6px; padding: 0.65rem 0.8rem; background: #0d0d0d; }
+    .sq .nm { font-size: 0.86rem; color: #e0e0e0; font-weight: 600; overflow-wrap: anywhere; }
+    .sq .mt { grid-column: 1; font-size: 0.74rem; color: #999; line-height: 1.5; }
+    .sq .card-actions { grid-row: 1 / span 2; grid-column: 2; }
+    table.cmp td .sg { display: inline-block; margin-right: 0.35rem; }
+    table.cmp tr.diff td.k { color: #f0c040; }
+    table.cmp tr.secrow td { color: #929292; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 1rem; }
+    label.check { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; color: #aaa; cursor: pointer; }
+    label.check input { accent-color: #f0c040; }
+
+    /* ---------- tables and reference ---------- */
+    .tbl-wrap { overflow-x: auto; }
+    table.ref { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.ref th { text-align: left; color: #929292; font-weight: 500; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.6rem; border-bottom: 1px solid #222; }
+    table.ref td { padding: 0.6rem; border-bottom: 1px solid #1a1a1a; vertical-align: top; line-height: 1.55; color: #bbb; overflow-wrap: anywhere; }
+    table.ref tr:last-child td { border-bottom: none; }
+    table.ref td.k { color: #e0e0e0; font-weight: 600; }
+    table.ref .cl { display: none; }
+    dl.gloss { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 0.7rem 1.25rem; }
+    dl.gloss dt { color: #f0c040; font-size: 0.8rem; line-height: 1.5; }
+    dl.gloss dd { color: #bbb; font-size: 0.8rem; line-height: 1.6; }
+    ul.src { list-style: none; columns: 2; column-gap: 2rem; }
+    ul.src li { font-size: 0.76rem; color: #999; line-height: 1.5; margin-bottom: 0.5rem; break-inside: avoid; overflow-wrap: anywhere; }
+
+    .disclaimer { color: #929292; font-size: 0.72rem; line-height: 1.6; border-top: 1px solid #222; padding-top: 1rem; margin-top: 0.5rem; }
+    .disclaimer b { color: #aaa; }
+    .disclaimer p + p { margin-top: 0.6rem; }
+    #record { display: none; }
+
+    /* The short view: on by default. It keeps the terms that decide most claims. */
+    .short-only { display: none; }
+    .simple .short-only { display: block; }
+
+    @media (max-width: 880px) {
+      .grid2 { grid-template-columns: 1fr; }
+      .side { position: static; }
+      .mini { display: flex; gap: 0.35rem; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #0a0a0a; padding: 0.5rem 0; margin: -0.5rem 0 0.75rem; border-bottom: 1px solid #1c1c1c; }
+      .tally { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 1rem 3rem; }
+      .card { padding: 1rem; }
+      .pgrid, .agrid { grid-template-columns: 1fr; }
+      .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding-left: 0.25rem; }
+      dl.gloss { grid-template-columns: 1fr; gap: 0.15rem 0; }
+      dl.gloss dd { margin-bottom: 0.7rem; }
+      ul.src { columns: 1; }
+      .tab { flex: 1 1 auto; min-height: 2.75rem; }
+      .btn { min-height: 2.75rem; padding: 0.5rem 0.9rem; }
+      .btn.link { min-height: 0; padding: 0; }
+      .chip { min-height: 2.4rem; }
+      .tile { width: 2.1rem; height: 2.1rem; }
+      label.opt { padding: 0.8rem; }
+      .sq { grid-template-columns: 1fr; }
+      .sq .card-actions { grid-row: auto; grid-column: 1; margin-top: 0.4rem; }
+      table.ref.stack thead { display: none; }
+      table.ref.stack, table.ref.stack tbody, table.ref.stack tr, table.ref.stack td { display: block; width: 100%; }
+      table.ref.stack tr { padding: 0.7rem 0; border-bottom: 1px solid #1a1a1a; }
+      table.ref.stack td { padding: 0.15rem 0; border-bottom: none; text-align: left; }
+      table.ref.stack td.k { color: #f0c040; margin-bottom: 0.25rem; }
+      table.ref.stack td.nil { display: none; }
+      table.ref.stack tr.tot td { border-top: none; }
+      table.ref.stack .cl { display: block; color: #929292; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, label.opt { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; font-size: 10pt; }
+      .wrap > *:not(#record) { display: none !important; }
+      #record { display: block; color: #000; }
+      #record h1 { color: #000; font-size: 15pt; margin-bottom: 4pt; }
+      #record h2 { font-size: 10.5pt; margin: 14pt 0 5pt; border-bottom: 1px solid #999; padding-bottom: 2pt; text-transform: uppercase; letter-spacing: 0.06em; }
+      #record p, #record li { font-size: 9pt; line-height: 1.5; margin-top: 3pt; }
+      #record ul, #record ol { margin-left: 14pt; }
+      #record .small { font-size: 8pt; color: #333; }
+      #record li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="simple">
+  <div class="wrap">
+    <a href="tools.html" class="back-link">&larr; tools</a>
+    <h1>Cyber Policy Check</h1>
+    <p class="subtitle"><b>Read a cyber insurance quote before you sign it.</b> Enter the terms from a quote or a policy. The tool rates each one, shows what an incident would cost you after the insurer pays, and writes the questions to take back to your broker. Everything runs in this browser tab. Nothing is uploaded.</p>
+
+    <div class="warn" id="draft" hidden><b>Draft content.</b> The terms on this page are still being checked against their sources. Do not rely on anything you read here yet.</div>
+    <div class="warn" id="failed" hidden></div>
+
+    <div class="tabs" role="tablist" aria-label="Views" id="tabs">
+      <button type="button" class="tab" role="tab" id="tab-check" aria-controls="view-check" aria-selected="true">Check a quote</button>
+      <button type="button" class="tab" role="tab" id="tab-results" aria-controls="view-results" aria-selected="false" tabindex="-1">Results<span class="n" id="res-count"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-stress" aria-controls="view-stress" aria-selected="false" tabindex="-1">Stress test</button>
+      <button type="button" class="tab" role="tab" id="tab-read" aria-controls="view-read" aria-selected="false" tabindex="-1">Read the wording</button>
+      <button type="button" class="tab" role="tab" id="tab-compare" aria-controls="view-compare" aria-selected="false" tabindex="-1">Side by side<span class="n" id="cmp-count"></span></button>
+      <button type="button" class="tab" role="tab" id="tab-reference" aria-controls="view-reference" aria-selected="false" tabindex="-1">Reference</button>
+    </div>
+    <div class="viewbar"><button type="button" class="btn quiet" id="detail-toggle">Show every term</button></div>
+
+    <!-- ============================== Check a quote ============================== -->
+    <section role="tabpanel" id="view-check" aria-labelledby="tab-check">
+      <div class="mini" id="mini" aria-hidden="true"></div>
+      <div class="grid2">
+        <div>
+          <div class="card start">
+            <div id="examples" hidden>
+              <p>New here? Load a worked example and change the answers to see the ratings move.</p>
+              <div class="chips" id="example-chips" style="margin-bottom:0.9rem"></div>
+            </div>
+            <div class="row">
+              <p style="margin:0" id="progress">Loading the terms&hellip;</p>
+              <div class="card-actions">
+                <button type="button" class="btn quiet" id="new-quote">New quote, same business</button>
+                <button type="button" class="btn quiet danger" id="restart">Clear everything</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="card fold" id="profile-card" open>
+            <summary><h2>About the business</h2></summary>
+            <p class="lead">Optional. These answers hide terms that do not apply to you and size the stress test. They stay in this browser.</p>
+            <div class="pgrid" id="profile"></div>
+          </details>
+
+          <p class="lead short-only" id="short-note"></p>
+          <div id="terms"></div>
+        </div>
+
+        <aside class="card side" aria-label="The scorecard so far">
+          <h2>The scorecard</h2>
+          <div id="tiles"></div>
+          <ul class="legend" id="legend"></ul>
+          <p class="vh" id="live" role="status" aria-live="polite"></p>
+          <div class="savebox">
+            <label class="fl" for="quote-name" style="margin:0">Name this quote</label>
+            <input type="text" id="quote-name" maxlength="60" autocomplete="off" placeholder="Insurer A, renewal">
+            <div class="card-actions">
+              <button type="button" class="btn" id="save-quote">Save this quote</button>
+              <button type="button" class="btn solid" id="go-results">See the results</button>
+            </div>
+            <span class="said" id="saved-said" role="status"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== Results ============================== -->
+    <section role="tabpanel" id="view-results" aria-labelledby="tab-results" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Where this quote stands</h2>
+          <div class="card-actions"><button type="button" class="btn" id="print">Print or save as PDF</button></div>
+        </div>
+        <div class="tally" id="tally"></div>
+        <p class="lead" id="headline" style="margin-bottom:0"></p>
+      </div>
+      <div class="card" id="asks-card">
+        <div class="card-head">
+          <h2>Questions for your broker</h2>
+          <div class="card-actions"><span class="said" id="copied" role="status"></span><button type="button" class="btn" id="copy-asks">Copy the questions</button></div>
+        </div>
+        <p class="lead">Each gap, each term to watch and each term you could not find turns into one question. Send them before you sign.</p>
+        <ol class="asks" id="asks"></ol>
+      </div>
+      <div class="card" id="findings-card">
+        <h2>Every finding</h2>
+        <div id="findings"></div>
+      </div>
+    </section>
+
+    <!-- ============================== Stress test ============================== -->
+    <section role="tabpanel" id="view-stress" aria-labelledby="tab-stress" hidden>
+      <div class="note"><b>What would this policy pay?</b> Each scenario below walks one incident through the numbers you entered: the caps, the waiting period, the coinsurance, the retention and the limit. Change any assumption to fit your business. This is arithmetic on your answers. A real claim turns on the exact words of the policy.</div>
+      <div id="scenarios"></div>
+    </section>
+
+    <!-- ============================== Read the wording ============================== -->
+    <section role="tabpanel" id="view-read" aria-labelledby="tab-read" hidden>
+      <div class="card">
+        <h2>Read the wording</h2>
+        <p class="lead">Paste a clause, an endorsement or a whole policy. The reader points at the wording it recognizes and says in plain words what that kind of clause does. Your text stays in this browser tab.</p>
+        <div class="chips" style="margin-bottom:0.9rem">
+          <button type="button" class="chip" id="read-sample">Try a sample</button>
+          <label class="chip">Open a PDF or text file<input type="file" id="read-file" class="vh" accept=".pdf,.txt,application/pdf,text/plain"></label>
+          <button type="button" class="chip" id="read-clear">Clear</button>
+        </div>
+        <label class="fl" for="paste">Policy wording</label>
+        <textarea id="paste" rows="8" spellcheck="false" placeholder="Paste policy wording here"></textarea>
+        <p class="hint" id="read-status" role="status"></p>
+        <p class="hint" id="read-note"></p>
+      </div>
+      <div id="read-out" hidden>
+        <div class="card" id="carry-card">
+          <div class="card-head">
+            <h2>Answers it can fill in</h2>
+            <div class="card-actions"><span class="said" id="carried" role="status"></span><button type="button" class="btn" id="carry">Carry these into Check a quote</button></div>
+          </div>
+          <ul class="plain" id="carry-list"></ul>
+        </div>
+        <div class="card">
+          <h2>What it found</h2>
+          <div id="hits"></div>
+        </div>
+        <div class="card" id="missing-card">
+          <h2>What it did not find</h2>
+          <p class="lead">This looks like a whole policy, and the reader saw no wording for the items below. A clause can use other words, so look for each one yourself.</p>
+          <ul class="plain" id="missing"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Side by side ============================== -->
+    <section role="tabpanel" id="view-compare" aria-labelledby="tab-compare" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Saved quotes</h2>
+          <div class="card-actions">
+            <span class="said" id="backup-said" role="status"></span>
+            <button type="button" class="btn quiet" id="backup">Download a backup</button>
+            <label class="btn quiet" style="display:inline-flex;align-items:center">Restore a backup<input type="file" id="restore" class="vh" accept=".json,application/json"></label>
+          </div>
+        </div>
+        <p class="lead">Save each quote under Check a quote, then line up as many as six here. Saved quotes stay in this browser on this device. Nothing is sent anywhere, and clearing your browser data clears them too.</p>
+        <div class="saved" id="saved"></div>
+      </div>
+      <div class="card" id="cmp-card" hidden>
+        <div class="card-head">
+          <h2>Side by side</h2>
+          <div class="card-actions">
+            <label class="check"><input type="checkbox" id="only-diff"> Only rows that differ</label>
+            <button type="button" class="btn" id="csv">Download CSV</button>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table class="ref cmp" id="cmp"></table></div>
+      </div>
+    </section>
+
+    <!-- ============================== Reference ============================== -->
+    <section role="tabpanel" id="view-reference" aria-labelledby="tab-reference" hidden>
+      <div class="card">
+        <h2>How the ratings work</h2>
+        <p class="lead">Each rating looks at a term from the buyer's side of the table and compares it with what most policies offer today.</p>
+        <dl class="gloss" id="rating-key"></dl>
+      </div>
+      <div class="card">
+        <h2>Every term this tool checks</h2>
+        <div class="tbl-wrap"><table class="ref stack" id="term-table"></table></div>
+      </div>
+      <div class="card">
+        <h2>Plain-language glossary</h2>
+        <dl class="gloss" id="gloss"></dl>
+      </div>
+      <div class="card">
+        <h2>Sources <span id="src-count" style="color:#929292;text-transform:none;letter-spacing:0"></span></h2>
+        <p class="lead" id="src-lead"></p>
+        <ul class="src" id="sources"></ul>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <p><b>A first-pass reading aid, offered for study.</b> This page does not sell, quote or recommend insurance, and it is not legal or insurance advice. Policies differ, and the words of your own policy decide a claim. Take the questions it raises to a licensed broker or to coverage counsel. <span id="asof"></span></p>
+      <p>Related tools: <a href="cmmc-status.html">CMMC C3PAO Status Checker</a>, <a href="nis2-tracker.html">NIS2 Requirement Tracker</a> and <a href="artex-defense.html">ARTEX Defense Resources</a>. The terms on this page live in <code>cyber-policy.json</code>.</p>
+    </div>
+
+    <div id="record"></div>
+  </div>
+
+  <script src="cyber-policy.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DRAFT_KEY = "cyber-policy-draft-v1";
+      var QUOTES_KEY = "cyber-policy-quotes-v1";
+      var VIEW_KEY = "cyber-policy-view-v1";
+      var PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      var PDF_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      var MAX_FILE = 40 * 1024 * 1024;   // the largest file the reader opens
+      var MAX_TEXT = 600000;             // matches what the engine reads
+      var MAX_SAVED = 30;
+      var TABS = ["check", "results", "stress", "read", "compare", "reference"];
+      var ORDER = ["gap", "watch", "unknown", "ok", "strong"];
+      var SIGN = { gap: "■", watch: "▲", unknown: "?", ok: "●", strong: "★", noted: "–", unanswered: "○" };
+      var PLURAL = { gap: "Gaps", watch: "To watch", unknown: "To find out", ok: "Standard", strong: "Strong" };
+      var TONE_WORD = { good: "Friendly", bad: "Careful", neutral: "Note" };
+      var UNIT_SUFFIX = { usd: "", days: "days", percent: "%", count: "" };
+
+      var data = null, engine = null, answers = {}, overrides = {}, quoteName = "", result = null;
+      var openId = null, simple = true, quotes = [], lastRead = null, onlyDiff = false, focusNext = null, readTimer = null;
+      try { simple = localStorage.getItem(VIEW_KEY) !== "full"; } catch (e) {}
+
+      function $(id) { return document.getElementById(id); }
+      function own(o, k) { return o != null && Object.prototype.hasOwnProperty.call(o, k); }
+      function isObj(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+      function copyOf(v) { return JSON.parse(JSON.stringify(v)); }
+      // Only https links from the data file are ever rendered.
+      function safeUrl(u) { return /^https:\/\//i.test(u || "") ? u : "#"; }
+      function today() {
+        var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+      function fmtDate(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+        var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        return m && names[Number(m[2]) - 1] ? names[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1] : String(iso || "");
+      }
+      function money(n) { return CyberPolicy.money(n); }
+      function count(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+      // Build a DOM node. Text always goes in as text, never as markup.
+      function el(tag, attrs, kids) {
+        var node = document.createElement(tag), k, v;
+        for (k in attrs || {}) {
+          if (!own(attrs, k)) continue;
+          v = attrs[k];
+          if (v == null || v === false) continue;
+          if (k === "class") node.className = v;
+          else if (k === "text") node.textContent = v;
+          else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2), v);
+          else node.setAttribute(k, v === true ? "" : v);
+        }
+        [].concat(kids == null ? [] : kids).forEach(function (kid) {
+          if (kid != null) node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+        });
+        return node;
+      }
+      function clear(node) { node.textContent = ""; return node; }
+      function badge(rating) { return el("span", { class: "badge r-" + rating, text: ratingWord(rating) }); }
+      function sign(rating) { return el("span", { class: "sg r-" + rating, "aria-hidden": "true", text: SIGN[rating] || "" }); }
+      function ratingWord(rating) {
+        if (rating === "noted") return "Noted";
+        if (rating === "unanswered") return "Not answered";
+        return data.ratings[rating] ? data.ratings[rating].label : "";
+      }
+      function termOf(id) { return data.terms.filter(function (t) { return t.id === id; })[0] || null; }
+      function sectionOf(id) { return data.sections.filter(function (s) { return s.id === id; })[0] || { id: id, title: id }; }
+
+      // A source link, or nothing when the id is unknown.
+      function cite(id) {
+        var c = id && own(data.citations, id) ? data.citations[id] : null;
+        if (!c) return null;
+        return el("a", { class: "cite", href: safeUrl(c.url), target: "_blank", rel: "noopener noreferrer", title: c.title || c.label, text: c.label });
+      }
+      function cites(ids) {
+        var links = [].concat(ids || []).map(cite).filter(Boolean);
+        return links.length ? el("span", { class: "cites" }, links) : null;
+      }
+
+      function say(id, msg) {
+        var node = $(id);
+        node.textContent = msg;
+        clearTimeout(node.t);
+        node.t = setTimeout(function () { node.textContent = ""; }, 3000);
+      }
+      function copyText(text, where) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          say(where, ok ? "Copied." : "Copying is blocked in this browser.");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { say(where, "Copied."); }, fallback);
+        } else { fallback(); }
+      }
+      function download(name, text, type) {
+        var url = URL.createObjectURL(new Blob([text], { type: type }));
+        var a = el("a", { href: url, download: name });
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      // Quote a CSV cell. A cell that a spreadsheet would run as a formula gets a leading apostrophe.
+      function csvCell(v) {
+        var s = String(v == null ? "" : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      // Redraw part of the page and put focus back on the control that had it.
+      function keepFocus(redraw) {
+        var id = focusNext || (document.activeElement ? document.activeElement.id : "");
+        focusNext = null;
+        redraw();
+        var back = id ? $(id) : null;
+        if (back && back !== document.activeElement) back.focus({ preventScroll: true });
+      }
+
+      /* ---------- storage ---------- */
+
+      function cleanName(v) { return typeof v === "string" ? v.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, 60) : ""; }
+      function cleanOverrides(raw) {
+        var out = {};
+        if (!isObj(raw)) return out;
+        data.scenarios.forEach(function (s) {
+          if (!isObj(raw[s.id])) return;
+          s.inputs.forEach(function (inp) {
+            var v = raw[s.id][inp.id];
+            if (typeof v === "number" && isFinite(v) && v >= 0) { (out[s.id] = out[s.id] || {})[inp.id] = v; }
+          });
+        });
+        return out;
+      }
+      function loadDraft() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(DRAFT_KEY));
+          if (!isObj(raw)) return;
+          answers = engine.settle(raw.answers).answers;
+          overrides = cleanOverrides(raw.overrides);
+          quoteName = cleanName(raw.name);
+        } catch (e) {}
+      }
+      function saveDraft() {
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ answers: answers, overrides: overrides, name: quoteName })); } catch (e) {}
+      }
+      // A saved quote is only ever what the engine accepts back.
+      function cleanQuotes(raw) {
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(isObj).slice(0, MAX_SAVED).map(function (q) {
+          return { name: cleanName(q.name) || "Unnamed quote", saved: /^\d{4}-\d{2}-\d{2}$/.test(q.saved || "") ? q.saved : today(),
+            answers: engine.settle(q.answers).answers };
+        });
+      }
+      function loadQuotes() { try { quotes = cleanQuotes(JSON.parse(localStorage.getItem(QUOTES_KEY))); } catch (e) { quotes = []; } }
+      function saveQuotes() { try { localStorage.setItem(QUOTES_KEY, JSON.stringify(quotes)); return true; } catch (e) { return false; } }
+
+      /* ---------- answers ---------- */
+
+      function inView(term) { return !simple || term.core === true; }
+      function shownTerms() {
+        return data.terms.filter(function (t) { return result.terms[t.id].visible && inView(t); });
+      }
+      function nextOpen(afterId) {
+        var list = shownTerms(), start = 0, i;
+        for (i = 0; i < list.length; i++) if (list[i].id === afterId) start = i + 1;
+        for (i = 0; i < list.length; i++) {
+          var t = list[(start + i) % list.length];
+          if (!result.terms[t.id].answered && t.id !== afterId) return t;
+        }
+        return null;
+      }
+
+      function setAnswer(id, value) {
+        if (value == null || value === "") { delete answers[id]; delete answers[id + ".amount"]; }
+        else answers[id] = value;
+        update();
+      }
+
+      function update() {
+        result = engine.evaluate(answers);
+        answers = copyOf(result.answers);
+        saveDraft();
+        keepFocus(function () {
+          renderProfile();
+          renderTerms();
+          renderSide();
+          renderResults();
+          renderStress();
+        });
+      }
+
+      // 50000 reads more easily as 50,000, for dollars and for plain counts alike.
+      var grouped = CyberPolicy.grouped;
+
+      // A number box commits when the reader leaves it or presses Enter, so typing is never interrupted.
+      function numberBox(opts) {
+        var input = el("input", { type: "text", inputmode: "decimal", id: opts.id, autocomplete: "off", placeholder: opts.placeholder || "",
+          value: typeof opts.value === "number" ? grouped(opts.value) : "", "aria-describedby": opts.id + "-echo" });
+        var echo = el("p", { class: "hint", id: opts.id + "-echo", "aria-live": "polite" });
+        function parsed() {
+          var raw = input.value.trim();
+          if (raw === "") return { empty: true };
+          var n = CyberPolicy.parseAmount(raw.replace(/%$/, ""));
+          if (n === null) return { error: "Enter a number such as 250,000, 250k or 1.5m." };
+          if (typeof opts.max === "number" && n > opts.max) return { error: "That is above the most this box takes, which is " + grouped(opts.max) + "." };
+          return { value: n };
+        }
+        function commit() {
+          var p = parsed();
+          if (p.error) { echo.className = "hint bad"; echo.textContent = p.error; return; }
+          var next = p.empty ? null : p.value;
+          if (next === (typeof opts.value === "number" ? opts.value : null)) return;
+          // Leaving the box fires this before focus lands on the next control. Wait one tick so the
+          // redraw can find where the reader went and put focus back there.
+          setTimeout(function () { opts.onCommit(next); }, 0);
+        }
+        input.addEventListener("input", function () {
+          var p = parsed();
+          echo.className = "hint" + (p.error ? " bad" : "");
+          echo.textContent = p.error ? p.error : p.empty || !opts.money ? "" : "Reads as " + money(p.value) + ".";
+        });
+        input.addEventListener("change", commit);
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); commit(); } });
+        return { input: input, echo: echo };
+      }
+
+      /* ---------- about the business ---------- */
+
+      function renderProfile() {
+        var box = clear($("profile"));
+        data.profile.forEach(function (q) {
+          if (!result.visible[q.id]) return;
+          var value = answers[q.id];
+          if (q.type === "single") {
+            box.appendChild(el("fieldset", { class: "pq" }, [
+              el("legend", { text: q.text }), q.help ? el("p", { class: "ph", text: q.help }) : null,
+              el("div", { class: "seg" }, q.options.map(function (o) {
+                var id = "p-" + q.id + "-" + o.id, on = value === o.id;
+                var input = el("input", { type: "radio", name: "p-" + q.id, id: id, checked: on });
+                input.addEventListener("change", function () { setAnswer(q.id, o.id); });
+                return el("label", { class: on ? "on" : "", "for": id }, [input, o.label]);
+              }).concat(value != null ? [el("button", { type: "button", class: "btn link", id: "p-" + q.id + "-clear", text: "Clear",
+                "aria-label": "Clear the answer to: " + q.text, onclick: function () { setAnswer(q.id, null); } })] : []))
+            ]));
+            return;
+          }
+          var isMoney = q.type === "money";
+          var nb = numberBox({ id: "p-" + q.id, value: value, money: isMoney, max: q.max, placeholder: q.placeholder || (isMoney ? "10,000,000" : ""),
+            onCommit: function (v) { setAnswer(q.id, v); } });
+          box.appendChild(el("div", { class: "pq" }, [
+            el("label", { class: "pt", "for": "p-" + q.id, text: q.text }), q.help ? el("p", { class: "ph", text: q.help }) : null,
+            el("div", { class: "numrow" }, [isMoney ? el("span", { class: "pre", text: "$" }) : null, nb.input,
+              !isMoney && q.unit ? el("span", { class: "suf", text: q.unit }) : null]),
+            nb.echo
+          ]));
+        });
+      }
+
+      /* ---------- the terms ---------- */
+
+      function optionCard(term, id, label, hint, checked, extra) {
+        var domId = "t-" + term.id + "-" + id;
+        var input = el("input", { type: "radio", name: "t-" + term.id, id: domId, checked: checked });
+        input.addEventListener("change", function () { openId = term.id; setAnswer(term.id, id); });
+        return el("label", { class: "opt" + (checked ? " on" : "") + (extra || ""), "for": domId }, [
+          input, el("span", { class: "lab", text: label }), hint ? el("span", { class: "oh", text: hint }) : null]);
+      }
+
+      function whatIsThis(term) {
+        return el("details", { class: "what" }, [
+          el("summary", { text: "What this is and where to find it" }),
+          el("p", { text: term.plain }),
+          el("p", {}, [el("b", { text: "Why it matters. " }), term.why]),
+          term.where ? el("p", {}, [el("b", { text: "Where to look. " }), term.where]) : null,
+          cites(term.cite) ? el("p", {}, [el("b", { text: "Sources. " }), cites(term.cite)]) : null
+        ]);
+      }
+
+      function findingBox(f) {
+        return el("div", { class: "means r-" + f.rating }, [
+          el("div", { class: "mh" }, [badge(f.rating), el("span", { class: "mt", text: f.title })]),
+          el("p", { text: f.text }),
+          f.ask ? el("p", { class: "ask" }, [el("b", { text: "Ask. " }), f.ask]) : null,
+          cites(f.cite)
+        ]);
+      }
+
+      function editor(term) {
+        var value = answers[term.id], words = data.words, kids = [];
+        var cant = "I can't tell from the quote";
+        if (term.type === "choice" || term.type === "coverage") {
+          var opts = term.type === "choice"
+            ? term.options.map(function (o) { return optionCard(term, o.id, o.label, o.hint, value === o.id); })
+            : [optionCard(term, "full", words.full, null, value === "full"),
+               optionCard(term, "sublimit", "Covered, with its own smaller cap", "Insurers call this a sublimit.", value === "sublimit"),
+               optionCard(term, "none", words.none, null, value === "none")];
+          opts.push(optionCard(term, "unknown", cant, null, value === "unknown", " cant"));
+          kids.push(el("fieldset", { class: "q" }, [el("legend", { text: term.text }), whatIsThis(term), el("div", { class: "opts" }, opts)]));
+          if (term.type === "coverage" && value === "sublimit") {
+            var cap = numberBox({ id: "amt-" + term.id, value: answers[term.id + ".amount"], money: true, placeholder: "250,000",
+              onCommit: function (v) { if (v == null) delete answers[term.id + ".amount"]; else answers[term.id + ".amount"] = v; openId = term.id; update(); } });
+            kids.push(el("div", { class: "amt" }, [el("label", { class: "fl", "for": "amt-" + term.id, text: "How much is the cap?" }),
+              el("div", { class: "numrow" }, [el("span", { class: "pre", text: "$" }), cap.input]), cap.echo]));
+          }
+        } else {
+          var isMoney = term.type === "money";
+          var nb = numberBox({ id: "t-" + term.id, value: value, money: isMoney, max: term.max, placeholder: term.placeholder || (isMoney ? "1,000,000" : ""),
+            onCommit: function (v) { openId = term.id; setAnswer(term.id, v); } });
+          var unk = el("input", { type: "checkbox", id: "t-" + term.id + "-unknown", checked: value === "unknown" });
+          unk.addEventListener("change", function () { openId = term.id; setAnswer(term.id, unk.checked ? "unknown" : null); });
+          kids.push(el("div", { class: "q" }, [
+            el("label", { class: "ql", "for": "t-" + term.id, text: term.text }), whatIsThis(term),
+            el("div", { class: "numrow" }, [isMoney ? el("span", { class: "pre", text: "$" }) : null, nb.input, !isMoney ? el("span", { class: "suf", text: term.unit === "%" ? "%" : term.unit }) : null]),
+            nb.echo,
+            el("label", { class: "check", "for": "t-" + term.id + "-unknown", style: "margin-top:0.6rem" }, [unk, cant])
+          ]));
+        }
+        result.terms[term.id].findings.forEach(function (f) { kids.push(findingBox(f)); });
+        var next = nextOpen(term.id), nav = [];
+        if (next) nav.push(el("button", { type: "button", class: "btn", id: "next-" + term.id, text: "Next: " + next.name, onclick: function () { openTerm(next.id, true); } }));
+        if (value != null) nav.push(el("button", { type: "button", class: "btn quiet", id: "clear-" + term.id, text: "Clear this answer", onclick: function () { openId = term.id; focusNext = "row-" + term.id; setAnswer(term.id, null); } }));
+        if (nav.length) kids.push(el("div", { class: "pnav" }, nav));
+        return kids;
+      }
+
+      function firstControl(id) {
+        var panel = $("panel-" + id);
+        if (!panel) return null;
+        return panel.querySelector("input:checked") || panel.querySelector("input") || null;
+      }
+
+      function openTerm(id, moveFocus) {
+        var term = termOf(id);
+        if (!term) return;
+        if (simple && !term.core) { simple = false; applyView(); }
+        openId = id;
+        keepFocus(function () { renderTerms(); renderSide(); });
+        var row = $("row-" + id);
+        if (!row) return;
+        if (moveFocus) { var first = firstControl(id); (first || row).focus({ preventScroll: true }); }
+        row.scrollIntoView({ block: "nearest" });
+      }
+
+      function renderTerms() {
+        var box = clear($("terms"));
+        data.sections.forEach(function (sec) {
+          var list = shownTerms().filter(function (t) { return t.section === sec.id; });
+          if (!list.length) return;
+          var done = list.filter(function (t) { return result.terms[t.id].answered; }).length;
+          var card = el("div", { class: "card sec", id: "sec-" + sec.id }, [
+            el("h2", {}, [el("span", { text: sec.title }), el("span", { class: "pr", text: done + " of " + list.length })]),
+            sec.blurb ? el("p", { class: "blurb", text: sec.blurb }) : null
+          ]);
+          list.forEach(function (term) {
+            var t = result.terms[term.id], open = term.id === openId;
+            var row = el("button", { type: "button", class: "trow", id: "row-" + term.id, "aria-expanded": open ? "true" : "false", "aria-controls": "panel-" + term.id,
+              onclick: function () { openId = open ? null : term.id; focusNext = "row-" + term.id; keepFocus(function () { renderTerms(); renderSide(); }); } }, [
+              sign(t.rating), el("span", { class: "nm", text: term.name }), badge(t.rating),
+              el("span", { class: "av", text: t.answered ? t.text : "Not answered yet" })
+            ]);
+            card.appendChild(el("div", { class: "term r-" + t.rating, id: "term-" + term.id }, [
+              el("h3", {}, [row]),
+              open ? el("div", { class: "panel", id: "panel-" + term.id, role: "region", "aria-labelledby": "row-" + term.id }, editor(term)) : null
+            ]));
+          });
+          box.appendChild(card);
+        });
+        var total = result.progress.total, core = result.progress.coreTotal;
+        $("short-note").textContent = "The short list holds the " + core + " terms that decide most claims. Choose Show every term to review all " + total + ".";
+      }
+
+      /* ---------- the scorecard ---------- */
+
+      function renderSide() {
+        var tiles = clear($("tiles")), legend = clear($("legend")), mini = clear($("mini"));
+        data.sections.forEach(function (sec) {
+          var list = shownTerms().filter(function (t) { return t.section === sec.id; });
+          if (!list.length) return;
+          tiles.appendChild(el("div", { class: "tilesec" }, [
+            el("p", { class: "tl", text: sec.title }),
+            el("div", { class: "tiles" }, list.map(function (term) {
+              var rating = result.terms[term.id].rating;
+              return el("button", { type: "button", class: "tile r-" + rating + (term.id === openId ? " cur" : ""), id: "tile-" + term.id, title: term.name + ": " + ratingWord(rating),
+                "aria-label": term.name + ": " + ratingWord(rating), text: SIGN[rating], onclick: function () { openTerm(term.id, true); } });
+            }))
+          ]));
+        });
+        // Counts follow what is on screen, so the short list and the full list each add up.
+        var shown = { gap: 0, watch: 0, unknown: 0, ok: 0, strong: 0, noted: 0, unanswered: 0 };
+        shownTerms().forEach(function (t) { shown[result.terms[t.id].rating]++; });
+        ORDER.concat(["unanswered"]).forEach(function (r) {
+          legend.appendChild(el("li", { class: "r-" + r }, [sign(r), el("span", { text: r === "unanswered" ? "Not answered" : PLURAL[r] }), el("span", { class: "ct", text: String(shown[r]) })]));
+          if (shown[r] && r !== "unanswered") mini.appendChild(el("span", { class: "badge r-" + r, text: SIGN[r] + " " + shown[r] + " " + PLURAL[r].toLowerCase() }));
+        });
+        var list = shownTerms(), done = list.filter(function (t) { return result.terms[t.id].answered; }).length;
+        $("progress").textContent = list.length ? "Answered " + done + " of " + list.length + (simple ? " on the short list." : " terms.") : "";
+        var live = done ? count(result.counts.gap, "gap", "gaps") + ", " + result.counts.watch + " to watch, " + result.counts.unknown + " to find out." : "";
+        if ($("live").textContent !== live) $("live").textContent = live;
+        $("examples").hidden = !data.examples.length || Object.keys(answers).length > 0;
+        var flagged = result.counts.gap + result.counts.watch + result.counts.unknown;
+        $("res-count").textContent = flagged ? flagged : "";
+        $("tab-results").setAttribute("aria-label", "Results" + (flagged ? ", " + count(flagged, "term", "terms") + " to raise with the broker" : ""));
+      }
+
+      /* ---------- results ---------- */
+
+      function asksText() {
+        var lines = ["Questions on the cyber insurance quote" + (quoteName ? " (" + quoteName + ")" : ""), ""];
+        result.asks.forEach(function (a, i) { lines.push((i + 1) + ". " + a.text); });
+        return lines.join("\n") + "\n";
+      }
+
+      function renderResults() {
+        var tally = clear($("tally")), c = result.counts, answered = result.progress.answered;
+        ORDER.forEach(function (r) {
+          tally.appendChild(el("div", { class: "stat r-" + r }, [
+            el("div", { class: "num", text: String(c[r]) }), el("div", { class: "lb", text: PLURAL[r] }),
+            el("div", { class: "pl", text: data.ratings[r].plain || "" })]));
+        });
+        var head = $("headline");
+        if (!answered) head.textContent = "Nothing to show yet. Answer a few terms under Check a quote and the findings land here.";
+        else {
+          var p = result.progress, shortOnly = simple && p.answered === p.coreAnswered;
+          var of = shortOnly ? p.coreTotal : p.total, left = of - answered;
+          head.textContent = "You answered " + answered + " of the " + of + " terms " + (shortOnly ? "on the short list" : "that apply to you") + ". "
+            + (c.gap ? count(c.gap, "is a gap", "are gaps") : "None is a gap") + ", " + c.watch + (c.watch === 1 ? " is" : " are") + " worth watching and "
+            + c.unknown + (c.unknown === 1 ? " needs" : " need") + " an answer from the broker."
+            + (left > 0 ? " " + count(left, "term is", "terms are") + " still unanswered." : "");
+        }
+        var asks = clear($("asks"));
+        $("asks-card").hidden = !result.asks.length;
+        result.asks.forEach(function (a) {
+          var term = termOf(a.term);
+          asks.appendChild(el("li", {}, [a.text, " ", el("span", { class: "about", text: "(" + (term ? term.name : "") + ")" })]));
+        });
+        var box = clear($("findings"));
+        $("findings-card").hidden = !result.findings.length;
+        ORDER.forEach(function (r) {
+          var list = result.findings.filter(function (f) { return f.rating === r; });
+          if (!list.length) return;
+          box.appendChild(el("div", { class: "fgroup r-" + r }, [el("h3", { text: PLURAL[r] + " (" + list.length + ")" })].concat(list.map(function (f) {
+            return el("div", { class: "finding r-" + f.rating }, [
+              el("div", { class: "fh" }, [el("span", { class: "nm", text: f.title }),
+                el("button", { type: "button", class: "btn link", text: "Change this answer", "aria-label": "Change the answer for " + f.title,
+                  onclick: function () { showTab("check", false); openTerm(f.term, true); } })]),
+              el("p", { class: "an", text: "Your answer: " + result.terms[f.term].text }),
+              el("p", { class: "tx", text: f.text }),
+              f.ask ? el("p", { class: "ask" }, [el("b", { text: "Ask. " }), f.ask]) : null,
+              cites(f.cite)
+            ]);
+          }))));
+        });
+      }
+
+      /* ---------- stress test ---------- */
+
+      function cutText(line) {
+        var bits = [];
+        if (line.state === "uninsured") return "Policies do not usually pay this.";
+        if (line.state === "none") return "Not covered.";
+        if (line.daysCut > 0.5) bits.push("Days past the restoration period take off " + money(line.daysCut) + ".");
+        if (line.waitCut > 0.5) bits.push("Waiting period takes off " + money(line.waitCut) + ".");
+        if (line.retentionCut > 0.5) bits.push("Your retention takes off " + money(line.retentionCut) + ".");
+        if (line.coinsuranceCut > 0.5) bits.push("Coinsurance takes off " + money(line.coinsuranceCut) + ".");
+        if (line.capCut > 0.5) bits.push("The cap takes off " + money(line.capCut) + ".");
+        if (line.state === "unknown") bits.push("You have not said whether this is covered.");
+        if (line.state === "sublimitOpen") bits.push("Capped, and you have not entered the cap.");
+        if (!bits.length) bits.push("Paid in full.");
+        if (line.note) bits.push(line.note);
+        return bits.join(" ");
+      }
+      // What one cap on the whole event did to the total, in a sentence.
+      function eventText(cap) {
+        if (cap.state === "none") return "The policy does not cover this kind of event, so nothing above is paid.";
+        if (cap.state === "sublimit") return "One cap of " + money(cap.amount) + " applies to everything this event costs." + (cap.cut > 0.5 ? "" : " What the policy pays above stays under it.");
+        if (cap.state === "sublimitOpen") return "One cap applies to everything this event costs, and you have not entered it.";
+        return "You have not said whether one cap applies to the whole event.";
+      }
+      // What the retention did across the whole event, in a sentence or two. A policy pays loss above
+      // the retention, so it comes off the first covered costs. Some policies count the loss in the
+      // waiting period toward it.
+      function retentionText(t) {
+        var bits = [];
+        if (t.retention > 0.5) bits.push("You pay the first " + money(t.retention) + " of the covered costs. That is already taken off above.");
+        if (t.waitCredit > 0.5) bits.push(t.retention > 0.5 ? "The loss in the waiting period counted for another " + money(t.waitCredit) + " of your retention."
+          : "The loss in the waiting period used up your retention of " + money(t.waitCredit) + ".");
+        return bits.join(" ");
+      }
+      function range(low, high) { return Math.abs(high - low) < 0.5 ? money(high) : money(low) + " to " + money(high); }
+      function labelOf(id) {
+        var q = data.profile.filter(function (p) { return p.id === id; })[0], t = termOf(id);
+        return q ? q.short || q.text : t ? t.name : id;
+      }
+
+      function scenarioCard(s) {
+        var kids = [el("h2", { text: s.title }), el("p", { class: "lead", text: s.plain })];
+        if (!s.ready) {
+          kids.push(el("p", { class: "empty" }, ["To run this one, the tool needs: " + s.needs.map(labelOf).join(", ") + ". ",
+            el("button", { type: "button", class: "btn link", text: "Add it under Check a quote", onclick: function () {
+              showTab("check", false); $("profile-card").open = true;
+              var target = $("p-" + s.needs[0]) || $("row-" + s.needs[0]);
+              if (target) { target.scrollIntoView({ block: "center" }); target.focus({ preventScroll: true }); }
+            } })]));
+        } else {
+          var t = s.total, pct = function (n) { return t.loss > 0 ? Math.max(0, Math.min(100, n / t.loss * 100)) : 0; };
+          var maybe = t.paidHigh - t.paidLow;
+          kids.push(el("div", { class: "bar", role: "img", "aria-label": "Of a loss of " + money(t.loss) + ", the policy pays " + range(t.paidLow, t.paidHigh) + " and you pay " + range(t.youLow, t.youHigh) + "." }, [
+            el("span", { class: "pays", style: "width:" + pct(t.paidLow) + "%" }),
+            el("span", { class: "maybe", style: "width:" + pct(maybe) + "%" }),
+            el("span", { class: "you", style: "width:" + pct(t.youLow) + "%" })]));
+          kids.push(el("div", { class: "barkey" }, [
+            el("span", { class: "k kp" }, ["Policy pays ", el("b", { text: money(t.paidLow) })]),
+            maybe > 0.5 ? el("span", { class: "k km" }, ["Can't tell yet ", el("b", { text: money(maybe) })]) : null,
+            el("span", { class: "k ky" }, ["You pay ", el("b", { text: money(t.youLow) })])]));
+          var rows = s.lines.map(function (l) {
+            return el("tr", {}, [el("td", { class: "k", text: l.label }),
+              el("td", { class: "num" }, [el("span", { class: "cl", text: "Amount" }), money(l.loss)]),
+              el("td", { class: "num" }, [el("span", { class: "cl", text: "Policy pays" }), range(l.low, l.high)]),
+              el("td", {}, [el("span", { class: "cl", text: "Why" }), cutText(l)])]);
+          });
+          var off = function (name, amount, why) {
+            return el("tr", {}, [el("td", { class: "k", text: name }), el("td", { class: "num nil" }),
+              el("td", { class: "num" }, [el("span", { class: "cl", text: "Comes off what the policy pays" }), "-" + money(amount)]), el("td", { text: why })]);
+          };
+          if (s.cap && s.cap.state !== "full") rows.push(s.cap.cut > 0.5 ? off(s.cap.label, s.cap.cut, eventText(s.cap))
+            : el("tr", {}, [el("td", { class: "k", text: s.cap.label }), el("td", { class: "num nil" }), el("td", { class: "num nil" }), el("td", { text: eventText(s.cap) })]));
+          if (retentionText(t)) rows.push(el("tr", {}, [el("td", { class: "k", text: "Your retention" }), el("td", { class: "num nil" }), el("td", { class: "num nil" }), el("td", { text: retentionText(t) })]));
+          if (t.limitCut > 0.5) rows.push(off("Policy limit", t.limitCut, "The covered loss runs past the limit."));
+          rows.push(el("tr", { class: "tot" }, [el("td", { class: "k", text: "Total" }),
+            el("td", { class: "num" }, [el("span", { class: "cl", text: "Amount" }), money(t.loss)]),
+            el("td", { class: "num" }, [el("span", { class: "cl", text: "Policy pays" }), range(t.paidLow, t.paidHigh)]),
+            el("td", { text: "You pay " + range(t.youLow, t.youHigh) + "." })]));
+          kids.push(el("div", { class: "tbl-wrap" }, [el("table", { class: "ref stack" }, [
+            el("thead", {}, [el("tr", {}, [el("th", { text: "Cost" }), el("th", { class: "num", text: "Amount" }), el("th", { class: "num", text: "Policy pays" }), el("th", { text: "Why" })])]),
+            el("tbody", {}, rows)])]));
+          var flags = [];
+          if (s.flags.limitMissing) flags.push("No policy limit is entered, so no overall limit was applied.");
+          if (s.flags.retentionMissing) flags.push("No retention is entered, so none was taken off.");
+          if (s.flags.waitMissing) flags.push("No waiting period is entered, so none was applied.");
+          if (flags.length) kids.push(el("p", { class: "hint", text: flags.join(" ") }));
+        }
+        if (s.inputs.length) {
+          var changed = s.inputs.some(function (i) { return i.value !== i.standard; });
+          kids.push(el("details", { class: "assume", id: "assume-" + s.id, open: changed }, [
+            el("summary", { id: "assume-" + s.id + "-sum", text: "Change the assumptions" }),
+            el("div", { class: "agrid" }, s.inputs.map(function (inp) {
+              var id = "s-" + s.id + "-" + inp.id, isMoney = inp.unit === "usd";
+              var nb = numberBox({ id: id, value: inp.value, money: isMoney, onCommit: function (v) {
+                overrides[s.id] = overrides[s.id] || {};
+                if (v == null) delete overrides[s.id][inp.id]; else overrides[s.id][inp.id] = v;
+                saveDraft(); keepFocus(renderStress);
+              }, max: inp.max });
+              return el("div", {}, [
+                el("label", { class: "fl", "for": id, text: inp.label }),
+                el("div", { class: "numrow" }, [isMoney ? el("span", { class: "pre", text: "$" }) : null, nb.input, UNIT_SUFFIX[inp.unit] ? el("span", { class: "suf", text: UNIT_SUFFIX[inp.unit] }) : null]),
+                nb.echo,
+                el("p", { class: "ph" }, [inp.help ? inp.help + " " : null,
+                  inp.value !== inp.standard ? "The standard figure is " + (isMoney ? money(inp.standard) : grouped(inp.standard) + (UNIT_SUFFIX[inp.unit] === "%" ? "%" : "")) + ". " : null, cites(inp.cite)])
+              ]);
+            })),
+            changed ? el("div", { class: "pnav" }, [el("button", { type: "button", class: "btn quiet", text: "Back to the standard figures", onclick: function () { delete overrides[s.id]; saveDraft(); focusNext = "assume-" + s.id + "-sum"; keepFocus(renderStress); } })]) : null
+          ]));
+        }
+        if (s.note) kids.push(el("p", { class: "hint" }, [s.note, " ", cites(s.cite)]));
+        return el("div", { class: "card", id: "scn-" + s.id }, kids);
+      }
+
+      function renderStress() {
+        var box = $("scenarios"), wasOpen = {};
+        [].forEach.call(box.querySelectorAll("details.assume"), function (d) { wasOpen[d.id] = d.open; });
+        clear(box);
+        engine.stress(answers, overrides).forEach(function (s) { box.appendChild(scenarioCard(s)); });
+        Object.keys(wasOpen).forEach(function (id) { if (wasOpen[id] && $(id)) $(id).open = true; });
+        if (!box.firstChild) box.appendChild(el("p", { class: "empty", text: "No scenario fits the answers so far." }));
+      }
+
+      /* ---------- read the wording ---------- */
+
+      function impliedText(id, value) {
+        var probe = copyOf(answers); probe[id] = value; delete probe[id + ".amount"];
+        return engine.describe(probe, id);
+      }
+      // What the wording implies, for the terms that apply to this business.
+      function carryable() {
+        return lastRead ? Object.keys(lastRead.implied).filter(function (id) { return result.visible[id]; }) : [];
+      }
+
+      function renderRead() {
+        var text = $("paste").value, box = clear($("hits"));
+        if (text.trim() === "") { $("read-out").hidden = true; $("read-status").textContent = ""; lastRead = null; return; }
+        lastRead = engine.read(text);
+        var r = lastRead;
+        $("read-out").hidden = false;
+        $("read-status").textContent = "Read " + r.chars.toLocaleString("en-US") + " characters and found " + count(r.hits.length, "kind of wording", "kinds of wording") + " it knows."
+          + (r.truncated ? " The text was longer than the reader takes, so the end was left out." : "");
+        if (!r.hits.length) box.appendChild(el("p", { class: "empty", text: "Nothing here matches wording this reader knows. Try a longer passage, or work through the terms under Check a quote." }));
+        r.hits.forEach(function (h) {
+          var term = h.term ? termOf(h.term) : null;
+          box.appendChild(el("div", { class: "hit" }, [
+            el("div", { class: "hh" }, [el("span", { class: "badge t-" + h.tone, text: TONE_WORD[h.tone] }), el("span", { class: "nm", text: h.label }),
+              el("span", { class: "ct", text: h.count > 1 ? "seen " + h.count + " times" : "seen once" }),
+              term ? el("button", { type: "button", class: "btn link", text: "Open " + term.name, onclick: function () { showTab("check", false); openTerm(term.id, true); } }) : null]),
+            el("p", { class: "mn" }, [h.meaning, " ", cites(h.cite)])
+          ].concat(h.snippets.map(function (s) {
+            return el("blockquote", {}, [s.cutStart ? "… " : null, s.before, el("mark", { text: s.match }), s.after, s.cutEnd ? " …" : null]);
+          }))));
+        });
+        var carry = clear($("carry-list")), ids = carryable();
+        $("carry-card").hidden = !ids.length && !r.conflicts.length;
+        $("carry").hidden = !ids.length;
+        ids.forEach(function (id) {
+          var term = termOf(id), had = own(answers, id) ? engine.describe(answers, id) : "";
+          carry.appendChild(el("li", {}, [el("b", { text: term.name + ": " }), impliedText(id, r.implied[id]) + ".",
+            had && had !== impliedText(id, r.implied[id]) ? " This replaces your answer of " + had + "." : null]));
+        });
+        r.conflicts.forEach(function (id) {
+          carry.appendChild(el("li", {}, [el("b", { text: termOf(id).name + ": " }), "the wording points two ways, so nothing is carried over. Read the excerpts and answer it yourself."]));
+        });
+        var missing = clear($("missing"));
+        $("missing-card").hidden = !r.missing.length;
+        r.missing.forEach(function (m) { missing.appendChild(el("li", {}, [el("b", { text: m.label + ". " }), m.text])); });
+      }
+
+      function carryOver() {
+        var ids = carryable();
+        if (!ids.length) return;
+        ids.forEach(function (id) { answers[id] = lastRead.implied[id]; delete answers[id + ".amount"]; });
+        update();
+        renderRead();
+        say("carried", "Carried " + count(ids.length, "answer", "answers") + " over.");
+      }
+
+      function loadPdfJs() {
+        return new Promise(function (resolve, reject) {
+          if (window.pdfjsLib) return resolve(window.pdfjsLib);
+          var s = document.createElement("script");
+          s.src = PDF_JS;
+          s.onload = function () {
+            if (!window.pdfjsLib) return reject(new Error("no library"));
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER;
+            resolve(window.pdfjsLib);
+          };
+          s.onerror = function () { reject(new Error("no library")); };
+          document.head.appendChild(s);
+        });
+      }
+      function pdfText(file, onPage) {
+        return Promise.all([file.arrayBuffer(), loadPdfJs()]).then(function (got) {
+          return got[1].getDocument({ data: new Uint8Array(got[0]) }).promise;
+        }).then(function (pdf) {
+          var out = [], total = 0, n = 0;
+          function step() {
+            if (n >= pdf.numPages || total >= MAX_TEXT) return out.join("\n");
+            n++;
+            if (onPage) onPage(n, pdf.numPages);
+            return pdf.getPage(n).then(function (page) { return page.getTextContent(); }).then(function (tc) {
+              var text = tc.items.map(function (it) { return (it.str || "") + (it.hasEOL ? "\n" : " "); }).join("");
+              out.push(text); total += text.length;
+              return step();
+            });
+          }
+          return step().then(function (text) { try { pdf.destroy(); } catch (e) {} return text; });
+        });
+      }
+      function openFile(file) {
+        var status = $("read-status");
+        if (!file) return;
+        if (file.size > MAX_FILE) { status.textContent = "That file is larger than 40 MB. Paste the wording in the box."; return; }
+        var isPdf = /\.pdf$/i.test(file.name) || file.type === "application/pdf";
+        status.textContent = "Opening the file in this browser tab…";
+        var job = isPdf ? pdfText(file, function (n, total) { status.textContent = "Reading page " + n + " of " + total + "…"; }) : file.text();
+        job.then(function (text) {
+          text = String(text || "").slice(0, MAX_TEXT + 1);
+          if (text.trim().length < 20) { status.textContent = "No text came out of that file. It may be a scan. Copy the wording out by hand and paste it in the box."; return; }
+          $("paste").value = text;
+          renderRead();
+        }, function (err) {
+          status.textContent = err && err.name === "PasswordException" ? "That PDF is locked with a password. Copy the wording out and paste it in the box."
+            : isPdf ? "The PDF could not be opened here. Copy the wording out of the PDF and paste it in the box." : "That file could not be read as text.";
+        });
+      }
+
+      /* ---------- side by side ---------- */
+
+      function saveQuote() {
+        if (!Object.keys(answers).length) { say("saved-said", "Answer a term first."); return; }
+        var name = quoteName || "Quote " + (quotes.length + 1);
+        var entry = { name: name, saved: today(), answers: copyOf(answers) };
+        var at = quotes.map(function (q) { return q.name; }).indexOf(name);
+        if (at === -1 && quotes.length >= MAX_SAVED) { say("saved-said", "The list is full. Remove a saved quote first."); return; }
+        if (at === -1) quotes.push(entry); else quotes[at] = entry;
+        if (!quoteName) { quoteName = name; $("quote-name").value = name; saveDraft(); }
+        say("saved-said", saveQuotes() ? (at === -1 ? "Saved." : "Updated the saved copy.") : "This browser would not store it.");
+        renderCompare();
+      }
+
+      function compareRows() {
+        return engine.compare(quotes.slice(0, 6).map(function (q) { return { name: q.name, answers: q.answers }; }));
+      }
+
+      function renderCompare() {
+        var box = clear($("saved"));
+        $("cmp-count").textContent = quotes.length ? quotes.length : "";
+        $("tab-compare").setAttribute("aria-label", "Side by side" + (quotes.length ? ", " + count(quotes.length, "saved quote", "saved quotes") : ""));
+        if (!quotes.length) box.appendChild(el("p", { class: "empty", text: "No saved quotes yet. Name the quote you are working on and choose Save this quote." }));
+        quotes.forEach(function (q, i) {
+          var r = engine.evaluate(q.answers).counts;
+          box.appendChild(el("div", { class: "sq" }, [
+            el("span", { class: "nm", text: q.name }),
+            el("span", { class: "mt", text: "Saved " + fmtDate(q.saved) + ". " + count(r.gap, "gap", "gaps") + ", " + r.watch + " to watch, " + r.unknown + " to find out." + (i >= 6 ? " Not shown in the table, which holds six." : "") }),
+            el("div", { class: "card-actions" }, [
+              el("button", { type: "button", class: "btn", text: "Open", "aria-label": "Open " + q.name, onclick: function () {
+                if (Object.keys(answers).length && !window.confirm("Replace the quote you are working on with " + q.name + "?")) return;
+                answers = copyOf(q.answers); quoteName = q.name; $("quote-name").value = q.name; openId = null; update(); showTab("check", true);
+              } }),
+              el("button", { type: "button", class: "btn quiet danger", text: "Remove", "aria-label": "Remove " + q.name, onclick: function () {
+                if (!window.confirm("Remove the saved quote " + q.name + "?")) return;
+                quotes.splice(i, 1); saveQuotes(); renderCompare();
+              } })])
+          ]));
+        });
+        $("backup").hidden = !quotes.length;
+        $("cmp-card").hidden = !quotes.length;
+        if (!quotes.length) return;
+        var cmp = compareRows(), table = clear($("cmp")), lastSec = null, body = el("tbody");
+        table.appendChild(el("thead", {}, [el("tr", {}, [el("th", { text: "Term" })].concat(cmp.columns.map(function (c) { return el("th", { text: c.name }); })))]));
+        body.appendChild(el("tr", {}, [el("td", { class: "k", text: "Gaps, to watch, to find out" })].concat(cmp.columns.map(function (c) {
+          return el("td", { text: c.counts.gap + ", " + c.counts.watch + ", " + c.counts.unknown });
+        }))));
+        cmp.rows.forEach(function (row) {
+          if (onlyDiff && !row.differs) return;
+          if (row.section !== lastSec) {
+            lastSec = row.section;
+            body.appendChild(el("tr", { class: "secrow" }, [el("td", { colspan: String(cmp.columns.length + 1), text: sectionOf(row.section).title })]));
+          }
+          body.appendChild(el("tr", { class: row.differs && cmp.columns.length > 1 ? "diff" : "" }, [el("td", { class: "k", text: row.name })].concat(row.cells.map(function (cell) {
+            if (cell.rating === null) return el("td", { text: "Does not apply" });
+            return el("td", {}, [sign(cell.rating), el("span", { class: "vh", text: ratingWord(cell.rating) + ": " }), cell.text || "Not answered"]);
+          }))));
+        });
+        table.appendChild(body);
+      }
+
+      function downloadCsv() {
+        var cmp = compareRows();
+        var rows = [["Section", "Term"].concat(cmp.columns.reduce(function (acc, c) { return acc.concat([c.name, c.name + " rating"]); }, []))];
+        cmp.rows.forEach(function (row) {
+          rows.push([sectionOf(row.section).title, row.name].concat(row.cells.reduce(function (acc, cell) {
+            return acc.concat(cell.rating === null ? ["Does not apply", ""] : [cell.text || "Not answered", ratingWord(cell.rating)]);
+          }, [])));
+        });
+        download("cyber-policy-check-" + today() + ".csv", "﻿" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+      }
+
+      function restoreBackup(file) {
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { say("backup-said", "That file is too large to be a backup."); return; }
+        file.text().then(function (text) {
+          var raw = JSON.parse(text);
+          var list = cleanQuotes(isObj(raw) ? raw.quotes : raw);
+          if (!list.length) throw new Error("empty");
+          var names = quotes.map(function (q) { return q.name; });
+          list.forEach(function (q) { var at = names.indexOf(q.name); if (at === -1) { if (quotes.length < MAX_SAVED) { quotes.push(q); names.push(q.name); } } else quotes[at] = q; });
+          saveQuotes(); renderCompare();
+          say("backup-said", "Restored " + count(list.length, "quote", "quotes") + ".");
+        }).catch(function () { say("backup-said", "That file is not a backup from this page."); });
+      }
+
+      /* ---------- reference ---------- */
+
+      function renderReference() {
+        var key = clear($("rating-key"));
+        ORDER.forEach(function (r) { key.appendChild(el("dt", {}, [badge(r)])); key.appendChild(el("dd", { text: data.ratings[r].plain || "" })); });
+        var table = clear($("term-table")), body = el("tbody");
+        table.appendChild(el("thead", {}, [el("tr", {}, [el("th", { text: "Term" }), el("th", { text: "What it is" }), el("th", { text: "Why it matters" })])]));
+        data.terms.forEach(function (t) {
+          body.appendChild(el("tr", {}, [el("td", { class: "k" }, [t.name, el("span", { class: "cl", text: sectionOf(t.section).title })]),
+            el("td", {}, [t.plain, " ", cites(t.cite)]), el("td", { text: t.why })]));
+        });
+        table.appendChild(body);
+        var gloss = clear($("gloss"));
+        (data.glossary || []).forEach(function (g) { gloss.appendChild(el("dt", { text: g.term })); gloss.appendChild(el("dd", {}, [g.plain, " ", cites(g.cite)])); });
+        var ids = Object.keys(data.citations).sort(function (a, b) { return data.citations[a].label.localeCompare(data.citations[b].label); });
+        var src = clear($("sources"));
+        ids.forEach(function (id) {
+          var c = data.citations[id];
+          src.appendChild(el("li", {}, [el("a", { href: safeUrl(c.url), target: "_blank", rel: "noopener noreferrer", text: c.label }), c.title && c.title !== c.label ? ". " + c.title : ""]));
+        });
+        $("src-count").textContent = "(" + ids.length + ")";
+        $("src-lead").textContent = "Every statement on this page rests on one of these. Each source was opened and read on or before " + fmtDate(data.checkedAsOf) + ". Insurance wording and case law move, so check the date before you rely on any of it.";
+        $("asof").textContent = "Sources checked " + fmtDate(data.checkedAsOf) + ".";
+        $("read-note").textContent = data.reader.note || "";
+      }
+
+      /* ---------- print record ---------- */
+
+      function buildRecord() {
+        var box = clear($("record")), used = [], seen = {};
+        function note(ids) {
+          return [].concat(ids || []).filter(function (id) { return own(data.citations, id); }).map(function (id) {
+            if (!seen[id]) { seen[id] = true; used.push(id); }
+            return " [" + data.citations[id].label + "]";
+          }).join("");
+        }
+        function h2(t) { box.appendChild(el("h2", { text: t })); }
+        function p(t, cls) { box.appendChild(el("p", { class: cls || "", text: t })); }
+        function list(items, ordered) { box.appendChild(el(ordered ? "ol" : "ul", {}, items.map(function (t) { return el("li", { text: t }); }))); }
+        box.appendChild(el("h1", { text: "Cyber Policy Check record" }));
+        p((quoteName ? "Quote: " + quoteName + ". " : "") + "Prepared " + fmtDate(today()) + ". Sources checked " + fmtDate(data.checkedAsOf) + ".");
+        p(data.note, "small");
+        h2("Where the quote stands");
+        p($("headline").textContent);
+        if (result.asks.length) { h2("Questions for the broker"); list(result.asks.map(function (a) { return a.text; }), true); }
+        ORDER.forEach(function (r) {
+          var items = result.findings.filter(function (f) { return f.rating === r; });
+          if (!items.length) return;
+          h2(PLURAL[r]);
+          list(items.map(function (f) { return f.title + " (" + result.terms[f.term].text + "). " + f.text + note(f.cite); }));
+        });
+        var ready = engine.stress(answers, overrides).filter(function (s) { return s.ready; });
+        if (ready.length) {
+          h2("Stress test");
+          ready.forEach(function (s) {
+            p(s.title + ". Loss " + money(s.total.loss) + ". Policy pays " + range(s.total.paidLow, s.total.paidHigh) + ". You pay " + range(s.total.youLow, s.total.youHigh) + ".");
+            list(s.lines.map(function (l) { return l.label + ": " + money(l.loss) + ", policy pays " + range(l.low, l.high) + ". " + cutText(l); })
+              .concat(s.cap && s.cap.state !== "full" ? [s.cap.label + ": " + (s.cap.cut > 0.5 ? "takes off " + money(s.cap.cut) + ". " : "") + eventText(s.cap)] : [])
+              .concat(retentionText(s.total) ? ["Your retention: " + retentionText(s.total)] : [])
+              .concat(s.total.limitCut > 0.5 ? ["Policy limit: takes off " + money(s.total.limitCut) + "."] : []));
+          });
+          p("The stress test is arithmetic on the answers given. A real claim turns on the exact words of the policy.", "small");
+        }
+        h2("Answers given");
+        list(data.terms.filter(function (t) { return result.terms[t.id].answered; }).map(function (t) { return t.name + ": " + result.terms[t.id].text + "."; }));
+        if (used.length) { h2("Sources"); list(used.map(function (id) { return data.citations[id].label + ". " + (data.citations[id].title || "") + ". " + data.citations[id].url; })); }
+      }
+
+      /* ---------- tabs and wiring ---------- */
+
+      function applyView() {
+        document.body.classList.toggle("simple", simple);
+        $("detail-toggle").textContent = simple ? "Show every term" : "Show the short list";
+      }
+
+      function showTab(name, focus) {
+        if (TABS.indexOf(name) === -1) name = "check";
+        TABS.forEach(function (t) {
+          var on = t === name, tab = $("tab-" + t);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          $("view-" + t).hidden = !on;
+          if (on && focus) tab.focus();
+        });
+        $("detail-toggle").parentNode.hidden = name !== "check";
+        try { history.replaceState(null, "", name === "check" ? location.pathname + location.search : "#" + name); } catch (e) {}
+      }
+
+      function renderExamples() {
+        var box = clear($("example-chips"));
+        data.examples.forEach(function (ex) {
+          box.appendChild(el("button", { type: "button", class: "chip", title: ex.blurb || "", text: ex.label, onclick: function () {
+            answers = copyOf(ex.answers); overrides = {}; quoteName = ex.label; $("quote-name").value = quoteName; openId = null; update();
+          } }));
+        });
+      }
+
+      function wire() {
+        TABS.forEach(function (t) { $("tab-" + t).addEventListener("click", function () { showTab(t, false); }); });
+        $("tabs").addEventListener("keydown", function (e) {
+          var i = TABS.indexOf((e.target.id || "").replace("tab-", "")), n = i;
+          if (i === -1) return;
+          if (e.key === "ArrowRight") n = (i + 1) % TABS.length;
+          else if (e.key === "ArrowLeft") n = (i + TABS.length - 1) % TABS.length;
+          else if (e.key === "Home") n = 0;
+          else if (e.key === "End") n = TABS.length - 1;
+          else return;
+          e.preventDefault();
+          showTab(TABS[n], true);
+        });
+        $("detail-toggle").addEventListener("click", function () {
+          simple = !simple;
+          try { localStorage.setItem(VIEW_KEY, simple ? "short" : "full"); } catch (e) {}
+          applyView(); keepFocus(function () { renderTerms(); renderSide(); });
+        });
+        $("restart").addEventListener("click", function () {
+          if (Object.keys(answers).length && !window.confirm("Clear every answer, including the ones about the business?")) return;
+          answers = {}; overrides = {}; quoteName = ""; $("quote-name").value = ""; openId = null; update();
+        });
+        $("new-quote").addEventListener("click", function () {
+          var keep = {};
+          data.profile.forEach(function (q) { if (own(answers, q.id)) keep[q.id] = answers[q.id]; });
+          if (Object.keys(answers).length > Object.keys(keep).length && !window.confirm("Clear the terms of this quote and keep the answers about the business? Save the quote first if you want it later.")) return;
+          answers = keep; quoteName = ""; $("quote-name").value = ""; openId = null; update();
+        });
+        $("quote-name").addEventListener("input", function () { quoteName = cleanName($("quote-name").value); saveDraft(); });
+        $("save-quote").addEventListener("click", saveQuote);
+        $("go-results").addEventListener("click", function () { showTab("results", true); window.scrollTo(0, 0); });
+        $("copy-asks").addEventListener("click", function () { copyText(asksText(), "copied"); });
+        $("print").addEventListener("click", function () { buildRecord(); window.print(); });
+        $("paste").addEventListener("input", function () { clearTimeout(readTimer); readTimer = setTimeout(renderRead, 250); });
+        $("read-sample").addEventListener("click", function () { $("paste").value = data.reader.sample || ""; renderRead(); });
+        $("read-clear").addEventListener("click", function () { $("paste").value = ""; renderRead(); $("paste").focus(); });
+        $("read-file").addEventListener("change", function () { openFile($("read-file").files[0]); $("read-file").value = ""; });
+        $("carry").addEventListener("click", carryOver);
+        $("only-diff").addEventListener("change", function () { onlyDiff = $("only-diff").checked; renderCompare(); });
+        $("csv").addEventListener("click", downloadCsv);
+        $("backup").addEventListener("click", function () {
+          download("cyber-policy-check-backup-" + today() + ".json", JSON.stringify({ app: "cyber-policy-check", version: 1, saved: today(), quotes: quotes }, null, 2), "application/json");
+        });
+        $("restore").addEventListener("change", function () { restoreBackup($("restore").files[0]); $("restore").value = ""; });
+        window.addEventListener("beforeprint", buildRecord);
+        window.addEventListener("hashchange", function () { showTab(location.hash.replace("#", ""), false); });
+      }
+
+      function fail(message) {
+        var box = $("failed");
+        box.hidden = false;
+        clear(box).appendChild(el("b", { text: "The page could not start. " }));
+        box.appendChild(document.createTextNode(message));
+        $("progress").textContent = "";
+      }
+
+      function start(json) {
+        data = json;
+        try { engine = CyberPolicy.create(data); } catch (e) { fail("The terms file did not pass its checks. " + e.message); return; }
+        $("draft").hidden = data.draft !== true;
+        loadDraft();
+        loadQuotes();
+        $("quote-name").value = quoteName;
+        applyView();
+        wire();
+        renderExamples();
+        renderReference();
+        result = engine.evaluate(answers);
+        var first = nextOpen(null);
+        openId = first && Object.keys(answers).length === 0 ? first.id : null;
+        update();
+        renderCompare();
+        showTab(location.hash.replace("#", ""), false);
+      }
+
+      if (!window.CyberPolicy) { fail("The file cyber-policy.js did not load."); return; }
+      fetch("cyber-policy.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (json) {
+          try { start(json); } catch (e) { fail("Something went wrong while drawing the page. " + e.message); }
+        }, function (e) { fail("The terms file cyber-policy.json did not load (" + e.message + "). Reload the page to try again."); });
+    })();
+  </script>
+</body>
+</html>
